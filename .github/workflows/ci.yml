@@ -13,9 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The export record's hashes come from a seeded generator. They were made on 3.10,
+      # and a test compares them byte for byte, so CI runs the same minor version.
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.10"
       - run: pip install -r requirements.txt
 
       # The full ontology is not committed. Fetching it here at the pinned commit is
