@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+
+      # The full ontology is not committed. Fetching it here at the pinned commit is
+      # what lets CI check that the committed subset still matches its source.
+      - name: fetch LMSS and check the subset
+        run: python scripts/fetch_lmss.py --verify
+
+      - run: python -m pytest -q
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - run: terraform -chdir=infra fmt -check -recursive
+      - run: terraform -chdir=infra init -backend=false -input=false
+      - run: terraform -chdir=infra validate
+      # Mocked providers, so no credentials. This is the only thing that evaluates the
+      # validation rules on var.git.
+      - run: terraform -chdir=infra test

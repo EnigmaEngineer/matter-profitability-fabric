@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars, which git ignores. None of these are secrets. In CI the
+# same values come from repository variables.
+tenant_id       = ""
+subscription_id = ""
+environment     = "dev"
+capacity_admins = ["syed@example.com"]
+
+git = {
+  provider_type     = "AzureDevOps"
+  organization_name = "your-org"
+  project_name      = "matter-profitability"
+  repository_name   = "matter-profitability-fabric"
+  branch_name       = "main"
+  directory_name    = "/fabric"
+  credentials       = "Automatic"
+}

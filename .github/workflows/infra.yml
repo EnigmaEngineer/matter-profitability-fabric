@@ -1,0 +1,56 @@
+name: infra
+
+# Nothing here can run yet. There is no Azure subscription id, tenant id or CI app
+# registration in cloud-ids.md, so the login step fails. That is the correct result
+# and not something to work around with a secret.
+#
+# TODO(syed): create the app registration with a federated credential for
+# repo:EnigmaEngineer/matter-profitability-fabric:environment:dev, grant it Contributor
+# on the subscription and Fabric admin rights to create workspaces, then set the three
+# repository variables below. A service principal also needs the tenant setting
+# "Service principals can use Fabric APIs" turned on, which is a portal toggle.
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        required: true
+        default: dev
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    env:
+      ARM_USE_OIDC: "true"
+      ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      FABRIC_USE_OIDC: "true"
+      FABRIC_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      FABRIC_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      TF_VAR_tenant_id: ${{ vars.AZURE_TENANT_ID }}
+      TF_VAR_subscription_id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_environment: ${{ inputs.environment }}
+      TF_VAR_git: ${{ vars.FABRIC_GIT_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: log in with OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+
+      - run: terraform -chdir=infra init -input=false
+      - run: terraform -chdir=infra plan -input=false
