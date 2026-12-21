@@ -1,0 +1,130 @@
+{
+ "as_of": "2026-11-30",
+ "counts": {
+  "clients": 14,
+  "entries": 7999,
+  "invoices": 707,
+  "matters": 44,
+  "payments": 804,
+  "timekeepers": 31,
+  "walls": 5
+ },
+ "files": [
+  {
+   "path": "rest/invoices/page-0001.json",
+   "rows": 200,
+   "sha256": "2b8b2d9a3712ca784486c213f016ddf3d422fb514b4ebc15f430e7d6ebd027a3",
+   "size_bytes": 311437
+  },
+  {
+   "path": "rest/invoices/page-0002.json",
+   "rows": 200,
+   "sha256": "4b21308ed7c3257b23ab27755cae773049f520f44756b22d7bab68de4af590d5",
+   "size_bytes": 274988
+  },
+  {
+   "path": "rest/invoices/page-0003.json",
+   "rows": 200,
+   "sha256": "cbbae844aa9f98dca758e5451612e8bda3e2200693777fbd321624f4556a205b",
+   "size_bytes": 287622
+  },
+  {
+   "path": "rest/invoices/page-0004.json",
+   "rows": 107,
+   "sha256": "b71da752fff1cd304ead743afc45bc70a8fe8587a28a7e7879b46f87bff59807",
+   "size_bytes": 140439
+  },
+  {
+   "path": "rest/payments/page-0001.json",
+   "rows": 200,
+   "sha256": "9d8983da6c60c8c0db0eef80bbc2286946752ab091f9aa8050e2444341dd5067",
+   "size_bytes": 23997
+  },
+  {
+   "path": "rest/payments/page-0002.json",
+   "rows": 200,
+   "sha256": "51dd7f3a04a1a9e6e63eb7e7728db4a6673cae9ae12ffc7954e6903e5e6a6b72",
+   "size_bytes": 23990
+  },
+  {
+   "path": "rest/payments/page-0003.json",
+   "rows": 200,
+   "sha256": "65cc5e8801798b6035e9b2425a430a7d5651254f0826b8bbfd2627f7c6fc7841",
+   "size_bytes": 23990
+  },
+  {
+   "path": "rest/payments/page-0004.json",
+   "rows": 200,
+   "sha256": "3dd86446ff40ea37a0f7a215eaa5b6489fd6ae894e15ea59fd08901c779db32f",
+   "size_bytes": 23957
+  },
+  {
+   "path": "rest/payments/page-0005.json",
+   "rows": 4,
+   "sha256": "2c53b6bc2c9aefe8cf06b69797d69771a68d70813ca7ff972de0f88210ac6873",
+   "size_bytes": 519
+  },
+  {
+   "path": "sftp/clients.csv",
+   "rows": 14,
+   "sha256": "1eedc92243a3abedb137c773495717a1f2cf7b10ff2dcf8d96458e8750698215",
+   "size_bytes": 321
+  },
+  {
+   "path": "sftp/ethical_walls.csv",
+   "rows": 5,
+   "sha256": "f10c8b685ccc3ab16a212b449aeeb7ee7ec111d9bd4ce56d27bdbb5142bc4092",
+   "size_bytes": 344
+  },
+  {
+   "path": "sftp/matters.csv",
+   "rows": 44,
+   "sha256": "9c3b739c086213da595dd26c4363e42c2db2f0f5d703ef1581f608a74d5a1304",
+   "size_bytes": 1934
+  },
+  {
+   "path": "sftp/rates.csv",
+   "rows": 96,
+   "sha256": "20990c3b90b384b1f08da8602afaee2ff4cb66b40e7fee8a422977d29b197bb1",
+   "size_bytes": 5278
+  },
+  {
+   "path": "sftp/time_entries.csv",
+   "rows": 7999,
+   "sha256": "8fb4b73929879dabab567247b192fcafc67f27182beeff8bf82a843e1459ef68",
+   "size_bytes": 666248
+  },
+  {
+   "path": "sftp/timekeepers.csv",
+   "rows": 31,
+   "sha256": "aa0cf5aaf4538699c9ce49b6b8f16f2d0590ece612c8fbf122ac07632667f1b4",
+   "size_bytes": 2466
+  }
+ ],
+ "generator_seed": 7,
+ "measured_on": "2026-12-21",
+ "taxonomy": {
+  "branches": {
+   "area_of_law": {
+    "classes": 161,
+    "deprecated": 0,
+    "direct_children": 31,
+    "with_more_than_one_parent": 18
+   },
+   "in_both_branches": 0,
+   "service": {
+    "classes": 327,
+    "deprecated": 0,
+    "direct_children": 5,
+    "with_more_than_one_parent": 26
+   }
+  },
+  "lmss_commit": "3f9ac0c9357b2a971582ae79ede243511d47811d",
+  "mapped_practice_codes": 11
+ },
+ "totals_cents": {
+  "billed": 1571949280,
+  "collected": 1250347314,
+  "worked_at_stamped_rate": 1908731600
+ }
+}

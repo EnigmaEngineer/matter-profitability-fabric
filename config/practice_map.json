@@ -1,0 +1,126 @@
+{
+  "_note": "The firm's own practice codes, mapped onto SALI LMSS. The label is stored beside each IRI so a pasted IRI that lands on the wrong class fails a check instead of passing as a valid but different one.",
+  "codes": {
+    "LIT-COMM": {
+      "firm_name": "Commercial litigation",
+      "area_of_law": {
+        "iri": "http://lmss.sali.org/RCIPwpgRpMs1eVz4vPid0pV",
+        "label": "Contract Law"
+      },
+      "service": {
+        "iri": "http://lmss.sali.org/R79LjWBKHCdmQKEW6zPY8Co",
+        "label": "Litigation Practice"
+      }
+    },
+    "LIT-EMP": {
+      "firm_name": "Employment litigation",
+      "area_of_law": {
+        "iri": "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH",
+        "label": "Labor and Employment Law"
+      },
+      "service": {
+        "iri": "http://lmss.sali.org/R79LjWBKHCdmQKEW6zPY8Co",
+        "label": "Litigation Practice"
+      }
+    },
+    "ARB-INTL": {
+      "firm_name": "International arbitration",
+      "area_of_law": {
+        "iri": "http://lmss.sali.org/RqNYDJtQ1pAsGPKZNEUlET",
+        "label": "Commercial and Trade Law"
+      },
+      "service": {
+        "iri": "http://lmss.sali.org/R85H4hDZWq92xwwBFP7WCtM",
+        "label": "Alternative Dispute Resolution Practice"
+      }
+    },
+    "CORP-MA": {
+      "firm_name": "Mergers and acquisitions",
+      "area_of_law": {
+        "iri": "http://lmss.sali.org/RF0Bb0267149dFC8b5e349a1",
+        "label": "Corporate Law"
+      },
+      "service": {
+        "iri": "http://lmss.sali.org/RBosma6qE0p7REgIqlUxvIR",
+        "label": "Mergers and Acquisitions Practice"
+      }
+    },
+    "FIN-LEND": {
+      "firm_name": "Lending and finance",
+      "area_of_law": {
+        "iri": "http://lmss.sali.org/RDhhApr0eDVle3F076WAVct",
+        "label": "Finance and Lending Law"
+      },
+      "service": {
+        "iri": "http://lmss.sali.org/RZGfmXsIBYoRaOo5gXdeTP",
+        "label": "Financing Practice"
+      }
+    },
+    "RE-LEASE": {
+      "firm_name": "Commercial leasing",
+      "area_of_law": {
+        "iri": "http://lmss.sali.org/RDb8aZxNJsmCvQGbfiFyfI7",
+        "label": "Real Property Law"
+      },
+      "service": {
+        "iri": "http://lmss.sali.org/R7i00MVak7HQPsePKrHq2WF",
+        "label": "Lease Practice"
+      }
+    },
+    "TAX-ADV": {
+      "firm_name": "Tax advisory",
+      "area_of_law": {
+        "iri": "http://lmss.sali.org/RcVabDAyOfCmuIYjaqoxHf",
+        "label": "Tax and Revenue Law"
+      },
+      "service": {
+        "iri": "http://lmss.sali.org/R527Rr0DAZ1Lu9VPx6QRbj",
+        "label": "Tax Practice"
+      }
+    },
+    "IP-PROS": {
+      "firm_name": "Patent and trademark prosecution",
+      "area_of_law": {
+        "iri": "http://lmss.sali.org/RDdMucRftztKt4Ag7WzUxX",
+        "label": "Intellectual Property Law"
+      },
+      "service": {
+        "iri": "http://lmss.sali.org/RCjBhn4sl7PeEM1RmLQ3pT0",
+        "label": "Intellectual Property Registration Process"
+      }
+    },
+    "IP-LIC": {
+      "firm_name": "Technology licensing",
+      "area_of_law": {
+        "iri": "http://lmss.sali.org/RDdMucRftztKt4Ag7WzUxX",
+        "label": "Intellectual Property Law"
+      },
+      "service": {
+        "iri": "http://lmss.sali.org/RB8ihlqZcfvQMRDiszK0psl",
+        "label": "Licensing Practice"
+      }
+    },
+    "REG-INV": {
+      "firm_name": "Securities enforcement defence",
+      "area_of_law": {
+        "iri": "http://lmss.sali.org/RCF0BMeSwppddfM6cp6AUBK",
+        "label": "Securities and Financial Instruments Law"
+      },
+      "service": {
+        "iri": "http://lmss.sali.org/RDhvWIsvqcsGHZCNoyqb9OQ",
+        "label": "Regulatory Investigation"
+      }
+    },
+    "BK-CH11": {
+      "firm_name": "Chapter 11 restructuring",
+      "area_of_law": {
+        "iri": "http://lmss.sali.org/R8g9E8c4U6pZQefIjUNRuDd",
+        "label": "Bankruptcy, Insolvency, and Restructuring Law"
+      },
+      "service": {
+        "iri": "http://lmss.sali.org/RE5Fc26D4606fC0Cd7664845",
+        "label": "US Chapter 11 Bankruptcy"
+      }
+    }
+  }
+}
