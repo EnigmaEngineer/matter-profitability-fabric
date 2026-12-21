@@ -1,0 +1,3495 @@
+{
+ "classes": {
+  "http://lmss.sali.org/R07tQM5sYugYGBPQS571s5": {
+   "deprecated": false,
+   "label": "Constitutional and Civil Rights Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/R0AuW63fjdVitHseE1v4yx": {
+   "deprecated": false,
+   "label": "Bankruptcy Claims Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/R2TlWzCeI7PgjKQCDOpDLT": {
+   "deprecated": false,
+   "label": "Trademark Opposition Process",
+   "parents": [
+    "http://lmss.sali.org/RCQCiKMTNRjrI3JbFdOhXu2",
+    "http://lmss.sali.org/Rb9ymr4tGQwciL1lrwg0UN"
+   ]
+  },
+  "http://lmss.sali.org/R2e3mdhrPrjPbiYOMYQU0g": {
+   "deprecated": false,
+   "label": "Patent Law",
+   "parents": [
+    "http://lmss.sali.org/RDdMucRftztKt4Ag7WzUxX"
+   ]
+  },
+  "http://lmss.sali.org/R323NrrdMAKWvV45HB4CII": {
+   "deprecated": false,
+   "label": "Regulatory Enforcement",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/R3MdX1jnLm0lwZoaOurqTG": {
+   "deprecated": false,
+   "label": "Corporate Representative Deposition Practice",
+   "parents": [
+    "http://lmss.sali.org/RDrCoGiMIXR6TcVXppICUT5"
+   ]
+  },
+  "http://lmss.sali.org/R51kUcgy4gLpOrZZK30WsG": {
+   "deprecated": false,
+   "label": "Legislative Monitoring Practice",
+   "parents": [
+    "http://lmss.sali.org/RDpjRd4voHUosNqZM5fkbfF"
+   ]
+  },
+  "http://lmss.sali.org/R527Rr0DAZ1Lu9VPx6QRbj": {
+   "deprecated": false,
+   "label": "Tax Practice",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/R5mVKmojg3FKSzxupI6FLy": {
+   "deprecated": false,
+   "label": "Equity Financing Practice",
+   "parents": [
+    "http://lmss.sali.org/RZGfmXsIBYoRaOo5gXdeTP"
+   ]
+  },
+  "http://lmss.sali.org/R6KiJE1p0Wdu1UXAXMTgZJ": {
+   "deprecated": false,
+   "label": "Analysis of Vendors & Commercial Arrangement Considerations",
+   "parents": [
+    "http://lmss.sali.org/RDrxLQS4WPXUa6tUdBGdu2r"
+   ]
+  },
+  "http://lmss.sali.org/R71cU5SDq2qrLUzt28qZEGO": {
+   "deprecated": false,
+   "label": "Reduction in Force Law",
+   "parents": [
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/R71j0369f2ok96vA6rQOxa0": {
+   "deprecated": false,
+   "label": "Trade Secret Law",
+   "parents": [
+    "http://lmss.sali.org/RDdMucRftztKt4Ag7WzUxX"
+   ]
+  },
+  "http://lmss.sali.org/R72GBhwvMfwYwRlCJvrITMF": {
+   "deprecated": false,
+   "label": "Regulatory Application Service",
+   "parents": [
+    "http://lmss.sali.org/RCC2GjmZO3mWrOPOcd9r0Lc"
+   ]
+  },
+  "http://lmss.sali.org/R72zJcnCUrIT6kYZ7WZUulT": {
+   "deprecated": false,
+   "label": "Tax Audit Practice",
+   "parents": [
+    "http://lmss.sali.org/RBnuIEAfenTTxlF3AFiSNtc"
+   ]
+  },
+  "http://lmss.sali.org/R77nYoFJGfjXohVPgurxVD0": {
+   "deprecated": false,
+   "label": "M&A F8 Tax Practice",
+   "parents": [
+    "http://lmss.sali.org/R8B946ewYpMD86GqDEqxNS"
+   ]
+  },
+  "http://lmss.sali.org/R7853Mll9OjFtCT4tq2VxvV": {
+   "deprecated": false,
+   "label": "Cybersecurity Law",
+   "parents": [
+    "http://lmss.sali.org/R7kUD6H5adQ83mCKuHjT5JD"
+   ]
+  },
+  "http://lmss.sali.org/R79LjWBKHCdmQKEW6zPY8Co": {
+   "deprecated": false,
+   "label": "Litigation Practice",
+   "parents": [
+    "http://lmss.sali.org/RDigDgTiLFmt7iX3436yCOT"
+   ]
+  },
+  "http://lmss.sali.org/R79WNFd9w49QaDgGyJg4j6k": {
+   "deprecated": false,
+   "label": "Indigenous People's Law",
+   "parents": [
+    "http://lmss.sali.org/R8YijwyycPV6XzUJaud9SB1"
+   ]
+  },
+  "http://lmss.sali.org/R7H5z7e67YZSVmjrNJ0r6rm": {
+   "deprecated": false,
+   "label": "Employment Law",
+   "parents": [
+    "http://lmss.sali.org/R78xJfSMpJ2ZUUUlYdzfUvC",
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/R7HpHL4HNvWhmv9GMhimDmR": {
+   "deprecated": false,
+   "label": "Services Agreement Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/R7JlaNDA5Ji5sdlFMTq1YaA": {
+   "deprecated": false,
+   "label": "Appellate Briefing Practice",
+   "parents": [
+    "http://lmss.sali.org/RBKT1I6J8ce2Gs6xwwFcUTr"
+   ]
+  },
+  "http://lmss.sali.org/R7Jo3gp8LjhpdJNXYE9ow95": {
+   "deprecated": false,
+   "label": "Reorganization Bankruptcy",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/R7K2qUhID6JtseZQoE6bEEf": {
+   "deprecated": false,
+   "label": "Funds Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/R7K5c8d5SpTPn51L6OyMKyS": {
+   "deprecated": false,
+   "label": "Substance Abuse and Drug Testing Law",
+   "parents": [
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/R7KYATnZcNxJsZ1MQBADZ0x": {
+   "deprecated": false,
+   "label": "Water Resources and Wetlands Law",
+   "parents": [
+    "http://lmss.sali.org/RRfuF3AuewVT4SR15di375"
+   ]
+  },
+  "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI": {
+   "deprecated": false,
+   "label": "Bankruptcy and Financial Restructuring Practice",
+   "parents": [
+    "http://lmss.sali.org/RDK1QEdQg1T8B5HQqMK2pZN"
+   ]
+  },
+  "http://lmss.sali.org/R7ME5bcP1ep2LpnUSiBvP1T": {
+   "deprecated": false,
+   "label": "Pretrial Practice",
+   "parents": [
+    "http://lmss.sali.org/RBgzWJQz52CrObfGXDKH1t7"
+   ]
+  },
+  "http://lmss.sali.org/R7MK1XmyjtYxZKg8Iw4ZN4K": {
+   "deprecated": false,
+   "label": "Personal Injury and Tort Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/R7N98qJISKRO5yiVuJEOhho": {
+   "deprecated": false,
+   "label": "Observing Deposition",
+   "parents": [
+    "http://lmss.sali.org/RBvtywUiDKBUTbufifIxsAh"
+   ]
+  },
+  "http://lmss.sali.org/R7Qj5gZIdKfp8urYwCzPXO7": {
+   "deprecated": false,
+   "label": "Food Public Benefit",
+   "parents": [
+    "http://lmss.sali.org/RCrctN8FUd3Tj5gi4DWHTZx"
+   ]
+  },
+  "http://lmss.sali.org/R7R1YAozFcvfvIX32msHyay": {
+   "deprecated": false,
+   "label": "Witness Examination Practice",
+   "parents": [
+    "http://lmss.sali.org/R9dd6R73IfKyiskT5Jf62R7"
+   ]
+  },
+  "http://lmss.sali.org/R7TMX2dw9IzNIC3bpUZEFRP": {
+   "deprecated": false,
+   "label": "Legislative Drafting Practice",
+   "parents": [
+    "http://lmss.sali.org/RBAslwjHggAEqEvEC7C8oWJ"
+   ]
+  },
+  "http://lmss.sali.org/R7TgV9FkR8Q4DMivxT5656": {
+   "deprecated": false,
+   "label": "Labor Law",
+   "parents": [
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/R7VSt6Td4pEcRCInrHySSyf": {
+   "deprecated": false,
+   "label": "Condominium Law",
+   "parents": [
+    "http://lmss.sali.org/R78xJfSMpJ2ZUUUlYdzfUvC",
+    "http://lmss.sali.org/RDb8aZxNJsmCvQGbfiFyfI7"
+   ]
+  },
+  "http://lmss.sali.org/R7Vo4lupZdSYNhCwK7FvjDA": {
+   "deprecated": false,
+   "label": "Analysis of Employee Retention",
+   "parents": [
+    "http://lmss.sali.org/RCNQdoTDumXxFCbORNgfrm7"
+   ]
+  },
+  "http://lmss.sali.org/R7Wr4hG8vwC8fkSaCK9ZhOz": {
+   "deprecated": false,
+   "label": "Public Housing Benefit",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/R7at71dGnBZ8kRawoY820u9": {
+   "deprecated": false,
+   "label": "Jury Selection / Voire Dire Practice",
+   "parents": [
+    "http://lmss.sali.org/R9dd6R73IfKyiskT5Jf62R7"
+   ]
+  },
+  "http://lmss.sali.org/R7eWp4gvrWZZjePHVYH46BQ": {
+   "deprecated": false,
+   "label": "Fee Objection Practice",
+   "parents": [
+    "http://lmss.sali.org/R7rEmc9PaAz1JI1YpYZGaDg"
+   ]
+  },
+  "http://lmss.sali.org/R7eaC7CEoc17LpnT4h1a0JZ": {
+   "deprecated": false,
+   "label": "Bankruptcy Budgeting Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/R7epmKzXnQGUjQ78UEKxoTG": {
+   "deprecated": false,
+   "label": "Investigation Practice",
+   "parents": [
+    "http://lmss.sali.org/RpNOHS1FAVVJkNXIN6L6y7"
+   ]
+  },
+  "http://lmss.sali.org/R7f8i0ie2AwFgK2kuta06pl": {
+   "deprecated": false,
+   "label": "Solar Energy Law",
+   "parents": [
+    "http://lmss.sali.org/R84OEP4CfOdocUXySLymitN"
+   ]
+  },
+  "http://lmss.sali.org/R7fC10ZFXJvunQwCvOvdAw": {
+   "deprecated": false,
+   "label": "Identification of Documents Practice",
+   "parents": [
+    "http://lmss.sali.org/RB5lx7xpeCS48DusHwMKcU3"
+   ]
+  },
+  "http://lmss.sali.org/R7gPy5ptDCO6zmVI1vsKCIn": {
+   "deprecated": false,
+   "label": "Post-Trial Submission Practice",
+   "parents": [
+    "http://lmss.sali.org/R8bs2IGOdHj0EAVOmcrj2WO"
+   ]
+  },
+  "http://lmss.sali.org/R7giHl1Dhrp6VPgWPm3rmlg": {
+   "deprecated": false,
+   "label": "Analysis of Student Loan Obligations",
+   "parents": [
+    "http://lmss.sali.org/R9WeLPiEbGoOavw05ow5nev"
+   ]
+  },
+  "http://lmss.sali.org/R7gqzji2c0gwIGnyAeJE8UV": {
+   "deprecated": false,
+   "label": "Analysis of Utilities Considerations",
+   "parents": [
+    "http://lmss.sali.org/RDrxLQS4WPXUa6tUdBGdu2r"
+   ]
+  },
+  "http://lmss.sali.org/R7hgjHDUpk0su5GTYWdjbC1": {
+   "deprecated": false,
+   "label": "Analysis of Securities Reporting Considerations",
+   "parents": [
+    "http://lmss.sali.org/RDrxLQS4WPXUa6tUdBGdu2r"
+   ]
+  },
+  "http://lmss.sali.org/R7hwAY1NCRi9CAsVmPEK9jv": {
+   "deprecated": false,
+   "label": "School-Based Public Benefit",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/R7i00MVak7HQPsePKrHq2WF": {
+   "deprecated": false,
+   "label": "Lease Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/R7juZBFldeVCsMpLJyIHb65": {
+   "deprecated": false,
+   "label": "Zoning Text Amendments",
+   "parents": [
+    "http://lmss.sali.org/R9UmIB7M3FM4ZjzKbv8zbId"
+   ]
+  },
+  "http://lmss.sali.org/R7kUD6H5adQ83mCKuHjT5JD": {
+   "deprecated": false,
+   "label": "Information Security Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/R7meQhKYGkcA57UZ7v4JOdA": {
+   "deprecated": false,
+   "label": "Banking Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/R7mghrIauk4oJaakhl0B8pU": {
+   "deprecated": false,
+   "label": "Property Rights and Transactions Law",
+   "parents": [
+    "http://lmss.sali.org/RBrUb9V2u6f7iVR1RBNsyB1",
+    "http://lmss.sali.org/RCIPwpgRpMs1eVz4vPid0pV",
+    "http://lmss.sali.org/RDb8aZxNJsmCvQGbfiFyfI7"
+   ]
+  },
+  "http://lmss.sali.org/R7o4TiXsYQ6vV6MrJMTfnS7": {
+   "deprecated": false,
+   "label": "Construction and Development Law",
+   "parents": [
+    "http://lmss.sali.org/RDb8aZxNJsmCvQGbfiFyfI7"
+   ]
+  },
+  "http://lmss.sali.org/R7oPtqGQSFLbuj4sBCAVVz8": {
+   "deprecated": false,
+   "label": "Customs and Import Controls Practice",
+   "parents": [
+    "http://lmss.sali.org/R8x520MB0xME0o4Wrg2o1so"
+   ]
+  },
+  "http://lmss.sali.org/R7pFO5c8yTVZ93FKPzsnDHM": {
+   "deprecated": false,
+   "label": "Employment Immigration Law",
+   "parents": [
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH",
+    "http://lmss.sali.org/RVYBDQv9HD2DkAuvbf5Cha"
+   ]
+  },
+  "http://lmss.sali.org/R7qD861Sfx35d9VnPcZnGQr": {
+   "deprecated": false,
+   "label": "Physical Examination Practice",
+   "parents": [
+    "http://lmss.sali.org/RBYrgPRNlmoj5i9Ga40OC3w"
+   ]
+  },
+  "http://lmss.sali.org/R7qVuIk7an16npW6AGq2N1x": {
+   "deprecated": false,
+   "label": "Voluntary Bankruptcy",
+   "parents": [
+    "http://lmss.sali.org/RCzNI1QoW4KZCDSoIqjFHFj"
+   ]
+  },
+  "http://lmss.sali.org/R7rEmc9PaAz1JI1YpYZGaDg": {
+   "deprecated": false,
+   "label": "Fee and Employment Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/R7t6kRXe15nhWQpnC4TYjjk": {
+   "deprecated": false,
+   "label": "Municipal Law",
+   "parents": [
+    "http://lmss.sali.org/R78xJfSMpJ2ZUUUlYdzfUvC",
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/R7txERXQ85pCIryX6tF28pW": {
+   "deprecated": false,
+   "label": "Broadcasting Law",
+   "parents": [
+    "http://lmss.sali.org/RCqv8NPV0ddd3YmYpr1RMuX"
+   ]
+  },
+  "http://lmss.sali.org/R7u2oTEkyPQN6Ut84t3YUez": {
+   "deprecated": false,
+   "label": "Non-Contributory Benefit",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/R7uyIxTLHDGeNG0m3ZWXsmC": {
+   "deprecated": false,
+   "label": "Domain Name Registration Process",
+   "parents": [
+    "http://lmss.sali.org/RCjBhn4sl7PeEM1RmLQ3pT0"
+   ]
+  },
+  "http://lmss.sali.org/R7vfM0J4fZ9NCcg884uxgv8": {
+   "deprecated": false,
+   "label": "M&A A Preliminary Matters Practice",
+   "parents": [
+    "http://lmss.sali.org/RVLgJukt9MTZNfTewtxNIK"
+   ]
+  },
+  "http://lmss.sali.org/R7ySw3Q2ZOiM5J4f8o0nRKK": {
+   "deprecated": false,
+   "label": "Service Sales Practice",
+   "parents": [
+    "http://lmss.sali.org/RCijZPAaPw0lgYwtl8qWG67"
+   ]
+  },
+  "http://lmss.sali.org/R7yULiuUW6FwlVvfIPt13We": {
+   "deprecated": false,
+   "label": "Receivership Creation",
+   "parents": [
+    "http://lmss.sali.org/R9HPXBgZpsNyy2AbQLv1rLG"
+   ]
+  },
+  "http://lmss.sali.org/R7ycrZHHD5JqaYqf3qOIU46": {
+   "deprecated": false,
+   "label": "Monitoring",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/R807IbzdpkbOW3cWijZ1N06": {
+   "deprecated": false,
+   "label": "Interrogatories Practice",
+   "parents": [
+    "http://lmss.sali.org/RBNIcoXeUcBXVeFvlXkbGaS"
+   ]
+  },
+  "http://lmss.sali.org/R80LWzrvt9gX6eHJynn543V": {
+   "deprecated": false,
+   "label": "M&A D Ancillary Documents Practice",
+   "parents": [
+    "http://lmss.sali.org/RVLgJukt9MTZNfTewtxNIK"
+   ]
+  },
+  "http://lmss.sali.org/R80siJPXjd4LMy5bd0HwEf4": {
+   "deprecated": false,
+   "label": "Subpoena Practice",
+   "parents": [
+    "http://lmss.sali.org/RBNIcoXeUcBXVeFvlXkbGaS"
+   ]
+  },
+  "http://lmss.sali.org/R81c1psAgogF7fBsY65GnQy": {
+   "deprecated": false,
+   "label": "Prison Law",
+   "parents": [
+    "http://lmss.sali.org/RMZ6lNihK8TG4Flhco1yTy"
+   ]
+  },
+  "http://lmss.sali.org/R81q0MYebZZv26XtzcIvVJ5": {
+   "deprecated": false,
+   "label": "Disability Public Benefit",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/R83QnoAqN0L3ZwdIijon5Qc": {
+   "deprecated": false,
+   "label": "US Chapter 11 Bankruptcy - Streamlined",
+   "parents": [
+    "http://lmss.sali.org/RE5Fc26D4606fC0Cd7664845"
+   ]
+  },
+  "http://lmss.sali.org/R84K4Nv1zRRqSIU4YEOUSdH": {
+   "deprecated": false,
+   "label": "Analysis of Pre-Petition Lien Issues",
+   "parents": [
+    "http://lmss.sali.org/RDrxLQS4WPXUa6tUdBGdu2r"
+   ]
+  },
+  "http://lmss.sali.org/R84OEP4CfOdocUXySLymitN": {
+   "deprecated": false,
+   "label": "Renewable Energy Law",
+   "parents": [
+    "http://lmss.sali.org/R9pmjLDKAMzm147xIPPq5ul"
+   ]
+  },
+  "http://lmss.sali.org/R85H4hDZWq92xwwBFP7WCtM": {
+   "deprecated": false,
+   "label": "Alternative Dispute Resolution Practice",
+   "parents": [
+    "http://lmss.sali.org/R79LjWBKHCdmQKEW6zPY8Co",
+    "http://lmss.sali.org/RDigDgTiLFmt7iX3436yCOT",
+    "http://lmss.sali.org/RpNOHS1FAVVJkNXIN6L6y7"
+   ]
+  },
+  "http://lmss.sali.org/R87Iipm8ZcQkj7DnCeCY5uK": {
+   "deprecated": false,
+   "label": "Trial Preparation Practice",
+   "parents": [
+    "http://lmss.sali.org/R9dd6R73IfKyiskT5Jf62R7"
+   ]
+  },
+  "http://lmss.sali.org/R87M97iEkZoIZm400nVmw8v": {
+   "deprecated": false,
+   "label": "Prior Art Search Process",
+   "parents": [
+    "http://lmss.sali.org/R8JVOGBEzEQHWl2bYk4uQam"
+   ]
+  },
+  "http://lmss.sali.org/R87oohRQQyQ9vANv8H5W2eE": {
+   "deprecated": false,
+   "label": "Adversary Proceeding Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/R87uC5Y8OzRu9KIi2FUr408": {
+   "deprecated": false,
+   "label": "Military and Veterans Law",
+   "parents": [
+    "http://lmss.sali.org/R8YijwyycPV6XzUJaud9SB1"
+   ]
+  },
+  "http://lmss.sali.org/R885RBLazCjpVS9ZaiISRN1": {
+   "deprecated": false,
+   "label": "Fee Application Process",
+   "parents": [
+    "http://lmss.sali.org/R7rEmc9PaAz1JI1YpYZGaDg"
+   ]
+  },
+  "http://lmss.sali.org/R88iESKPlMDuSSfwDVX9scA": {
+   "deprecated": false,
+   "label": "Wage and Hour Law",
+   "parents": [
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/R89cRZ76pRgUnDFBeh5WEj8": {
+   "deprecated": false,
+   "label": "Use Tax Practice",
+   "parents": [
+    "http://lmss.sali.org/R527Rr0DAZ1Lu9VPx6QRbj"
+   ]
+  },
+  "http://lmss.sali.org/R8AC0Iq3zua7VGgBd0jCBtz": {
+   "deprecated": false,
+   "label": "Business Organizations Law",
+   "parents": [
+    "http://lmss.sali.org/RF0Bb0267149dFC8b5e349a1"
+   ]
+  },
+  "http://lmss.sali.org/R8B946ewYpMD86GqDEqxNS": {
+   "deprecated": false,
+   "label": "M&A F Regulatory and Specialty Matters Practice",
+   "parents": [
+    "http://lmss.sali.org/RVLgJukt9MTZNfTewtxNIK"
+   ]
+  },
+  "http://lmss.sali.org/R8ChCxhVnJMczYDKPYrqmXo": {
+   "deprecated": false,
+   "label": "Appropriations Practice",
+   "parents": [
+    "http://lmss.sali.org/R9p98NogvwJk1MnJgYzuiZd"
+   ]
+  },
+  "http://lmss.sali.org/R8D2A8vpEW3oEpxLRVkaVDk": {
+   "deprecated": false,
+   "label": "Personal Insolvency Law",
+   "parents": [
+    "http://lmss.sali.org/R8g9E8c4U6pZQefIjUNRuDd"
+   ]
+  },
+  "http://lmss.sali.org/R8ELRGhhhBTGpLeP16rBF4e": {
+   "deprecated": false,
+   "label": "Employment Transactions Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/R8ErtW8KCAHKPRpDlftMFEP": {
+   "deprecated": false,
+   "label": "Regulatory Disclosure Practice",
+   "parents": [
+    "http://lmss.sali.org/RDEuNPJBSNIARaYTXJwi86w"
+   ]
+  },
+  "http://lmss.sali.org/R8Gc3Ce7YAbKZLOUs4pCQuA": {
+   "deprecated": false,
+   "label": "Opinion Memo Practice",
+   "parents": [
+    "http://lmss.sali.org/R9p98NogvwJk1MnJgYzuiZd"
+   ]
+  },
+  "http://lmss.sali.org/R8HQFWxgtCe3eNwvBbsVg7v": {
+   "deprecated": false,
+   "label": "Trade Law",
+   "parents": [
+    "http://lmss.sali.org/RqNYDJtQ1pAsGPKZNEUlET"
+   ]
+  },
+  "http://lmss.sali.org/R8IDj7WyH271GZ9doQJUak5": {
+   "deprecated": false,
+   "label": "Expert Report Practice",
+   "parents": [
+    "http://lmss.sali.org/RBYrgPRNlmoj5i9Ga40OC3w"
+   ]
+  },
+  "http://lmss.sali.org/R8JVOGBEzEQHWl2bYk4uQam": {
+   "deprecated": false,
+   "label": "Patent Assessment Process",
+   "parents": [
+    "http://lmss.sali.org/RD3LBDAXqjURNXVGHaWXf7s"
+   ]
+  },
+  "http://lmss.sali.org/R8MAmTBc82xZT9VaEycbDqC": {
+   "deprecated": false,
+   "label": "Manuals Practice",
+   "parents": [
+    "http://lmss.sali.org/R9p98NogvwJk1MnJgYzuiZd"
+   ]
+  },
+  "http://lmss.sali.org/R8MPA0nW0Gq0fU5SWRasF7O": {
+   "deprecated": false,
+   "label": "Asset Valuation Practice",
+   "parents": [
+    "http://lmss.sali.org/R957mHhJSapbowW1nGWXSwT"
+   ]
+  },
+  "http://lmss.sali.org/R8NS2clrdzMdZxaKZRr45Tj": {
+   "deprecated": false,
+   "label": "Forest Resources Law",
+   "parents": [
+    "http://lmss.sali.org/RRfuF3AuewVT4SR15di375"
+   ]
+  },
+  "http://lmss.sali.org/R8RaxtAg8qZWpNrONQuwXKz": {
+   "deprecated": false,
+   "label": "Invalidity Analysis Practice",
+   "parents": [
+    "http://lmss.sali.org/RVZJBUCRB7cgWN1CIbeJJq"
+   ]
+  },
+  "http://lmss.sali.org/R8SXsuhOb76PDAHy1Sk1iYU": {
+   "deprecated": false,
+   "label": "Employee Stock Ownership Plans Law",
+   "parents": [
+    "http://lmss.sali.org/RB7pLfw7zqXtd20kKg7EcOA",
+    "http://lmss.sali.org/RDGdgxwCGXpkY1zfT2WwGl9",
+    "http://lmss.sali.org/RDR762ETZykxzu0RfYBxNu9"
+   ]
+  },
+  "http://lmss.sali.org/R8UrHJDrzF2ObtDUoWsJxWw": {
+   "deprecated": false,
+   "label": "Project Finance Law",
+   "parents": [
+    "http://lmss.sali.org/R8YijwyycPV6XzUJaud9SB1"
+   ]
+  },
+  "http://lmss.sali.org/R8WYf37UwnwiWdGzFILxGgT": {
+   "deprecated": false,
+   "label": "Demand Letter Practice",
+   "parents": [
+    "http://lmss.sali.org/RDa0Qu7gpJEIhpO0REOfc1p"
+   ]
+  },
+  "http://lmss.sali.org/R8XbDT15o2VgPwJQmeNM4Y": {
+   "deprecated": false,
+   "label": "Financial Reporting Law",
+   "parents": [
+    "http://lmss.sali.org/RB7pLfw7zqXtd20kKg7EcOA"
+   ]
+  },
+  "http://lmss.sali.org/R8YijwyycPV6XzUJaud9SB1": {
+   "deprecated": false,
+   "label": "Public and Administrative Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/R8Zhd0So57YTwCncrDosIpy": {
+   "deprecated": false,
+   "label": "Commercial Finance Law",
+   "parents": [
+    "http://lmss.sali.org/RDhhApr0eDVle3F076WAVct"
+   ]
+  },
+  "http://lmss.sali.org/R8a69mb9gzRyUSQsZdwSiA8": {
+   "deprecated": false,
+   "label": "Mortgage Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/R8a7iojo7eVrZ8CWO44QE0G": {
+   "deprecated": false,
+   "label": "Public Health and Welfare Law",
+   "parents": [
+    "http://lmss.sali.org/R8YijwyycPV6XzUJaud9SB1"
+   ]
+  },
+  "http://lmss.sali.org/R8afVWfZ0cr5TifIBZTdpL2": {
+   "deprecated": false,
+   "label": "Anti-Corruption Law",
+   "parents": [
+    "http://lmss.sali.org/RMZ6lNihK8TG4Flhco1yTy"
+   ]
+  },
+  "http://lmss.sali.org/R8ahNpo9LcSTDkp9Tw5GbCA": {
+   "deprecated": false,
+   "label": "Analysis of Documents Practice",
+   "parents": [
+    "http://lmss.sali.org/RB5lx7xpeCS48DusHwMKcU3"
+   ]
+  },
+  "http://lmss.sali.org/R8bfgtLjBBFVskONeODDENh": {
+   "deprecated": false,
+   "label": "Nuclear Law",
+   "parents": [
+    "http://lmss.sali.org/R9pmjLDKAMzm147xIPPq5ul"
+   ]
+  },
+  "http://lmss.sali.org/R8bs2IGOdHj0EAVOmcrj2WO": {
+   "deprecated": false,
+   "label": "Post-Trial Practice",
+   "parents": [
+    "http://lmss.sali.org/RBgzWJQz52CrObfGXDKH1t7"
+   ]
+  },
+  "http://lmss.sali.org/R8dZ6ebqbuHCjjAa6BuUsPY": {
+   "deprecated": false,
+   "label": "Document and File Management",
+   "parents": [
+    "http://lmss.sali.org/RNlaIvo9pK9MgOcwKug5on"
+   ]
+  },
+  "http://lmss.sali.org/R8dzBinEu74hweO684juq2q": {
+   "deprecated": false,
+   "label": "Claims Filing Practice",
+   "parents": [
+    "http://lmss.sali.org/R0AuW63fjdVitHseE1v4yx"
+   ]
+  },
+  "http://lmss.sali.org/R8f088bmlfkWDbXdJj9nQD9": {
+   "deprecated": false,
+   "label": "Employment Discrimination Law",
+   "parents": [
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/R8fzWEKtWKW1yvJOvOVsILf": {
+   "deprecated": false,
+   "label": "Contaminant Cleanup Law",
+   "parents": [
+    "http://lmss.sali.org/RRfuF3AuewVT4SR15di375"
+   ]
+  },
+  "http://lmss.sali.org/R8g9E8c4U6pZQefIjUNRuDd": {
+   "deprecated": false,
+   "label": "Bankruptcy, Insolvency, and Restructuring Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/R8hJCf4Ih6iuFXsxeK7e6zU": {
+   "deprecated": false,
+   "label": "Privacy Law",
+   "parents": [
+    "http://lmss.sali.org/R7kUD6H5adQ83mCKuHjT5JD"
+   ]
+  },
+  "http://lmss.sali.org/R8hxEt7Bu7TpXSSOoTCTI7c": {
+   "deprecated": false,
+   "label": "Employment Application Process",
+   "parents": [
+    "http://lmss.sali.org/R7rEmc9PaAz1JI1YpYZGaDg"
+   ]
+  },
+  "http://lmss.sali.org/R8iwArPqagHD0KLfZ5vM52F": {
+   "deprecated": false,
+   "label": "Waste Management Law",
+   "parents": [
+    "http://lmss.sali.org/RRfuF3AuewVT4SR15di375"
+   ]
+  },
+  "http://lmss.sali.org/R8iwuYOjEZFcHyzVQeXJql": {
+   "deprecated": false,
+   "label": "Individual Rights Law",
+   "parents": [
+    "http://lmss.sali.org/R07tQM5sYugYGBPQS571s5"
+   ]
+  },
+  "http://lmss.sali.org/R8jIME6R6CGfg4HVobxUSt": {
+   "deprecated": false,
+   "label": "Tax Credits Law",
+   "parents": [
+    "http://lmss.sali.org/RDGdgxwCGXpkY1zfT2WwGl9"
+   ]
+  },
+  "http://lmss.sali.org/R8kzhwTd7KeEPjyAyHRAkAb": {
+   "deprecated": false,
+   "label": "Defending Deposition",
+   "parents": [
+    "http://lmss.sali.org/RBvtywUiDKBUTbufifIxsAh"
+   ]
+  },
+  "http://lmss.sali.org/R8lIxHjmURmLABE4xFIDny8": {
+   "deprecated": false,
+   "label": "Plant Patent Registration",
+   "parents": [
+    "http://lmss.sali.org/RD3LBDAXqjURNXVGHaWXf7s"
+   ]
+  },
+  "http://lmss.sali.org/R8lmBq0wKyXYXR8m7enLUig": {
+   "deprecated": false,
+   "label": "Collective Bargaining Event",
+   "parents": [
+    "http://lmss.sali.org/RCgV7EJVSCJGEILuJzCYEpz"
+   ]
+  },
+  "http://lmss.sali.org/R8lqqKPmifNK2vDWzRQGbVw": {
+   "deprecated": false,
+   "label": "Personal Property Law",
+   "parents": [
+    "http://lmss.sali.org/R7MK1XmyjtYxZKg8Iw4ZN4K"
+   ]
+  },
+  "http://lmss.sali.org/R8nPMRM8xK1s7egzCI4hynj": {
+   "deprecated": false,
+   "label": "Air Quality Law",
+   "parents": [
+    "http://lmss.sali.org/RRfuF3AuewVT4SR15di375"
+   ]
+  },
+  "http://lmss.sali.org/R8nycgMSnQGSzh9LvnqnhQ7": {
+   "deprecated": false,
+   "label": "Debt Financing Practice",
+   "parents": [
+    "http://lmss.sali.org/RZGfmXsIBYoRaOo5gXdeTP"
+   ]
+  },
+  "http://lmss.sali.org/R8oRDmj1uAhyqwCXdWIfRGM": {
+   "deprecated": false,
+   "label": "Investment Advisor Law",
+   "parents": [
+    "http://lmss.sali.org/RCF0BMeSwppddfM6cp6AUBK"
+   ]
+  },
+  "http://lmss.sali.org/R8ow2FiOdSYyB5EyKoPqf2j": {
+   "deprecated": false,
+   "label": "Analysis of Severance Arrangement Issues",
+   "parents": [
+    "http://lmss.sali.org/RC64ZzunlH8jxxkzGOC3ItS"
+   ]
+  },
+  "http://lmss.sali.org/R8owgv1EH7cRMY6LFgcBD2a": {
+   "deprecated": false,
+   "label": "Foreign Direct Investment Review",
+   "parents": [
+    "http://lmss.sali.org/R7898901BE0daF16ddaD4ec8",
+    "http://lmss.sali.org/R7epmKzXnQGUjQ78UEKxoTG"
+   ]
+  },
+  "http://lmss.sali.org/R8phitqyUIXJ4ZdLaJjabna": {
+   "deprecated": false,
+   "label": "Trademark and Trade Dress Law",
+   "parents": [
+    "http://lmss.sali.org/RDdMucRftztKt4Ag7WzUxX"
+   ]
+  },
+  "http://lmss.sali.org/R8qXyQWtgLaxaZ358rryguJ": {
+   "deprecated": false,
+   "label": "Analysis of Monthly Operating Reports",
+   "parents": [
+    "http://lmss.sali.org/RVepUKz5GeHoBckLITWcMT"
+   ]
+  },
+  "http://lmss.sali.org/R8rAbQdKc9sVbdfyXawHuc4": {
+   "deprecated": false,
+   "label": "Design Patent Registration",
+   "parents": [
+    "http://lmss.sali.org/RD3LBDAXqjURNXVGHaWXf7s"
+   ]
+  },
+  "http://lmss.sali.org/R8rHQa0gtDXGl7hzMKn98p2": {
+   "deprecated": false,
+   "label": "Analysis of Financial Reports",
+   "parents": [
+    "http://lmss.sali.org/RDrxLQS4WPXUa6tUdBGdu2r"
+   ]
+  },
+  "http://lmss.sali.org/R8rd3ksoSQ6HG1znf9z0EbT": {
+   "deprecated": false,
+   "label": "Derivatives and Futures Law",
+   "parents": [
+    "http://lmss.sali.org/RCF0BMeSwppddfM6cp6AUBK"
+   ]
+  },
+  "http://lmss.sali.org/R8rmINPJcI5dRjZrlQZA8v6": {
+   "deprecated": false,
+   "label": "Trusts and Estate Planning Law",
+   "parents": [
+    "http://lmss.sali.org/RBFgL4Dth9VONjmIdH0bEOs"
+   ]
+  },
+  "http://lmss.sali.org/R8sIipxJfqJ8ILg1TS3HBY9": {
+   "deprecated": false,
+   "label": "Grass Roots Organization and Management",
+   "parents": [
+    "http://lmss.sali.org/R9p98NogvwJk1MnJgYzuiZd"
+   ]
+  },
+  "http://lmss.sali.org/R8sLSP3fcYlpo2TNHbyFkQ8": {
+   "deprecated": false,
+   "label": "Secondary Offering Practice",
+   "parents": [
+    "http://lmss.sali.org/R5mVKmojg3FKSzxupI6FLy"
+   ]
+  },
+  "http://lmss.sali.org/R8v75O5vRYnYeS0trBpOieK": {
+   "deprecated": false,
+   "label": "Assessment of Eligibility for Public Benefits",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/R8vSZ41a2OJv2cBFFNL6DWq": {
+   "deprecated": false,
+   "label": "Analysis of Benefits Plans",
+   "parents": [
+    "http://lmss.sali.org/RCNQdoTDumXxFCbORNgfrm7"
+   ]
+  },
+  "http://lmss.sali.org/R8x520MB0xME0o4Wrg2o1so": {
+   "deprecated": false,
+   "label": "International Trade Practice",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/R8xB67rtMDMgJgiTMAX9UXW": {
+   "deprecated": false,
+   "label": "Law of Obligations",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe": {
+   "deprecated": false,
+   "label": "Public Benefits",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/R957mHhJSapbowW1nGWXSwT": {
+   "deprecated": false,
+   "label": "Asset Analysis",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/R97fVfsGrxXjdTlPquAgu6R": {
+   "deprecated": false,
+   "label": "Government Access and Disclosure Law",
+   "parents": [
+    "http://lmss.sali.org/R7kUD6H5adQ83mCKuHjT5JD"
+   ]
+  },
+  "http://lmss.sali.org/R98Nl8TIWXrcnfVBppZwytP": {
+   "deprecated": false,
+   "label": "Government Appropriations Practice",
+   "parents": [
+    "http://lmss.sali.org/R8ChCxhVnJMczYDKPYrqmXo"
+   ]
+  },
+  "http://lmss.sali.org/R995bX2KYLkMP0nefaBtEnq": {
+   "deprecated": false,
+   "label": "Eminent Domain Law",
+   "parents": [
+    "http://lmss.sali.org/RDb8aZxNJsmCvQGbfiFyfI7"
+   ]
+  },
+  "http://lmss.sali.org/R9ABG3dfhVDQUvRmg24IImI": {
+   "deprecated": false,
+   "label": "US Chapter 13 Bankruptcy",
+   "parents": [
+    "http://lmss.sali.org/R7Jo3gp8LjhpdJNXYE9ow95",
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI",
+    "http://lmss.sali.org/RBnSXvwm8EPPRhNuxQD8avo"
+   ]
+  },
+  "http://lmss.sali.org/R9C5HcTGpZz9eYQaOrTS9e": {
+   "deprecated": false,
+   "label": "Disability Insurance Law",
+   "parents": [
+    "http://lmss.sali.org/R78xJfSMpJ2ZUUUlYdzfUvC",
+    "http://lmss.sali.org/RDFhkhLQDtnN9dqbZSYSlpC"
+   ]
+  },
+  "http://lmss.sali.org/R9C8kvaHqPiEx12rDZXvLn": {
+   "deprecated": false,
+   "label": "Asset Sales Practice",
+   "parents": [
+    "http://lmss.sali.org/RCijZPAaPw0lgYwtl8qWG67",
+    "http://lmss.sali.org/RlOHXQDunuaC2onsYyruMi"
+   ]
+  },
+  "http://lmss.sali.org/R9CFyriAc6mYKoNAwyAPwuO": {
+   "deprecated": false,
+   "label": "Employee Rights Campaigns Practice",
+   "parents": [
+    "http://lmss.sali.org/RxNwDQ5PLYnwvIGnKx1FwR"
+   ]
+  },
+  "http://lmss.sali.org/R9D5adF31jyoGwDMLDH2YXJ": {
+   "deprecated": false,
+   "label": "Asset Forfeiture Law",
+   "parents": [
+    "http://lmss.sali.org/RMZ6lNihK8TG4Flhco1yTy"
+   ]
+  },
+  "http://lmss.sali.org/R9E9DMpMmBUkSNCwS8dpv9X": {
+   "deprecated": false,
+   "label": "Zoning Map Amendments",
+   "parents": [
+    "http://lmss.sali.org/R9UmIB7M3FM4ZjzKbv8zbId"
+   ]
+  },
+  "http://lmss.sali.org/R9GiJsMoTZg1cqRPGgwmQ2H": {
+   "deprecated": false,
+   "label": "Trademark Renewal Process",
+   "parents": [
+    "http://lmss.sali.org/Rb9ymr4tGQwciL1lrwg0UN"
+   ]
+  },
+  "http://lmss.sali.org/R9HPWCZUhOAniaeM37hZVY1": {
+   "deprecated": false,
+   "label": "Securitization Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/R9HPXBgZpsNyy2AbQLv1rLG": {
+   "deprecated": false,
+   "label": "Out-of-Court Restructuring",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/R9IoAlyOWrsbtjuz7qo2cd7": {
+   "deprecated": false,
+   "label": "Export Controls Practice",
+   "parents": [
+    "http://lmss.sali.org/R8x520MB0xME0o4Wrg2o1so"
+   ]
+  },
+  "http://lmss.sali.org/R9JHul9FKmkFasxXopMmrpq": {
+   "deprecated": false,
+   "label": "Affidavit / Declaration Practice",
+   "parents": [
+    "http://lmss.sali.org/R79LjWBKHCdmQKEW6zPY8Co"
+   ]
+  },
+  "http://lmss.sali.org/R9Ja1m4FrybHKTH0BWbqz5M": {
+   "deprecated": false,
+   "label": "Income Tax Practice",
+   "parents": [
+    "http://lmss.sali.org/R527Rr0DAZ1Lu9VPx6QRbj"
+   ]
+  },
+  "http://lmss.sali.org/R9JkqKed1jktjgwaeiLc7ru": {
+   "deprecated": false,
+   "label": "Liquidation Bankruptcy",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/R9Mw0y1sYeTkDl6Po3b4ViW": {
+   "deprecated": false,
+   "label": "Islamic Law",
+   "parents": [
+    "http://lmss.sali.org/RBkzNeCV70lWNDKaIVq358i"
+   ]
+  },
+  "http://lmss.sali.org/R9OVvZrP50aExKprI0es912": {
+   "deprecated": false,
+   "label": "Jewish Law",
+   "parents": [
+    "http://lmss.sali.org/RBkzNeCV70lWNDKaIVq358i"
+   ]
+  },
+  "http://lmss.sali.org/R9PFGT7QJlJ0ok1aBbxJMah": {
+   "deprecated": false,
+   "label": "M&A K Deal Management Practice",
+   "parents": [
+    "http://lmss.sali.org/RVLgJukt9MTZNfTewtxNIK"
+   ]
+  },
+  "http://lmss.sali.org/R9Q0CDspQRVH8CNYIeLKiYk": {
+   "deprecated": false,
+   "label": "Food and Drug Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/R9Q4kB7yGIbUD9aMTcdvOG6": {
+   "deprecated": false,
+   "label": "Fund Formation Practice",
+   "parents": [
+    "http://lmss.sali.org/R7K2qUhID6JtseZQoE6bEEf",
+    "http://lmss.sali.org/RvpVqC4Gt7SDHOy4JCOKCy"
+   ]
+  },
+  "http://lmss.sali.org/R9RCdjvhu6yHEs582uKchlL": {
+   "deprecated": false,
+   "label": "Analysis of Insurance Considerations",
+   "parents": [
+    "http://lmss.sali.org/RDrxLQS4WPXUa6tUdBGdu2r"
+   ]
+  },
+  "http://lmss.sali.org/R9S2EhOfmkyvLAnWE5nnULo": {
+   "deprecated": false,
+   "label": "Analysis of Use of Cash",
+   "parents": [
+    "http://lmss.sali.org/RDrxLQS4WPXUa6tUdBGdu2r"
+   ]
+  },
+  "http://lmss.sali.org/R9UP7mqEbZQpRexI7OBUXQm": {
+   "deprecated": false,
+   "label": "Expert Deposition Practice",
+   "parents": [
+    "http://lmss.sali.org/RBYrgPRNlmoj5i9Ga40OC3w",
+    "http://lmss.sali.org/RDrCoGiMIXR6TcVXppICUT5"
+   ]
+  },
+  "http://lmss.sali.org/R9UmIB7M3FM4ZjzKbv8zbId": {
+   "deprecated": false,
+   "label": "Zoning Document Amendments",
+   "parents": [
+    "http://lmss.sali.org/RLIW6W1ctClGqwD8mjbMeQ"
+   ]
+  },
+  "http://lmss.sali.org/R9WauLukPXgSHKmovMisEfr": {
+   "deprecated": false,
+   "label": "Employment Health and Safety Law",
+   "parents": [
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/R9WeLPiEbGoOavw05ow5nev": {
+   "deprecated": false,
+   "label": "Analysis of Pre-Petition Debt Agreements",
+   "parents": [
+    "http://lmss.sali.org/RDrxLQS4WPXUa6tUdBGdu2r"
+   ]
+  },
+  "http://lmss.sali.org/R9bCaZjWhV1f2PgQiwzAkDm": {
+   "deprecated": false,
+   "label": "Estate Management Practice",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/R9dd6R73IfKyiskT5Jf62R7": {
+   "deprecated": false,
+   "label": "Trial Practice",
+   "parents": [
+    "http://lmss.sali.org/RBgzWJQz52CrObfGXDKH1t7"
+   ]
+  },
+  "http://lmss.sali.org/R9ftV8MHfUYUGEX3aY5zS9J": {
+   "deprecated": false,
+   "label": "Analysis of DIP Financing",
+   "parents": [
+    "http://lmss.sali.org/R9S2EhOfmkyvLAnWE5nnULo"
+   ]
+  },
+  "http://lmss.sali.org/R9gfE6kHyuByZQuBx64zEoD": {
+   "deprecated": false,
+   "label": "Relief from Stay Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/R9hR0S1zExtgPQTzV0LeyD3": {
+   "deprecated": false,
+   "label": "Discovery Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI",
+    "http://lmss.sali.org/R7ME5bcP1ep2LpnUSiBvP1T"
+   ]
+  },
+  "http://lmss.sali.org/R9igUrMQ39uK36v8plilzhG": {
+   "deprecated": false,
+   "label": "Entertainment Law",
+   "parents": [
+    "http://lmss.sali.org/Rq7yrbwVSqS8fuRtnzDx6g"
+   ]
+  },
+  "http://lmss.sali.org/R9lIayMMbGtBfT0O6Gmf2p7": {
+   "deprecated": false,
+   "label": "Sales Tax Practice",
+   "parents": [
+    "http://lmss.sali.org/R527Rr0DAZ1Lu9VPx6QRbj"
+   ]
+  },
+  "http://lmss.sali.org/R9nMt6HkjdNxIGBpR7EDpTL": {
+   "deprecated": false,
+   "label": "Analysis of Dischargeability Issues",
+   "parents": [
+    "http://lmss.sali.org/RDrxLQS4WPXUa6tUdBGdu2r"
+   ]
+  },
+  "http://lmss.sali.org/R9p98NogvwJk1MnJgYzuiZd": {
+   "deprecated": false,
+   "label": "Advisory Service",
+   "parents": [
+    "http://lmss.sali.org/RDK1QEdQg1T8B5HQqMK2pZN"
+   ]
+  },
+  "http://lmss.sali.org/R9pmjLDKAMzm147xIPPq5ul": {
+   "deprecated": false,
+   "label": "Energy Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/R9qWOyiOCY9v0cF2P0cRjvx": {
+   "deprecated": false,
+   "label": "Asset-Based Lending Practice",
+   "parents": [
+    "http://lmss.sali.org/RmiM5JwX7zJYQs8QRneJYR"
+   ]
+  },
+  "http://lmss.sali.org/R9qjABGONgw3rbekxhtcxZh": {
+   "deprecated": false,
+   "label": "Transportation Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/R9rifs7NjzRgsR68E9u87wA": {
+   "deprecated": false,
+   "label": "Lender Liability Law",
+   "parents": [
+    "http://lmss.sali.org/RDhhApr0eDVle3F076WAVct"
+   ]
+  },
+  "http://lmss.sali.org/R9tA1NC7tjVzG64HW0PLaRb": {
+   "deprecated": false,
+   "label": "Immigration Service",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/R9v922zEDjLTzShv6ZTmRGm": {
+   "deprecated": false,
+   "label": "Custody Law",
+   "parents": [
+    "http://lmss.sali.org/R78xJfSMpJ2ZUUUlYdzfUvC",
+    "http://lmss.sali.org/RBFgL4Dth9VONjmIdH0bEOs"
+   ]
+  },
+  "http://lmss.sali.org/R9yqnXWcGhtBOudF4GuEVPs": {
+   "deprecated": false,
+   "label": "Estate Planning Practice",
+   "parents": [
+    "http://lmss.sali.org/R9bCaZjWhV1f2PgQiwzAkDm"
+   ]
+  },
+  "http://lmss.sali.org/R9ytmPdgahEqzmq3LfI7ak": {
+   "deprecated": false,
+   "label": "Processing of Documents Practice",
+   "parents": [
+    "http://lmss.sali.org/RB5lx7xpeCS48DusHwMKcU3"
+   ]
+  },
+  "http://lmss.sali.org/R9zgcjBBIdWMnwIR8nqsoS8": {
+   "deprecated": false,
+   "label": "Mediation Practice",
+   "parents": [
+    "http://lmss.sali.org/R85H4hDZWq92xwwBFP7WCtM"
+   ]
+  },
+  "http://lmss.sali.org/RB225Fr8BeyqZIG3hy3W8JG": {
+   "deprecated": false,
+   "label": "Estate Administration Practice",
+   "parents": [
+    "http://lmss.sali.org/R9bCaZjWhV1f2PgQiwzAkDm"
+   ]
+  },
+  "http://lmss.sali.org/RB2ewx2zez6oHmbqiPBwmgV": {
+   "deprecated": false,
+   "label": "Asset Due Diligence Practice",
+   "parents": [
+    "http://lmss.sali.org/R957mHhJSapbowW1nGWXSwT"
+   ]
+  },
+  "http://lmss.sali.org/RB2sCkb5dZ38tzkavJZPazV": {
+   "deprecated": false,
+   "label": "Presentation of Documents Practice",
+   "parents": [
+    "http://lmss.sali.org/RB5lx7xpeCS48DusHwMKcU3"
+   ]
+  },
+  "http://lmss.sali.org/RB3Tf0tsno9NYq527hwWCBn": {
+   "deprecated": false,
+   "label": "M&A I Integration Matters Practice",
+   "parents": [
+    "http://lmss.sali.org/RVLgJukt9MTZNfTewtxNIK"
+   ]
+  },
+  "http://lmss.sali.org/RB5BLG1zQJq0HkrAIYCLZty": {
+   "deprecated": false,
+   "label": "Organized Crime Law",
+   "parents": [
+    "http://lmss.sali.org/RMZ6lNihK8TG4Flhco1yTy"
+   ]
+  },
+  "http://lmss.sali.org/RB5lx7xpeCS48DusHwMKcU3": {
+   "deprecated": false,
+   "label": "Document Collection and Production Practice",
+   "parents": [
+    "http://lmss.sali.org/R9hR0S1zExtgPQTzV0LeyD3"
+   ]
+  },
+  "http://lmss.sali.org/RB7pLfw7zqXtd20kKg7EcOA": {
+   "deprecated": false,
+   "label": "Corporate Governance Law",
+   "parents": [
+    "http://lmss.sali.org/RF0Bb0267149dFC8b5e349a1"
+   ]
+  },
+  "http://lmss.sali.org/RB8ihlqZcfvQMRDiszK0psl": {
+   "deprecated": false,
+   "label": "Licensing Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/RB8sJgJULV5fZr0pI7KVHHJ": {
+   "deprecated": false,
+   "label": "Crisis Communications Practice",
+   "parents": [
+    "http://lmss.sali.org/RBibKbig5QuS9ec9M3W5136"
+   ]
+  },
+  "http://lmss.sali.org/RBArUb825Hom37vW5th363I": {
+   "deprecated": false,
+   "label": "Patent Opposition Process",
+   "parents": [
+    "http://lmss.sali.org/RCQCiKMTNRjrI3JbFdOhXu2",
+    "http://lmss.sali.org/RD3LBDAXqjURNXVGHaWXf7s"
+   ]
+  },
+  "http://lmss.sali.org/RBAslwjHggAEqEvEC7C8oWJ": {
+   "deprecated": false,
+   "label": "Government Relations",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/RBBS5weN9oAuLXMsILjB9RK": {
+   "deprecated": false,
+   "label": "Bankruptcy Case Closure Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RBBu1oEeGLOZwYrYMPTvgfz": {
+   "deprecated": false,
+   "label": "Co-Party Coordination",
+   "parents": [
+    "http://lmss.sali.org/RNlaIvo9pK9MgOcwKug5on"
+   ]
+  },
+  "http://lmss.sali.org/RBDxJqKjmdMUW79M90WV1Rk": {
+   "deprecated": false,
+   "label": "Employment Objection Process",
+   "parents": [
+    "http://lmss.sali.org/R7rEmc9PaAz1JI1YpYZGaDg"
+   ]
+  },
+  "http://lmss.sali.org/RBELr11Jgeg3kZ8qb7nqfC5": {
+   "deprecated": false,
+   "label": "Shelf Takedown",
+   "parents": [
+    "http://lmss.sali.org/R8sLSP3fcYlpo2TNHbyFkQ8"
+   ]
+  },
+  "http://lmss.sali.org/RBFQCPcpMnfZ25UzTt5k770": {
+   "deprecated": false,
+   "label": "Non-Profit Formation Practice",
+   "parents": [
+    "http://lmss.sali.org/RCbyTWtFSAZ87yEK8J1VaD"
+   ]
+  },
+  "http://lmss.sali.org/RBFgL4Dth9VONjmIdH0bEOs": {
+   "deprecated": false,
+   "label": "Personal and Family Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RBGaYz0rr5Dh0Sjxu0Z6DHx": {
+   "deprecated": false,
+   "label": "Corporate Insolvency Law",
+   "parents": [
+    "http://lmss.sali.org/R8g9E8c4U6pZQefIjUNRuDd"
+   ]
+  },
+  "http://lmss.sali.org/RBGazseZqCbAWmgxQINEB4i": {
+   "deprecated": false,
+   "label": "Preservation of Documents Practice",
+   "parents": [
+    "http://lmss.sali.org/RB5lx7xpeCS48DusHwMKcU3"
+   ]
+  },
+  "http://lmss.sali.org/RBGwrXLh0uuXtUN70lvWZao": {
+   "deprecated": false,
+   "label": "Investment Companies Law",
+   "parents": [
+    "http://lmss.sali.org/RCF0BMeSwppddfM6cp6AUBK"
+   ]
+  },
+  "http://lmss.sali.org/RBHzq2yqYL8JEktmzbPwYOP": {
+   "deprecated": false,
+   "label": "Trade Safeguards Dispute",
+   "parents": [
+    "http://lmss.sali.org/RCQCiKMTNRjrI3JbFdOhXu2"
+   ]
+  },
+  "http://lmss.sali.org/RBId9f3jW4zEqooPvShqi6Q": {
+   "deprecated": false,
+   "label": "Product Liability Law",
+   "parents": [
+    "http://lmss.sali.org/R7MK1XmyjtYxZKg8Iw4ZN4K"
+   ]
+  },
+  "http://lmss.sali.org/RBInEBiBM9AXI15yzeZXun": {
+   "deprecated": false,
+   "label": "Separation Agreement  Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/RBK3iLQxs59fBGIMb7aRqq4": {
+   "deprecated": false,
+   "label": "Examiner Investigation Practice",
+   "parents": [
+    "http://lmss.sali.org/R957mHhJSapbowW1nGWXSwT"
+   ]
+  },
+  "http://lmss.sali.org/RBKT1I6J8ce2Gs6xwwFcUTr": {
+   "deprecated": false,
+   "label": "Appellate Practice",
+   "parents": [
+    "http://lmss.sali.org/R79LjWBKHCdmQKEW6zPY8Co"
+   ]
+  },
+  "http://lmss.sali.org/RBKTWRbwGg6abugwd5wdta9": {
+   "deprecated": false,
+   "label": "Mother and Child Health Public Benefit",
+   "parents": [
+    "http://lmss.sali.org/RCJp6a5TjeoT3FpwDKff9ux"
+   ]
+  },
+  "http://lmss.sali.org/RBKdkT6bMp8b6YpEo5MBDvA": {
+   "deprecated": false,
+   "label": "Insolvency Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RBMcwJmi1qbptRmfbZDjEDI": {
+   "deprecated": false,
+   "label": "Disaster Relief",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/RBN9zTYlrd1Dt84iS3QO5fp": {
+   "deprecated": false,
+   "label": "Cryptocurrency Law",
+   "parents": [
+    "http://lmss.sali.org/R7meQhKYGkcA57UZ7v4JOdA",
+    "http://lmss.sali.org/RCF0BMeSwppddfM6cp6AUBK"
+   ]
+  },
+  "http://lmss.sali.org/RBNIcoXeUcBXVeFvlXkbGaS": {
+   "deprecated": false,
+   "label": "Written Discovery Practice",
+   "parents": [
+    "http://lmss.sali.org/R9hR0S1zExtgPQTzV0LeyD3"
+   ]
+  },
+  "http://lmss.sali.org/RBOmB8SPSdNv5XMctp75Nkj": {
+   "deprecated": false,
+   "label": "Public Comment Practice",
+   "parents": [
+    "http://lmss.sali.org/RBAslwjHggAEqEvEC7C8oWJ"
+   ]
+  },
+  "http://lmss.sali.org/RBP6KofTlOtkcUP4f37rh7j": {
+   "deprecated": false,
+   "label": "Water Quality Law",
+   "parents": [
+    "http://lmss.sali.org/RRfuF3AuewVT4SR15di375"
+   ]
+  },
+  "http://lmss.sali.org/RBPXnmHenr0ep7iAzjk9Yhn": {
+   "deprecated": false,
+   "label": "Debt Collection Practice",
+   "parents": [
+    "http://lmss.sali.org/RDa0Qu7gpJEIhpO0REOfc1p"
+   ]
+  },
+  "http://lmss.sali.org/RBQiW39W3CDhHVyOO8bGdhH": {
+   "deprecated": false,
+   "label": "Debt Collection Law",
+   "parents": [
+    "http://lmss.sali.org/RDhhApr0eDVle3F076WAVct"
+   ]
+  },
+  "http://lmss.sali.org/RBRFbcLrB1lpr9nTrUMEVZP": {
+   "deprecated": false,
+   "label": "Post-Grant Review",
+   "parents": [
+    "http://lmss.sali.org/RBqTXginiTXVwXPwiLfOuDR",
+    "http://lmss.sali.org/RCQCiKMTNRjrI3JbFdOhXu2"
+   ]
+  },
+  "http://lmss.sali.org/RBULGg2FFyRHBhJSE0GP8n3": {
+   "deprecated": false,
+   "label": "Old Age Public Benefits",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/RBVjbydIKkqjIFP0kPyqCJP": {
+   "deprecated": false,
+   "label": "US Chapter 15 Bankruptcy",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7": {
+   "deprecated": false,
+   "label": "Regulatory Services (Non-Dispute)",
+   "parents": [
+    "http://lmss.sali.org/RDK1QEdQg1T8B5HQqMK2pZN"
+   ]
+  },
+  "http://lmss.sali.org/RBXuNdDDsjEhgwsBBejAjWB": {
+   "deprecated": false,
+   "label": "In-home Supportive Service Disability Benefit",
+   "parents": [
+    "http://lmss.sali.org/R81q0MYebZZv26XtzcIvVJ5"
+   ]
+  },
+  "http://lmss.sali.org/RBYHspF2cClL6YzpLgQJNTG": {
+   "deprecated": false,
+   "label": "Corporate Governance Analysis",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RBYrgPRNlmoj5i9Ga40OC3w": {
+   "deprecated": false,
+   "label": "Expert Practice",
+   "parents": [
+    "http://lmss.sali.org/R7ME5bcP1ep2LpnUSiBvP1T"
+   ]
+  },
+  "http://lmss.sali.org/RBZ64KRJIK7YDPikYT78aRU": {
+   "deprecated": false,
+   "label": "Unemployment Public Benefits",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/RBZ6lzCFbD2wuY0VCjWd1CQ": {
+   "deprecated": false,
+   "label": "Exchanges Law",
+   "parents": [
+    "http://lmss.sali.org/RCF0BMeSwppddfM6cp6AUBK"
+   ]
+  },
+  "http://lmss.sali.org/RBbZiBjrGLfGZJoHRTU1ax3": {
+   "deprecated": false,
+   "label": "Coalition Formation and Management Practice",
+   "parents": [
+    "http://lmss.sali.org/R9p98NogvwJk1MnJgYzuiZd"
+   ]
+  },
+  "http://lmss.sali.org/RBd6mCquEANjUvn59AqC7Sj": {
+   "deprecated": false,
+   "label": "Motor Vehicle Law",
+   "parents": [
+    "http://lmss.sali.org/R9qjABGONgw3rbekxhtcxZh"
+   ]
+  },
+  "http://lmss.sali.org/RBg7k9MzbiXRTuyNAP63iJQ": {
+   "deprecated": false,
+   "label": "Domestication Action",
+   "parents": [
+    "http://lmss.sali.org/RDa0Qu7gpJEIhpO0REOfc1p"
+   ]
+  },
+  "http://lmss.sali.org/RBga8WBazn3ZXEar68Kttaj": {
+   "deprecated": false,
+   "label": "Accident Benefits Law",
+   "parents": [
+    "http://lmss.sali.org/R78xJfSMpJ2ZUUUlYdzfUvC",
+    "http://lmss.sali.org/RDFhkhLQDtnN9dqbZSYSlpC"
+   ]
+  },
+  "http://lmss.sali.org/RBgyUJt7qyOEtnXbAg6mdTJ": {
+   "deprecated": false,
+   "label": "Health Public Benefit",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/RBgzWJQz52CrObfGXDKH1t7": {
+   "deprecated": false,
+   "label": "Trial Court Practice",
+   "parents": [
+    "http://lmss.sali.org/R79LjWBKHCdmQKEW6zPY8Co",
+    "http://lmss.sali.org/R87oohRQQyQ9vANv8H5W2eE"
+   ]
+  },
+  "http://lmss.sali.org/RBibKbig5QuS9ec9M3W5136": {
+   "deprecated": false,
+   "label": "Strategic Communications Practice",
+   "parents": [
+    "http://lmss.sali.org/R9p98NogvwJk1MnJgYzuiZd"
+   ]
+  },
+  "http://lmss.sali.org/RBioeVhKaUUVmf39x6B5LRh": {
+   "deprecated": false,
+   "label": "Mineral Resources Law",
+   "parents": [
+    "http://lmss.sali.org/RRfuF3AuewVT4SR15di375"
+   ]
+  },
+  "http://lmss.sali.org/RBjRRoYz0X3e7wcdQXqUrXc": {
+   "deprecated": false,
+   "label": "Claims Objection Practice",
+   "parents": [
+    "http://lmss.sali.org/R0AuW63fjdVitHseE1v4yx"
+   ]
+  },
+  "http://lmss.sali.org/RBjYepK2dGo0eMf20eWQmI3": {
+   "deprecated": false,
+   "label": "Landlord Tenant Law",
+   "parents": [
+    "http://lmss.sali.org/RDb8aZxNJsmCvQGbfiFyfI7"
+   ]
+  },
+  "http://lmss.sali.org/RBkYL8CotvNoW2KRjOr0PlB": {
+   "deprecated": false,
+   "label": "Settlement Practice",
+   "parents": [
+    "http://lmss.sali.org/RDa0Qu7gpJEIhpO0REOfc1p"
+   ]
+  },
+  "http://lmss.sali.org/RBkzNeCV70lWNDKaIVq358i": {
+   "deprecated": false,
+   "label": "Religious Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RBmjE8Y2ZO03zKtLQ1gqfqG": {
+   "deprecated": false,
+   "label": "Analysis of Critical Vendor Status",
+   "parents": [
+    "http://lmss.sali.org/R6KiJE1p0Wdu1UXAXMTgZJ"
+   ]
+  },
+  "http://lmss.sali.org/RBnSXvwm8EPPRhNuxQD8avo": {
+   "deprecated": false,
+   "label": "Debt Repayment Plan Bankruptcy",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RBnWwBM1j1dxSEB6lEdw0NV": {
+   "deprecated": false,
+   "label": "Trust Formation Practice",
+   "parents": [
+    "http://lmss.sali.org/RvpVqC4Gt7SDHOy4JCOKCy"
+   ]
+  },
+  "http://lmss.sali.org/RBncmUQIMHWeCVranbsbFWT": {
+   "deprecated": false,
+   "label": "Analysis and Strategy",
+   "parents": [
+    "http://lmss.sali.org/RNlaIvo9pK9MgOcwKug5on"
+   ]
+  },
+  "http://lmss.sali.org/RBnuIEAfenTTxlF3AFiSNtc": {
+   "deprecated": false,
+   "label": "Tax Dispute Practice",
+   "parents": [
+    "http://lmss.sali.org/RpNOHS1FAVVJkNXIN6L6y7"
+   ]
+  },
+  "http://lmss.sali.org/RBos5Uv1BXXrw8xJt9qJWGr": {
+   "deprecated": false,
+   "label": "Collection of Documents Practice",
+   "parents": [
+    "http://lmss.sali.org/RB5lx7xpeCS48DusHwMKcU3"
+   ]
+  },
+  "http://lmss.sali.org/RBosma6qE0p7REgIqlUxvIR": {
+   "deprecated": false,
+   "label": "Mergers and Acquisitions Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/RBpGMXHNWL0gPXARVPLTN2A": {
+   "deprecated": false,
+   "label": "Public Finance Law",
+   "parents": [
+    "http://lmss.sali.org/R8YijwyycPV6XzUJaud9SB1"
+   ]
+  },
+  "http://lmss.sali.org/RBppyLKBZgmyuHiCBK3QYyU": {
+   "deprecated": false,
+   "label": "Fact Deposition Practice",
+   "parents": [
+    "http://lmss.sali.org/RDrCoGiMIXR6TcVXppICUT5"
+   ]
+  },
+  "http://lmss.sali.org/RBqPr9CLKLdANUwXn8o2Unj": {
+   "deprecated": false,
+   "label": "Cannabis Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RBqapTLjJVo7v5Usf0ePpnJ": {
+   "deprecated": false,
+   "label": "Business and Financial Crimes Law",
+   "parents": [
+    "http://lmss.sali.org/RMZ6lNihK8TG4Flhco1yTy"
+   ]
+  },
+  "http://lmss.sali.org/RBrUb9V2u6f7iVR1RBNsyB1": {
+   "deprecated": false,
+   "label": "Civil Contract Law",
+   "parents": [
+    "http://lmss.sali.org/RCIPwpgRpMs1eVz4vPid0pV"
+   ]
+  },
+  "http://lmss.sali.org/RBrjry4X0Uiy3k5OKO9WxxD": {
+   "deprecated": false,
+   "label": "Inquiry Practice",
+   "parents": [
+    "http://lmss.sali.org/R7epmKzXnQGUjQ78UEKxoTG"
+   ]
+  },
+  "http://lmss.sali.org/RBt0SN4pvSLYS7btxE4VScr": {
+   "deprecated": false,
+   "label": "Economic Development Service",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/RBvtywUiDKBUTbufifIxsAh": {
+   "deprecated": false,
+   "label": "Deposition Posture",
+   "parents": [
+    "http://lmss.sali.org/RDrCoGiMIXR6TcVXppICUT5"
+   ]
+  },
+  "http://lmss.sali.org/RBxjnpn5QHodww4lTfXSviX": {
+   "deprecated": false,
+   "label": "Indigenous and Tribal Religious Laws",
+   "parents": [
+    "http://lmss.sali.org/RBkzNeCV70lWNDKaIVq358i"
+   ]
+  },
+  "http://lmss.sali.org/RByMtfzwHW0Uwqj0a1kyR8s": {
+   "deprecated": false,
+   "label": "Pay Equity Law",
+   "parents": [
+    "http://lmss.sali.org/R78xJfSMpJ2ZUUUlYdzfUvC",
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/RBzBDWMpZCOFGTjRpx1wKEH": {
+   "deprecated": false,
+   "label": "Assignment for the Benefit of Creditors",
+   "parents": [
+    "http://lmss.sali.org/R9HPXBgZpsNyy2AbQLv1rLG"
+   ]
+  },
+  "http://lmss.sali.org/RBzyAZSWSminpeYOtt7zD3F": {
+   "deprecated": false,
+   "label": "Dispositive Motion Practice",
+   "parents": [
+    "http://lmss.sali.org/RCYi6mS48NndWCB54a2jYhR"
+   ]
+  },
+  "http://lmss.sali.org/RC1yLUgV1M5sBAK9A5bOeMt": {
+   "deprecated": false,
+   "label": "Roadway Closing",
+   "parents": [
+    "http://lmss.sali.org/Rxq2qQYpdo9stHOBIQhub7"
+   ]
+  },
+  "http://lmss.sali.org/RC219sYxwzJe2ULgTU8qyXA": {
+   "deprecated": false,
+   "label": "Energy Sales and Transmission Law",
+   "parents": [
+    "http://lmss.sali.org/R9pmjLDKAMzm147xIPPq5ul"
+   ]
+  },
+  "http://lmss.sali.org/RC2F0aW512qT8cDZXqfGwk5": {
+   "deprecated": false,
+   "label": "Analysis of Entity Formation",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RC3ERbtKTQuCOsKzB4vUuGm": {
+   "deprecated": false,
+   "label": "Regulatory Drafting Practice",
+   "parents": [
+    "http://lmss.sali.org/RBAslwjHggAEqEvEC7C8oWJ"
+   ]
+  },
+  "http://lmss.sali.org/RC3ypyI4A4SS1XNG9eenlB0": {
+   "deprecated": false,
+   "label": "Appellate Motions and Submissions Practice",
+   "parents": [
+    "http://lmss.sali.org/RBKT1I6J8ce2Gs6xwwFcUTr"
+   ]
+  },
+  "http://lmss.sali.org/RC64ZzunlH8jxxkzGOC3ItS": {
+   "deprecated": false,
+   "label": "Analysis of Severance Obligations",
+   "parents": [
+    "http://lmss.sali.org/RCNQdoTDumXxFCbORNgfrm7"
+   ]
+  },
+  "http://lmss.sali.org/RC6NasPvBeqth4i9eSnAiLe": {
+   "deprecated": false,
+   "label": "Estates, Gifts, and Trusts Law",
+   "parents": [
+    "http://lmss.sali.org/RcVabDAyOfCmuIYjaqoxHf"
+   ]
+  },
+  "http://lmss.sali.org/RC7bLBSXzftkulSSqeDISss": {
+   "deprecated": false,
+   "label": "Creditor Meeting and Communication Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RC8ZW78CVmvN49ghCbbISlJ": {
+   "deprecated": false,
+   "label": "Non-Profit and Tax-Exempt Organizations Law",
+   "parents": [
+    "http://lmss.sali.org/RcVabDAyOfCmuIYjaqoxHf"
+   ]
+  },
+  "http://lmss.sali.org/RC9MyQokqi26lix0igSUuVQ": {
+   "deprecated": false,
+   "label": "Private Placement Practice",
+   "parents": [
+    "http://lmss.sali.org/R5mVKmojg3FKSzxupI6FLy"
+   ]
+  },
+  "http://lmss.sali.org/RCC1A9DDkkbfArlvYUYSSG1": {
+   "deprecated": false,
+   "label": "Environmental, Social, and Governance Law",
+   "parents": [
+    "http://lmss.sali.org/R07tQM5sYugYGBPQS571s5",
+    "http://lmss.sali.org/RB7pLfw7zqXtd20kKg7EcOA",
+    "http://lmss.sali.org/RRfuF3AuewVT4SR15di375"
+   ]
+  },
+  "http://lmss.sali.org/RCC22bPzCCS3PR1Q5hBr7PO": {
+   "deprecated": false,
+   "label": "Gaming Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RCC2GjmZO3mWrOPOcd9r0Lc": {
+   "deprecated": false,
+   "label": "Regulatory Processing Service",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/RCE1XxAiarOHMvuEC76is6O": {
+   "deprecated": false,
+   "label": "Requests for Admission Practice",
+   "parents": [
+    "http://lmss.sali.org/RBNIcoXeUcBXVeFvlXkbGaS"
+   ]
+  },
+  "http://lmss.sali.org/RCElcKbdvm0BFou4q9MPHU9": {
+   "deprecated": false,
+   "label": "Copyright Registration Process",
+   "parents": [
+    "http://lmss.sali.org/RCjBhn4sl7PeEM1RmLQ3pT0"
+   ]
+  },
+  "http://lmss.sali.org/RCF0BMeSwppddfM6cp6AUBK": {
+   "deprecated": false,
+   "label": "Securities and Financial Instruments Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RCIGHedg3eTwnKxyDs3bzh8": {
+   "deprecated": false,
+   "label": "Taking Deposition",
+   "parents": [
+    "http://lmss.sali.org/RBvtywUiDKBUTbufifIxsAh"
+   ]
+  },
+  "http://lmss.sali.org/RCIPwpgRpMs1eVz4vPid0pV": {
+   "deprecated": false,
+   "label": "Contract Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RCIcMbQuMKCvFPcrqmuH7DY": {
+   "deprecated": false,
+   "label": "Trial Testimony Practice",
+   "parents": [
+    "http://lmss.sali.org/R9dd6R73IfKyiskT5Jf62R7"
+   ]
+  },
+  "http://lmss.sali.org/RCJp6a5TjeoT3FpwDKff9ux": {
+   "deprecated": false,
+   "label": "Family Health Public Benefit",
+   "parents": [
+    "http://lmss.sali.org/RBgyUJt7qyOEtnXbAg6mdTJ"
+   ]
+  },
+  "http://lmss.sali.org/RCL9tL1XOTncmAJsSYApAw": {
+   "deprecated": false,
+   "label": "Defamation Law",
+   "parents": [
+    "http://lmss.sali.org/R7MK1XmyjtYxZKg8Iw4ZN4K"
+   ]
+  },
+  "http://lmss.sali.org/RCLFuIgNGzPshEHUtJAwGjd": {
+   "deprecated": false,
+   "label": "Structured Finance Law",
+   "parents": [
+    "http://lmss.sali.org/RCF0BMeSwppddfM6cp6AUBK",
+    "http://lmss.sali.org/RDhhApr0eDVle3F076WAVct"
+   ]
+  },
+  "http://lmss.sali.org/RCNQdoTDumXxFCbORNgfrm7": {
+   "deprecated": false,
+   "label": "Analysis of Employee Benefits/Pensions",
+   "parents": [
+    "http://lmss.sali.org/RDrxLQS4WPXUa6tUdBGdu2r"
+   ]
+  },
+  "http://lmss.sali.org/RCP4jMji1Crm7iRVVtsLgwq": {
+   "deprecated": false,
+   "label": "Patent Reexamination Process",
+   "parents": [
+    "http://lmss.sali.org/RD3LBDAXqjURNXVGHaWXf7s"
+   ]
+  },
+  "http://lmss.sali.org/RCPtRu7JjCg1Do3DUtQofho": {
+   "deprecated": false,
+   "label": "Commercial Transactions Law",
+   "parents": [
+    "http://lmss.sali.org/RCIPwpgRpMs1eVz4vPid0pV",
+    "http://lmss.sali.org/RqNYDJtQ1pAsGPKZNEUlET"
+   ]
+  },
+  "http://lmss.sali.org/RCQ936ixjvUK9wXuJxNXQfd": {
+   "deprecated": false,
+   "label": "Bank Secrecy and Anti-Money Laundering Law",
+   "parents": [
+    "http://lmss.sali.org/R7meQhKYGkcA57UZ7v4JOdA"
+   ]
+  },
+  "http://lmss.sali.org/RCQCiKMTNRjrI3JbFdOhXu2": {
+   "deprecated": false,
+   "label": "Administrative Dispute Proceeding Practice",
+   "parents": [
+    "http://lmss.sali.org/RpNOHS1FAVVJkNXIN6L6y7"
+   ]
+  },
+  "http://lmss.sali.org/RCQFWgwAUZZMPRvRaacXtNE": {
+   "deprecated": false,
+   "label": "M&A F7 Securities Regulatory Matters Practice",
+   "parents": [
+    "http://lmss.sali.org/R8B946ewYpMD86GqDEqxNS"
+   ]
+  },
+  "http://lmss.sali.org/RCR2daagM0vMiqCGhsBrZrE": {
+   "deprecated": false,
+   "label": "General Relief Benefit",
+   "parents": [
+    "http://lmss.sali.org/RCrctN8FUd3Tj5gi4DWHTZx"
+   ]
+  },
+  "http://lmss.sali.org/RCR9vliaEWQknwFCj3wAUJ": {
+   "deprecated": false,
+   "label": "Unfair Import Investigation",
+   "parents": [
+    "http://lmss.sali.org/RCQCiKMTNRjrI3JbFdOhXu2",
+    "http://lmss.sali.org/RDo4EB15aAkKgGEEjd4g22i"
+   ]
+  },
+  "http://lmss.sali.org/RCUSvXaOqGr627CnjhRYKQu": {
+   "deprecated": false,
+   "label": "Cash Public Benefit",
+   "parents": [
+    "http://lmss.sali.org/RCrctN8FUd3Tj5gi4DWHTZx"
+   ]
+  },
+  "http://lmss.sali.org/RCXiUipi6wkkqalyBH20P5A": {
+   "deprecated": false,
+   "label": "Admiralty and Maritime Law",
+   "parents": [
+    "http://lmss.sali.org/RqNYDJtQ1pAsGPKZNEUlET"
+   ]
+  },
+  "http://lmss.sali.org/RCYi6mS48NndWCB54a2jYhR": {
+   "deprecated": false,
+   "label": "Pretrial Motion Practice",
+   "parents": [
+    "http://lmss.sali.org/R7ME5bcP1ep2LpnUSiBvP1T"
+   ]
+  },
+  "http://lmss.sali.org/RCZNYDVB8sGeXXGpZUWsI4S": {
+   "deprecated": false,
+   "label": "Tabletop Exercise Practice",
+   "parents": [
+    "http://lmss.sali.org/R9p98NogvwJk1MnJgYzuiZd"
+   ]
+  },
+  "http://lmss.sali.org/RCZWLI44IaT2FdTm22w3SiK": {
+   "deprecated": false,
+   "label": "Density Credit Transactions",
+   "parents": [
+    "http://lmss.sali.org/Rxq2qQYpdo9stHOBIQhub7"
+   ]
+  },
+  "http://lmss.sali.org/RCZeXWp0noZxJw19K1AU2bA": {
+   "deprecated": false,
+   "label": "Land Use and Zoning Law",
+   "parents": [
+    "http://lmss.sali.org/RDb8aZxNJsmCvQGbfiFyfI7"
+   ]
+  },
+  "http://lmss.sali.org/RCZvSFSO3aZFgcVzeJphimW": {
+   "deprecated": false,
+   "label": "M&A F3 Employment, Labor and Employee Benefits Practice",
+   "parents": [
+    "http://lmss.sali.org/R8B946ewYpMD86GqDEqxNS"
+   ]
+  },
+  "http://lmss.sali.org/RCatItuDoWQ2x7K8rGMPu7P": {
+   "deprecated": false,
+   "label": "Chemical Safety Law",
+   "parents": [
+    "http://lmss.sali.org/RRfuF3AuewVT4SR15di375"
+   ]
+  },
+  "http://lmss.sali.org/RCbpWCUBiQfGhlfwBD1yHhw": {
+   "deprecated": false,
+   "label": "Bankruptcy Exit Financing",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI",
+    "http://lmss.sali.org/R8nycgMSnQGSzh9LvnqnhQ7"
+   ]
+  },
+  "http://lmss.sali.org/RCbyTWtFSAZ87yEK8J1VaD": {
+   "deprecated": false,
+   "label": "Entity Formation Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/RCc2g99sFHEbUR6mIr1hLKE": {
+   "deprecated": false,
+   "label": "Excise Tax Practice",
+   "parents": [
+    "http://lmss.sali.org/R527Rr0DAZ1Lu9VPx6QRbj"
+   ]
+  },
+  "http://lmss.sali.org/RCcObg4twiFtz9WZqgGQLpK": {
+   "deprecated": false,
+   "label": "Judicial Branch Monitoring Practice",
+   "parents": [
+    "http://lmss.sali.org/RDpjRd4voHUosNqZM5fkbfF"
+   ]
+  },
+  "http://lmss.sali.org/RCcidDCaGrSequSQ0hnokdb": {
+   "deprecated": false,
+   "label": "Termination Law",
+   "parents": [
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/RCddPTrGFlYsUNpYRkJ3z3K": {
+   "deprecated": false,
+   "label": "Analysis of Vendor Contracts",
+   "parents": [
+    "http://lmss.sali.org/R6KiJE1p0Wdu1UXAXMTgZJ"
+   ]
+  },
+  "http://lmss.sali.org/RCeMeMkbzNzWOKmp6XaitcC": {
+   "deprecated": false,
+   "label": "Roadway Dedication",
+   "parents": [
+    "http://lmss.sali.org/Rxq2qQYpdo9stHOBIQhub7"
+   ]
+  },
+  "http://lmss.sali.org/RCeW5YvXStJRALEvcnZo07Q": {
+   "deprecated": false,
+   "label": "Cybercrime Law",
+   "parents": [
+    "http://lmss.sali.org/RMZ6lNihK8TG4Flhco1yTy"
+   ]
+  },
+  "http://lmss.sali.org/RCffqbwcN8QwWQIUHJozIsi": {
+   "deprecated": false,
+   "label": "Hydroelectric Energy Law",
+   "parents": [
+    "http://lmss.sali.org/R84OEP4CfOdocUXySLymitN"
+   ]
+  },
+  "http://lmss.sali.org/RCgMu5ynvcgBz5w6ozBAgRO": {
+   "deprecated": false,
+   "label": "Canon Law",
+   "parents": [
+    "http://lmss.sali.org/RBkzNeCV70lWNDKaIVq358i"
+   ]
+  },
+  "http://lmss.sali.org/RCgV7EJVSCJGEILuJzCYEpz": {
+   "deprecated": false,
+   "label": "Negotiation Sequence",
+   "parents": [
+    "http://lmss.sali.org/RDa0Qu7gpJEIhpO0REOfc1p",
+    "http://lmss.sali.org/RdfKnWpXsG2eBmnS3oJNTF"
+   ]
+  },
+  "http://lmss.sali.org/RCijZPAaPw0lgYwtl8qWG67": {
+   "deprecated": false,
+   "label": "Purchase and Sale Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/RCjBhn4sl7PeEM1RmLQ3pT0": {
+   "deprecated": false,
+   "label": "Intellectual Property Registration Process",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/RCk8pU4JRUOo3BvHOhaU5j6": {
+   "deprecated": false,
+   "label": "Pediatric Screening and Intervention Public Benefit",
+   "parents": [
+    "http://lmss.sali.org/RCJp6a5TjeoT3FpwDKff9ux"
+   ]
+  },
+  "http://lmss.sali.org/RCmZ5m9JIqAJTvbSQF2UGtF": {
+   "deprecated": false,
+   "label": "Property Tax Practice",
+   "parents": [
+    "http://lmss.sali.org/R527Rr0DAZ1Lu9VPx6QRbj"
+   ]
+  },
+  "http://lmss.sali.org/RCnw2ZeEawTxZRwdLRF8Oai": {
+   "deprecated": false,
+   "label": "Aviation Law",
+   "parents": [
+    "http://lmss.sali.org/R9qjABGONgw3rbekxhtcxZh"
+   ]
+  },
+  "http://lmss.sali.org/RCoa9g6Iu30ihV7OX1DAQTU": {
+   "deprecated": false,
+   "label": "M&A F1 Antitrust / Competition Practice",
+   "parents": [
+    "http://lmss.sali.org/R8B946ewYpMD86GqDEqxNS"
+   ]
+  },
+  "http://lmss.sali.org/RCokTdgnyEpV8OkUmNvXuYk": {
+   "deprecated": false,
+   "label": "M&A C Due Diligence and Disclosure Schedules Practice",
+   "parents": [
+    "http://lmss.sali.org/RVLgJukt9MTZNfTewtxNIK"
+   ]
+  },
+  "http://lmss.sali.org/RCovPJMo8mH3uZhlySLgWIa": {
+   "deprecated": false,
+   "label": "Consumer Protection Law",
+   "parents": [
+    "http://lmss.sali.org/RqNYDJtQ1pAsGPKZNEUlET"
+   ]
+  },
+  "http://lmss.sali.org/RCqv8NPV0ddd3YmYpr1RMuX": {
+   "deprecated": false,
+   "label": "Telecommunications Law",
+   "parents": [
+    "http://lmss.sali.org/Rq7yrbwVSqS8fuRtnzDx6g"
+   ]
+  },
+  "http://lmss.sali.org/RCrH7qmUR43b0Wpyjno4PQ7": {
+   "deprecated": false,
+   "label": "Review of Documents Practice",
+   "parents": [
+    "http://lmss.sali.org/RB5lx7xpeCS48DusHwMKcU3"
+   ]
+  },
+  "http://lmss.sali.org/RCrctN8FUd3Tj5gi4DWHTZx": {
+   "deprecated": false,
+   "label": "Food and Cash Public Benefit",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/RCsAVtlCawxj4NWI5z3S5mk": {
+   "deprecated": false,
+   "label": "Appellate Argument Practice",
+   "parents": [
+    "http://lmss.sali.org/RBKT1I6J8ce2Gs6xwwFcUTr"
+   ]
+  },
+  "http://lmss.sali.org/RCtZI50lx0N3BZKzUVkIDIR": {
+   "deprecated": false,
+   "label": "Copyright Law",
+   "parents": [
+    "http://lmss.sali.org/RDdMucRftztKt4Ag7WzUxX"
+   ]
+  },
+  "http://lmss.sali.org/RCv1mXvS4wBS00uefnLb5hm": {
+   "deprecated": false,
+   "label": "State-Provided Public Benefit",
+   "parents": [
+    "http://lmss.sali.org/RD3fTefpnCuP3Hxdj2ZPXFh"
+   ]
+  },
+  "http://lmss.sali.org/RCxESJf8hEmdCOJRnruaFr4": {
+   "deprecated": false,
+   "label": "Asset Turnover Practice",
+   "parents": [
+    "http://lmss.sali.org/R957mHhJSapbowW1nGWXSwT"
+   ]
+  },
+  "http://lmss.sali.org/RCxuXpqOrrFbsypErx3cM4": {
+   "deprecated": false,
+   "label": "Telecommunication Utilities Law",
+   "parents": [
+    "http://lmss.sali.org/RCqv8NPV0ddd3YmYpr1RMuX"
+   ]
+  },
+  "http://lmss.sali.org/RCySmY2p2KUDkrD6zQlVygb": {
+   "deprecated": false,
+   "label": "Juvenile Law",
+   "parents": [
+    "http://lmss.sali.org/RBFgL4Dth9VONjmIdH0bEOs"
+   ]
+  },
+  "http://lmss.sali.org/RCz1SYWoNDDTDvPr0kSJBq": {
+   "deprecated": false,
+   "label": "Cross-Examination of Witness",
+   "parents": [
+    "http://lmss.sali.org/R7PPywVywQYcT4GloerUeuh",
+    "http://lmss.sali.org/R7R1YAozFcvfvIX32msHyay"
+   ]
+  },
+  "http://lmss.sali.org/RCzNI1QoW4KZCDSoIqjFHFj": {
+   "deprecated": false,
+   "label": "Bankruptcy Initiation Type",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RCzUXCcw0tXLGGdeAIx9Dx4": {
+   "deprecated": false,
+   "label": "Franchise Law",
+   "parents": [
+    "http://lmss.sali.org/R78xJfSMpJ2ZUUUlYdzfUvC",
+    "http://lmss.sali.org/RqNYDJtQ1pAsGPKZNEUlET"
+   ]
+  },
+  "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH": {
+   "deprecated": false,
+   "label": "Labor and Employment Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RD080glYBcLEDnSBMdqXCRk": {
+   "deprecated": false,
+   "label": "Analysis of Cash Management Reports",
+   "parents": [
+    "http://lmss.sali.org/RVepUKz5GeHoBckLITWcMT"
+   ]
+  },
+  "http://lmss.sali.org/RD0qGHeWoQmYfyZgpSOgFcG": {
+   "deprecated": false,
+   "label": "Mergers and Acquisitions Law",
+   "parents": [
+    "http://lmss.sali.org/RF0Bb0267149dFC8b5e349a1"
+   ]
+  },
+  "http://lmss.sali.org/RD13zMDizrkliKHQU6IzISt": {
+   "deprecated": false,
+   "label": "Education Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RD1IAqtZI0MEOlfuXXH1nqm": {
+   "deprecated": false,
+   "label": "Subpoena Response Practice",
+   "parents": [
+    "http://lmss.sali.org/R80siJPXjd4LMy5bd0HwEf4"
+   ]
+  },
+  "http://lmss.sali.org/RD1Ta5Qsm3Sa3jZjn0f9zxP": {
+   "deprecated": false,
+   "label": "Trademark Search Process",
+   "parents": [
+    "http://lmss.sali.org/Rb9ymr4tGQwciL1lrwg0UN"
+   ]
+  },
+  "http://lmss.sali.org/RD2FLoC0WHvp428yy3GY5ta": {
+   "deprecated": false,
+   "label": "U.S. Inter Partes Review",
+   "parents": [
+    "http://lmss.sali.org/RBqTXginiTXVwXPwiLfOuDR",
+    "http://lmss.sali.org/RCQCiKMTNRjrI3JbFdOhXu2"
+   ]
+  },
+  "http://lmss.sali.org/RD2sogIKL9f2Fc1bGUGc4SG": {
+   "deprecated": false,
+   "label": "Claims Review Practice",
+   "parents": [
+    "http://lmss.sali.org/R0AuW63fjdVitHseE1v4yx"
+   ]
+  },
+  "http://lmss.sali.org/RD2szzekBDsGW1qLZ1nx8Ej": {
+   "deprecated": false,
+   "label": "M&A H Closing Matters Practice",
+   "parents": [
+    "http://lmss.sali.org/RVLgJukt9MTZNfTewtxNIK"
+   ]
+  },
+  "http://lmss.sali.org/RD3CxbsoS6FY6KfrgxcMDaJ": {
+   "deprecated": false,
+   "label": "Private Investment in Public Equity Practice",
+   "parents": [
+    "http://lmss.sali.org/R5mVKmojg3FKSzxupI6FLy"
+   ]
+  },
+  "http://lmss.sali.org/RD3LBDAXqjURNXVGHaWXf7s": {
+   "deprecated": false,
+   "label": "Patent Registration Process",
+   "parents": [
+    "http://lmss.sali.org/RCjBhn4sl7PeEM1RmLQ3pT0"
+   ]
+  },
+  "http://lmss.sali.org/RD3fTefpnCuP3Hxdj2ZPXFh": {
+   "deprecated": false,
+   "label": "Provider of Public Benefits",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/RDAtxH1BfFkPhZbCV8MchSz": {
+   "deprecated": false,
+   "label": "Fish and Game Law",
+   "parents": [
+    "http://lmss.sali.org/RRfuF3AuewVT4SR15di375"
+   ]
+  },
+  "http://lmss.sali.org/RDBBHEWmVzQjbcaOfQMTjP4": {
+   "deprecated": false,
+   "label": "M&A F5 Intellectual Property and Technology Practice",
+   "parents": [
+    "http://lmss.sali.org/R8B946ewYpMD86GqDEqxNS"
+   ]
+  },
+  "http://lmss.sali.org/RDCv20kIT2YJmDM2yNDWsmJ": {
+   "deprecated": false,
+   "label": "Involuntary Bankruptcy",
+   "parents": [
+    "http://lmss.sali.org/RCzNI1QoW4KZCDSoIqjFHFj"
+   ]
+  },
+  "http://lmss.sali.org/RDEH31m87KVjv66MO5hBvje": {
+   "deprecated": false,
+   "label": "Bankruptcy Motion Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RDEuNPJBSNIARaYTXJwi86w": {
+   "deprecated": false,
+   "label": "Regulatory Compliance",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/RDFhkhLQDtnN9dqbZSYSlpC": {
+   "deprecated": false,
+   "label": "Insurance Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RDFwOzDi3E8DQ0OxTKb6UEJ": {
+   "deprecated": false,
+   "label": "Antitrust and Competition Law",
+   "parents": [
+    "http://lmss.sali.org/RqNYDJtQ1pAsGPKZNEUlET"
+   ]
+  },
+  "http://lmss.sali.org/RDFykS6WHtTXBe9eTuwqAqk": {
+   "deprecated": false,
+   "label": "Railway Law",
+   "parents": [
+    "http://lmss.sali.org/R9qjABGONgw3rbekxhtcxZh"
+   ]
+  },
+  "http://lmss.sali.org/RDGR7PTYD8TltxEq0F8NGIR": {
+   "deprecated": false,
+   "label": "Direct-Examination of Witness",
+   "parents": [
+    "http://lmss.sali.org/R7PPywVywQYcT4GloerUeuh",
+    "http://lmss.sali.org/R7R1YAozFcvfvIX32msHyay"
+   ]
+  },
+  "http://lmss.sali.org/RDGdgxwCGXpkY1zfT2WwGl9": {
+   "deprecated": false,
+   "label": "Tax Law",
+   "parents": [
+    "http://lmss.sali.org/RcVabDAyOfCmuIYjaqoxHf"
+   ]
+  },
+  "http://lmss.sali.org/RDGqfLUbuwRxUjg3IsHiAcp": {
+   "deprecated": false,
+   "label": "Technical Analysis",
+   "parents": [
+    "http://lmss.sali.org/RVZJBUCRB7cgWN1CIbeJJq"
+   ]
+  },
+  "http://lmss.sali.org/RDGsmxjwpvJYqbtWhOnxIvq": {
+   "deprecated": false,
+   "label": "Direct Public Offering Practice",
+   "parents": [
+    "http://lmss.sali.org/R5mVKmojg3FKSzxupI6FLy"
+   ]
+  },
+  "http://lmss.sali.org/RDIG3RqMsXhfzulZ3cVzK94": {
+   "deprecated": false,
+   "label": "Real Estate Permit Review",
+   "parents": [
+    "http://lmss.sali.org/Rxq2qQYpdo9stHOBIQhub7"
+   ]
+  },
+  "http://lmss.sali.org/RDIgqpnkyBP3BzrGZfwlXDc": {
+   "deprecated": false,
+   "label": "Unemployment Benefits Law",
+   "parents": [
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/RDK1QEdQg1T8B5HQqMK2pZN": {
+   "deprecated": false,
+   "label": "Service",
+   "parents": [
+    "http://www.w3.org/2002/07/owl#Thing"
+   ]
+  },
+  "http://lmss.sali.org/RDKSHk0fleH3UJIiS4lfIzP": {
+   "deprecated": false,
+   "label": "Domain Name Dispute Resolution Practice",
+   "parents": [
+    "http://lmss.sali.org/RXO2u2WBkUUcEG1jczLIcA"
+   ]
+  },
+  "http://lmss.sali.org/RDP3UlWGG5zbvqPSkhhcZw9": {
+   "deprecated": false,
+   "label": "Banking Operations Law",
+   "parents": [
+    "http://lmss.sali.org/R7meQhKYGkcA57UZ7v4JOdA"
+   ]
+  },
+  "http://lmss.sali.org/RDPDAL6xV5x2XCGzSnX6wkd": {
+   "deprecated": false,
+   "label": "Trademark Cancellation Process",
+   "parents": [
+    "http://lmss.sali.org/Rb9ymr4tGQwciL1lrwg0UN"
+   ]
+  },
+  "http://lmss.sali.org/RDQuQN3mVLJzSmHuOJ0jTsC": {
+   "deprecated": false,
+   "label": "Automatic Stay Practice",
+   "parents": [
+    "http://lmss.sali.org/R9gfE6kHyuByZQuBx64zEoD"
+   ]
+  },
+  "http://lmss.sali.org/RDR762ETZykxzu0RfYBxNu9": {
+   "deprecated": false,
+   "label": "Employee Pension and Benefits Law",
+   "parents": [
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/RDRbe1ie5RKn3gtVv471nhZ": {
+   "deprecated": false,
+   "label": "Policies Practice",
+   "parents": [
+    "http://lmss.sali.org/R9p98NogvwJk1MnJgYzuiZd"
+   ]
+  },
+  "http://lmss.sali.org/RDSAWe9k1IFytX4jHcLozzw": {
+   "deprecated": false,
+   "label": "Crisis Management Practice",
+   "parents": [
+    "http://lmss.sali.org/R9p98NogvwJk1MnJgYzuiZd"
+   ]
+  },
+  "http://lmss.sali.org/RDSG9aHXNov7sdCs9DTDeOg": {
+   "deprecated": false,
+   "label": "Subpoena Assertion Practice",
+   "parents": [
+    "http://lmss.sali.org/R80siJPXjd4LMy5bd0HwEf4"
+   ]
+  },
+  "http://lmss.sali.org/RDU9BW2n6MsqEo5mVvf5QHK": {
+   "deprecated": false,
+   "label": "Analysis of Cash Collateral",
+   "parents": [
+    "http://lmss.sali.org/R9S2EhOfmkyvLAnWE5nnULo"
+   ]
+  },
+  "http://lmss.sali.org/RDWDmPGg8Rb7SXNFVvWBSY": {
+   "deprecated": false,
+   "label": "Public Policy and Government Affairs Law",
+   "parents": [
+    "http://lmss.sali.org/R8YijwyycPV6XzUJaud9SB1"
+   ]
+  },
+  "http://lmss.sali.org/RDZzr8ea6OmlnWKGtslDv9C": {
+   "deprecated": false,
+   "label": "US Chapter 9 Bankruptcy",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RDa0Qu7gpJEIhpO0REOfc1p": {
+   "deprecated": false,
+   "label": "Settlement, Demand, and Collection Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI",
+    "http://lmss.sali.org/RDigDgTiLFmt7iX3436yCOT"
+   ]
+  },
+  "http://lmss.sali.org/RDb8aZxNJsmCvQGbfiFyfI7": {
+   "deprecated": false,
+   "label": "Real Property Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RDbPxkhMd0cybxwkTWi9a9z": {
+   "deprecated": false,
+   "label": "US Chapter 11 - Small Business Debtors",
+   "parents": [
+    "http://lmss.sali.org/RE5Fc26D4606fC0Cd7664845"
+   ]
+  },
+  "http://lmss.sali.org/RDbm4Kfsl4eSMWiwIMsQt0i": {
+   "deprecated": false,
+   "label": "Production of Documents Practice",
+   "parents": [
+    "http://lmss.sali.org/RB5lx7xpeCS48DusHwMKcU3"
+   ]
+  },
+  "http://lmss.sali.org/RDc9DVnOHM4a1xADu1lh9lz": {
+   "deprecated": false,
+   "label": "Nation-Provided Public Benefit",
+   "parents": [
+    "http://lmss.sali.org/RD3fTefpnCuP3Hxdj2ZPXFh"
+   ]
+  },
+  "http://lmss.sali.org/RDcyKarip8O7CgJJ308WdUC": {
+   "deprecated": false,
+   "label": "Commodities Law",
+   "parents": [
+    "http://lmss.sali.org/RCF0BMeSwppddfM6cp6AUBK"
+   ]
+  },
+  "http://lmss.sali.org/RDd4jyF4IYVDSohWIK7cGjH": {
+   "deprecated": false,
+   "label": "Non-Litigation Recovery Practice",
+   "parents": [
+    "http://lmss.sali.org/R957mHhJSapbowW1nGWXSwT"
+   ]
+  },
+  "http://lmss.sali.org/RDdMucRftztKt4Ag7WzUxX": {
+   "deprecated": false,
+   "label": "Intellectual Property Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RDdt7BM9BNO95XHQ6o61bFR": {
+   "deprecated": false,
+   "label": "Civil Court Proceeding",
+   "parents": [
+    "http://lmss.sali.org/RpNOHS1FAVVJkNXIN6L6y7"
+   ]
+  },
+  "http://lmss.sali.org/RDh0fUeo8oXmuCf3hN337nf": {
+   "deprecated": false,
+   "label": "Matrimonial Law",
+   "parents": [
+    "http://lmss.sali.org/RBFgL4Dth9VONjmIdH0bEOs"
+   ]
+  },
+  "http://lmss.sali.org/RDhhApr0eDVle3F076WAVct": {
+   "deprecated": false,
+   "label": "Finance and Lending Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RDhvWIsvqcsGHZCNoyqb9OQ": {
+   "deprecated": false,
+   "label": "Regulatory Investigation",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/RDigDgTiLFmt7iX3436yCOT": {
+   "deprecated": false,
+   "label": "Dispute Service",
+   "parents": [
+    "http://lmss.sali.org/RDK1QEdQg1T8B5HQqMK2pZN"
+   ]
+  },
+  "http://lmss.sali.org/RDkWZtlhJVbVdxHsT52SK45": {
+   "deprecated": false,
+   "label": "Reserve Based Lending Practice",
+   "parents": [
+    "http://lmss.sali.org/R9qWOyiOCY9v0cF2P0cRjvx"
+   ]
+  },
+  "http://lmss.sali.org/RDkcbxTTJZnhBvdqxhxMXsf": {
+   "deprecated": false,
+   "label": "Analysis of Vendor Communications",
+   "parents": [
+    "http://lmss.sali.org/R6KiJE1p0Wdu1UXAXMTgZJ"
+   ]
+  },
+  "http://lmss.sali.org/RDkk8gcmuzzzVELKIaofrAd": {
+   "deprecated": false,
+   "label": "Examination Under Oath",
+   "parents": [
+    "http://lmss.sali.org/R7epmKzXnQGUjQ78UEKxoTG"
+   ]
+  },
+  "http://lmss.sali.org/RDkwyaka1G06Txgxv0pNxqI": {
+   "deprecated": false,
+   "label": "Discrimination Law",
+   "parents": [
+    "http://lmss.sali.org/R07tQM5sYugYGBPQS571s5"
+   ]
+  },
+  "http://lmss.sali.org/RDlMcnPEFzMJer6LE0dJJj9": {
+   "deprecated": false,
+   "label": "Government Contracts Law",
+   "parents": [
+    "http://lmss.sali.org/R8YijwyycPV6XzUJaud9SB1",
+    "http://lmss.sali.org/RCIPwpgRpMs1eVz4vPid0pV"
+   ]
+  },
+  "http://lmss.sali.org/RDlzJI9mdSvHCyKvBrBOFmp": {
+   "deprecated": false,
+   "label": "Lobbying",
+   "parents": [
+    "http://lmss.sali.org/RBAslwjHggAEqEvEC7C8oWJ"
+   ]
+  },
+  "http://lmss.sali.org/RDmGwGoxsHn40UUjKCxcriX": {
+   "deprecated": false,
+   "label": "Impact Assessment Law",
+   "parents": [
+    "http://lmss.sali.org/RRfuF3AuewVT4SR15di375"
+   ]
+  },
+  "http://lmss.sali.org/RDo0Uvbe7rPxFLMv8sXWdMW": {
+   "deprecated": false,
+   "label": "Oil and Gas Law",
+   "parents": [
+    "http://lmss.sali.org/R9pmjLDKAMzm147xIPPq5ul"
+   ]
+  },
+  "http://lmss.sali.org/RDpPBwLDFWEwrDVvvUxw30e": {
+   "deprecated": false,
+   "label": "Wind Power Law",
+   "parents": [
+    "http://lmss.sali.org/R84OEP4CfOdocUXySLymitN"
+   ]
+  },
+  "http://lmss.sali.org/RDpjRd4voHUosNqZM5fkbfF": {
+   "deprecated": false,
+   "label": "Governmental Monitoring Practice",
+   "parents": [
+    "http://lmss.sali.org/R9p98NogvwJk1MnJgYzuiZd"
+   ]
+  },
+  "http://lmss.sali.org/RDqfiEi1fdryT1nfQCMammS": {
+   "deprecated": false,
+   "label": "M&A F6 Real Property Practice",
+   "parents": [
+    "http://lmss.sali.org/R8B946ewYpMD86GqDEqxNS"
+   ]
+  },
+  "http://lmss.sali.org/RDrCoGiMIXR6TcVXppICUT5": {
+   "deprecated": false,
+   "label": "Deposition Practice",
+   "parents": [
+    "http://lmss.sali.org/R9hR0S1zExtgPQTzV0LeyD3"
+   ]
+  },
+  "http://lmss.sali.org/RDrxLQS4WPXUa6tUdBGdu2r": {
+   "deprecated": false,
+   "label": "Obligation Analysis",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RDsAyltQe2aok0szo92bfpx": {
+   "deprecated": false,
+   "label": "Patent Search Process",
+   "parents": [
+    "http://lmss.sali.org/R8JVOGBEzEQHWl2bYk4uQam"
+   ]
+  },
+  "http://lmss.sali.org/RDswXyA54Z3tSp18RnKQm1k": {
+   "deprecated": false,
+   "label": "Insurance Regulatory Practice",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/RDthEl0nJJi9RkvBWQqXsQz": {
+   "deprecated": false,
+   "label": "M&A J Post-Closing Requirements, Disputes & Adjustments Practice",
+   "parents": [
+    "http://lmss.sali.org/RVLgJukt9MTZNfTewtxNIK"
+   ]
+  },
+  "http://lmss.sali.org/RDzSLCTTihtIsY2Vostr1Fn": {
+   "deprecated": false,
+   "label": "Discovery Motion Practice",
+   "parents": [
+    "http://lmss.sali.org/R9hR0S1zExtgPQTzV0LeyD3"
+   ]
+  },
+  "http://lmss.sali.org/RE5Fc26D4606fC0Cd7664845": {
+   "deprecated": false,
+   "label": "US Chapter 11 Bankruptcy",
+   "parents": [
+    "http://lmss.sali.org/R7Jo3gp8LjhpdJNXYE9ow95",
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RELyb2yqbDd1xwYwilGj64": {
+   "deprecated": false,
+   "label": "M&A E Financing Practice",
+   "parents": [
+    "http://lmss.sali.org/RVLgJukt9MTZNfTewtxNIK"
+   ]
+  },
+  "http://lmss.sali.org/REqNUzCcGoKx5gKPW4c13h": {
+   "deprecated": false,
+   "label": "Pleadings Practice",
+   "parents": [
+    "http://lmss.sali.org/R7ME5bcP1ep2LpnUSiBvP1T"
+   ]
+  },
+  "http://lmss.sali.org/RF0Bb0267149dFC8b5e349a1": {
+   "deprecated": false,
+   "label": "Corporate Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RF7547g3gMxUyy3DjX7qkl": {
+   "deprecated": false,
+   "label": "Military and Veteran Benefits",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/RFA2GVANDK0YDwpVvHSxMw": {
+   "deprecated": false,
+   "label": "Fact Witness Interview Practice",
+   "parents": [
+    "http://lmss.sali.org/RVZJBUCRB7cgWN1CIbeJJq"
+   ]
+  },
+  "http://lmss.sali.org/RFG8cttIFCPLJVsOIlLOnY": {
+   "deprecated": false,
+   "label": "Employment Contracts Law",
+   "parents": [
+    "http://lmss.sali.org/R78xJfSMpJ2ZUUUlYdzfUvC",
+    "http://lmss.sali.org/RCIPwpgRpMs1eVz4vPid0pV",
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/RFaPio4mlb48F4I6Jc9bTq": {
+   "deprecated": false,
+   "label": "Sports Law",
+   "parents": [
+    "http://lmss.sali.org/Rq7yrbwVSqS8fuRtnzDx6g"
+   ]
+  },
+  "http://lmss.sali.org/RFbo1oe9cJzQBiZOpjaLdz": {
+   "deprecated": false,
+   "label": "Executive Compensation Practice",
+   "parents": [
+    "http://lmss.sali.org/R8ELRGhhhBTGpLeP16rBF4e",
+    "http://lmss.sali.org/RCZvSFSO3aZFgcVzeJphimW"
+   ]
+  },
+  "http://lmss.sali.org/RGVrDmO3wOb1JN6PDlLBFK": {
+   "deprecated": false,
+   "label": "Election Law",
+   "parents": [
+    "http://lmss.sali.org/R8YijwyycPV6XzUJaud9SB1"
+   ]
+  },
+  "http://lmss.sali.org/RGsUOggnA0rNAVA0uxyh2F": {
+   "deprecated": false,
+   "label": "M&A B Purchase / Merger Agreement Practice",
+   "parents": [
+    "http://lmss.sali.org/RVLgJukt9MTZNfTewtxNIK"
+   ]
+  },
+  "http://lmss.sali.org/RICy8SUXTTEByxkvAQVIpE": {
+   "deprecated": false,
+   "label": "Analysis of Pre-Petition Auto Financing",
+   "parents": [
+    "http://lmss.sali.org/R9WeLPiEbGoOavw05ow5nev"
+   ]
+  },
+  "http://lmss.sali.org/RIID6TwX1zfh0pWeJjeDrF": {
+   "deprecated": false,
+   "label": "Real Estate Design Review",
+   "parents": [
+    "http://lmss.sali.org/Rxq2qQYpdo9stHOBIQhub7"
+   ]
+  },
+  "http://lmss.sali.org/RIeTFTPy9Um78489NqJxjn": {
+   "deprecated": false,
+   "label": "Independent Contractor Law",
+   "parents": [
+    "http://lmss.sali.org/R78xJfSMpJ2ZUUUlYdzfUvC",
+    "http://lmss.sali.org/RCIPwpgRpMs1eVz4vPid0pV",
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/RIx4wseXHDgt3SLWCIjNhd": {
+   "deprecated": false,
+   "label": "Security Offerings and Capital Markets Law",
+   "parents": [
+    "http://lmss.sali.org/RCF0BMeSwppddfM6cp6AUBK"
+   ]
+  },
+  "http://lmss.sali.org/RJBCv6NjjLGmBlexeuxKkB": {
+   "deprecated": false,
+   "label": "Captive Insurance Law",
+   "parents": [
+    "http://lmss.sali.org/RDFhkhLQDtnN9dqbZSYSlpC"
+   ]
+  },
+  "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL": {
+   "deprecated": false,
+   "label": "Transactional Practice",
+   "parents": [
+    "http://lmss.sali.org/RDK1QEdQg1T8B5HQqMK2pZN"
+   ]
+  },
+  "http://lmss.sali.org/RLIW6W1ctClGqwD8mjbMeQ": {
+   "deprecated": false,
+   "label": "Real Estate Zoning Modifications",
+   "parents": [
+    "http://lmss.sali.org/Rxq2qQYpdo9stHOBIQhub7"
+   ]
+  },
+  "http://lmss.sali.org/RLoVvZLZALIWfBOh26lN1U": {
+   "deprecated": false,
+   "label": "Executive Branch Monitoring Practice",
+   "parents": [
+    "http://lmss.sali.org/RDpjRd4voHUosNqZM5fkbfF"
+   ]
+  },
+  "http://lmss.sali.org/RM35ursk6terURihawIPFX": {
+   "deprecated": false,
+   "label": "Mass Torts Law",
+   "parents": [
+    "http://lmss.sali.org/R7MK1XmyjtYxZKg8Iw4ZN4K"
+   ]
+  },
+  "http://lmss.sali.org/RMZ6lNihK8TG4Flhco1yTy": {
+   "deprecated": false,
+   "label": "Criminal Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RMblcZCshScdMoNBUJqpia": {
+   "deprecated": false,
+   "label": "Government Coalition Management",
+   "parents": [
+    "http://lmss.sali.org/RBbZiBjrGLfGZJoHRTU1ax3"
+   ]
+  },
+  "http://lmss.sali.org/RNkV7LzvMYADIWekkjtwo9": {
+   "deprecated": false,
+   "label": "Sikh Law",
+   "parents": [
+    "http://lmss.sali.org/RBkzNeCV70lWNDKaIVq358i"
+   ]
+  },
+  "http://lmss.sali.org/RNlaIvo9pK9MgOcwKug5on": {
+   "deprecated": false,
+   "label": "Case Assessment, Development, Administration",
+   "parents": [
+    "http://lmss.sali.org/R79LjWBKHCdmQKEW6zPY8Co"
+   ]
+  },
+  "http://lmss.sali.org/RPO0AIJrvVPHegyxLNPrRw": {
+   "deprecated": false,
+   "label": "Regulatory Eligibility Determination Service",
+   "parents": [
+    "http://lmss.sali.org/RCC2GjmZO3mWrOPOcd9r0Lc"
+   ]
+  },
+  "http://lmss.sali.org/RQcRw3hlSYfKCU8zKKQ9R0": {
+   "deprecated": false,
+   "label": "US Chapter 12 Bankruptcy",
+   "parents": [
+    "http://lmss.sali.org/R7Jo3gp8LjhpdJNXYE9ow95",
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RQizlPhCbmHz2NEwtfqJZE": {
+   "deprecated": false,
+   "label": "Real Estate Special Exception",
+   "parents": [
+    "http://lmss.sali.org/RLIW6W1ctClGqwD8mjbMeQ"
+   ]
+  },
+  "http://lmss.sali.org/RR7oJoEqb12ZxVMvTIb7I0": {
+   "deprecated": false,
+   "label": "Negligence and Malpractice Law",
+   "parents": [
+    "http://lmss.sali.org/R7MK1XmyjtYxZKg8Iw4ZN4K"
+   ]
+  },
+  "http://lmss.sali.org/RRfuF3AuewVT4SR15di375": {
+   "deprecated": false,
+   "label": "Environmental and Natural Resource Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr": {
+   "deprecated": false,
+   "label": "Area of Law",
+   "parents": [
+    "http://www.w3.org/2002/07/owl#Thing"
+   ]
+  },
+  "http://lmss.sali.org/RSfWLD6VgkWm2v5HbRfK70": {
+   "deprecated": false,
+   "label": "Contributory Benefit",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/RSxEoUiMU4gjY4l6L5xT8z": {
+   "deprecated": false,
+   "label": "Expert Interview Practice",
+   "parents": [
+    "http://lmss.sali.org/RBYrgPRNlmoj5i9Ga40OC3w",
+    "http://lmss.sali.org/RVZJBUCRB7cgWN1CIbeJJq"
+   ]
+  },
+  "http://lmss.sali.org/RT7xQmfA7w5HT02clIpAe": {
+   "deprecated": false,
+   "label": "Daubert Motion Practice",
+   "parents": [
+    "http://lmss.sali.org/RBYrgPRNlmoj5i9Ga40OC3w"
+   ]
+  },
+  "http://lmss.sali.org/RTI29HdGI4AAyxdGoowo4D": {
+   "deprecated": false,
+   "label": "Adequate Protection Practice",
+   "parents": [
+    "http://lmss.sali.org/R9S2EhOfmkyvLAnWE5nnULo",
+    "http://lmss.sali.org/R9gfE6kHyuByZQuBx64zEoD"
+   ]
+  },
+  "http://lmss.sali.org/RTtZtn67Cvp0TersB7y9l8": {
+   "deprecated": false,
+   "label": "Analysis of Pre-Petition Mortgage",
+   "parents": [
+    "http://lmss.sali.org/R9WeLPiEbGoOavw05ow5nev"
+   ]
+  },
+  "http://lmss.sali.org/RUHHWvrkkhfYJoqYNBmmS2": {
+   "deprecated": false,
+   "label": "Criminal Court Proceeding",
+   "parents": [
+    "http://lmss.sali.org/RpNOHS1FAVVJkNXIN6L6y7"
+   ]
+  },
+  "http://lmss.sali.org/RVLgJukt9MTZNfTewtxNIK": {
+   "deprecated": false,
+   "label": "M&A Practice Components",
+   "parents": [
+    "http://lmss.sali.org/RBosma6qE0p7REgIqlUxvIR"
+   ]
+  },
+  "http://lmss.sali.org/RVYBDQv9HD2DkAuvbf5Cha": {
+   "deprecated": false,
+   "label": "Immigration Law",
+   "parents": [
+    "http://lmss.sali.org/RBFgL4Dth9VONjmIdH0bEOs"
+   ]
+  },
+  "http://lmss.sali.org/RVZJBUCRB7cgWN1CIbeJJq": {
+   "deprecated": false,
+   "label": "Fact Investigation and Development",
+   "parents": [
+    "http://lmss.sali.org/RNlaIvo9pK9MgOcwKug5on"
+   ]
+  },
+  "http://lmss.sali.org/RVepUKz5GeHoBckLITWcMT": {
+   "deprecated": false,
+   "label": "Analysis of Cash Management",
+   "parents": [
+    "http://lmss.sali.org/R9S2EhOfmkyvLAnWE5nnULo"
+   ]
+  },
+  "http://lmss.sali.org/RWb1ilIw9ru5NEHVikYIfy": {
+   "deprecated": false,
+   "label": "Avoidance Action Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/RX1CNAXsKKxbwc9dtMoleA": {
+   "deprecated": false,
+   "label": "M&A G Shareholder / Board Matters Practice",
+   "parents": [
+    "http://lmss.sali.org/RVLgJukt9MTZNfTewtxNIK"
+   ]
+  },
+  "http://lmss.sali.org/RXO2u2WBkUUcEG1jczLIcA": {
+   "deprecated": false,
+   "label": "Arbitration Practice",
+   "parents": [
+    "http://lmss.sali.org/R85H4hDZWq92xwwBFP7WCtM"
+   ]
+  },
+  "http://lmss.sali.org/RXglkHnO0P9PdVdDRHi9wJ": {
+   "deprecated": false,
+   "label": "Workers Compensation Law",
+   "parents": [
+    "http://lmss.sali.org/RCzvtNXIrDJF8xkmOoc6JKH"
+   ]
+  },
+  "http://lmss.sali.org/RXtqH1isyfJZSq6DysKRMy": {
+   "deprecated": false,
+   "label": "Customs Recordal Process",
+   "parents": [
+    "http://lmss.sali.org/Rb9ymr4tGQwciL1lrwg0UN"
+   ]
+  },
+  "http://lmss.sali.org/RYdDlq7cXsPj2kB0yDsDGF": {
+   "deprecated": false,
+   "label": "Agriculture Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RZGfmXsIBYoRaOo5gXdeTP": {
+   "deprecated": false,
+   "label": "Financing Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/RaWObOphVqdpQ8MspdRMci": {
+   "deprecated": false,
+   "label": "Advertising Law",
+   "parents": [
+    "http://lmss.sali.org/Rq7yrbwVSqS8fuRtnzDx6g"
+   ]
+  },
+  "http://lmss.sali.org/RajWDoRCFhj6iaJ3ITv7Go": {
+   "deprecated": false,
+   "label": "Initial Public Offering Practice",
+   "parents": [
+    "http://lmss.sali.org/R5mVKmojg3FKSzxupI6FLy"
+   ]
+  },
+  "http://lmss.sali.org/Rb9ymr4tGQwciL1lrwg0UN": {
+   "deprecated": false,
+   "label": "Trademark Registration Process",
+   "parents": [
+    "http://lmss.sali.org/RCjBhn4sl7PeEM1RmLQ3pT0"
+   ]
+  },
+  "http://lmss.sali.org/RcVabDAyOfCmuIYjaqoxHf": {
+   "deprecated": false,
+   "label": "Tax and Revenue Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/Rd6ivGOMbi4Slsu4ynPmMX": {
+   "deprecated": false,
+   "label": "Health Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RdZJlb5KMjwBivyzqy8oSW": {
+   "deprecated": false,
+   "label": "Political Rights Law",
+   "parents": [
+    "http://lmss.sali.org/R07tQM5sYugYGBPQS571s5"
+   ]
+  },
+  "http://lmss.sali.org/ReYhrgmmP6AgTFCkT9U2bx": {
+   "deprecated": false,
+   "label": "Broker-Dealer Law",
+   "parents": [
+    "http://lmss.sali.org/RCF0BMeSwppddfM6cp6AUBK"
+   ]
+  },
+  "http://lmss.sali.org/RehKvgKHQ6yqWnBYOfxzMO": {
+   "deprecated": false,
+   "label": "Clearing Title",
+   "parents": [
+    "http://lmss.sali.org/Rxq2qQYpdo9stHOBIQhub7"
+   ]
+  },
+  "http://lmss.sali.org/Rf6VP4ko64w2R7cvHu9VlR": {
+   "deprecated": false,
+   "label": "Financial Advisor Practice",
+   "parents": [
+    "http://lmss.sali.org/R957mHhJSapbowW1nGWXSwT"
+   ]
+  },
+  "http://lmss.sali.org/RgHKgBYfidbNNddNK2ube4": {
+   "deprecated": false,
+   "label": "Individualized Restructuring",
+   "parents": [
+    "http://lmss.sali.org/R9HPXBgZpsNyy2AbQLv1rLG"
+   ]
+  },
+  "http://lmss.sali.org/RgODi9ftdYWYOGZpao6M9M": {
+   "deprecated": false,
+   "label": "Trial and Post-Trial Motion Practice",
+   "parents": [
+    "http://lmss.sali.org/R8bs2IGOdHj0EAVOmcrj2WO",
+    "http://lmss.sali.org/R9dd6R73IfKyiskT5Jf62R7"
+   ]
+  },
+  "http://lmss.sali.org/RgRCZGTIbEFjQk6Kdhaehd": {
+   "deprecated": false,
+   "label": "Assault Law",
+   "parents": [
+    "http://lmss.sali.org/R7MK1XmyjtYxZKg8Iw4ZN4K"
+   ]
+  },
+  "http://lmss.sali.org/RgtlFP9wL8nEQ4Khh2uXSl": {
+   "deprecated": false,
+   "label": "Shelf Registration",
+   "parents": [
+    "http://lmss.sali.org/R8sLSP3fcYlpo2TNHbyFkQ8"
+   ]
+  },
+  "http://lmss.sali.org/RiVfZ7BP4PauSUimCUXgI6": {
+   "deprecated": false,
+   "label": "Injunctions, Restraining Orders, and Provisional Remedies Practice",
+   "parents": [
+    "http://lmss.sali.org/RCYi6mS48NndWCB54a2jYhR"
+   ]
+  },
+  "http://lmss.sali.org/RjQP37RLKtTQzjd7UbRKcQ": {
+   "deprecated": false,
+   "label": "US Chapter 7 Bankruptcy",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI",
+    "http://lmss.sali.org/R9JkqKed1jktjgwaeiLc7ru"
+   ]
+  },
+  "http://lmss.sali.org/RjZYQdnDbpjxRszPUNrCK7": {
+   "deprecated": false,
+   "label": "Adoption, Surrogacy, and Paternity Law",
+   "parents": [
+    "http://lmss.sali.org/RBFgL4Dth9VONjmIdH0bEOs"
+   ]
+  },
+  "http://lmss.sali.org/RjpSZ2C3BupKvNgkdlwW9o": {
+   "deprecated": false,
+   "label": "Audit Practice",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/RlJ0BDpNehCvTfmz9g731j": {
+   "deprecated": false,
+   "label": "Covered Business Method Review",
+   "parents": [
+    "http://lmss.sali.org/RBqTXginiTXVwXPwiLfOuDR",
+    "http://lmss.sali.org/RCQCiKMTNRjrI3JbFdOhXu2"
+   ]
+  },
+  "http://lmss.sali.org/RlOHXQDunuaC2onsYyruMi": {
+   "deprecated": false,
+   "label": "Asset Disposition Practice",
+   "parents": [
+    "http://lmss.sali.org/R7LI3BONqNkXbKHKa0t3jyI"
+   ]
+  },
+  "http://lmss.sali.org/Rlbq3SekJ58WQwzlThYFtY": {
+   "deprecated": false,
+   "label": "Hindu Law",
+   "parents": [
+    "http://lmss.sali.org/RBkzNeCV70lWNDKaIVq358i"
+   ]
+  },
+  "http://lmss.sali.org/RlmyXsj3s6KHsLHBGEG2AD": {
+   "deprecated": false,
+   "label": "Infringement Analysis Practice",
+   "parents": [
+    "http://lmss.sali.org/RVZJBUCRB7cgWN1CIbeJJq"
+   ]
+  },
+  "http://lmss.sali.org/RmiM5JwX7zJYQs8QRneJYR": {
+   "deprecated": false,
+   "label": "Lending Practice",
+   "parents": [
+    "http://lmss.sali.org/RZGfmXsIBYoRaOo5gXdeTP"
+   ]
+  },
+  "http://lmss.sali.org/RpNOHS1FAVVJkNXIN6L6y7": {
+   "deprecated": false,
+   "label": "Dispute Proceeding Type",
+   "parents": [
+    "http://lmss.sali.org/RDigDgTiLFmt7iX3436yCOT"
+   ]
+  },
+  "http://lmss.sali.org/RpSRZ5rs3ObDIeUpwdjec9": {
+   "deprecated": false,
+   "label": "Requests for Production Practice",
+   "parents": [
+    "http://lmss.sali.org/RBNIcoXeUcBXVeFvlXkbGaS"
+   ]
+  },
+  "http://lmss.sali.org/Rq4ELdFEL5ItwNtbrp8qfQ": {
+   "deprecated": false,
+   "label": "Development of Property Practice",
+   "parents": [
+    "http://lmss.sali.org/RKzL5nW7IGg4mvAPFX2MUL"
+   ]
+  },
+  "http://lmss.sali.org/Rq7yrbwVSqS8fuRtnzDx6g": {
+   "deprecated": false,
+   "label": "Telecommunications, Media, and Entertainment Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/RqNYDJtQ1pAsGPKZNEUlET": {
+   "deprecated": false,
+   "label": "Commercial and Trade Law",
+   "parents": [
+    "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr"
+   ]
+  },
+  "http://lmss.sali.org/Rqj4RXY3I037DB1kRlRu4G": {
+   "deprecated": false,
+   "label": "Utility Patent Registration",
+   "parents": [
+    "http://lmss.sali.org/RD3LBDAXqjURNXVGHaWXf7s"
+   ]
+  },
+  "http://lmss.sali.org/RrMIIsCEqxpHSyyLrupuZl": {
+   "deprecated": false,
+   "label": "Pension Benefit",
+   "parents": [
+    "http://lmss.sali.org/R8xrmgt6tyyFf3b2CaMlaOe"
+   ]
+  },
+  "http://lmss.sali.org/RrZ8GeZZWg1PSJ3c7SqMwn": {
+   "deprecated": false,
+   "label": "Rights Offering Practice",
+   "parents": [
+    "http://lmss.sali.org/R5mVKmojg3FKSzxupI6FLy"
+   ]
+  },
+  "http://lmss.sali.org/RrwhSTWvgKB461Y72fWdZV": {
+   "deprecated": false,
+   "label": "Probate Law",
+   "parents": [
+    "http://lmss.sali.org/RBFgL4Dth9VONjmIdH0bEOs"
+   ]
+  },
+  "http://lmss.sali.org/RtKp87QjUjjsubajYvWDZ7": {
+   "deprecated": false,
+   "label": "Analysis of KEIPs and KERPs",
+   "parents": [
+    "http://lmss.sali.org/R7Vo4lupZdSYNhCwK7FvjDA"
+   ]
+  },
+  "http://lmss.sali.org/RuOr8jHRko3SoUEV95zjjn": {
+   "deprecated": false,
+   "label": "Claim Construction Practice",
+   "parents": [
+    "http://lmss.sali.org/RVZJBUCRB7cgWN1CIbeJJq"
+   ]
+  },
+  "http://lmss.sali.org/RvAPD1VTRvO1JjOaCGxiB1": {
+   "deprecated": false,
+   "label": "Analysis of Environmental Considerations",
+   "parents": [
+    "http://lmss.sali.org/RDrxLQS4WPXUa6tUdBGdu2r"
+   ]
+  },
+  "http://lmss.sali.org/RvpVqC4Gt7SDHOy4JCOKCy": {
+   "deprecated": false,
+   "label": "Business Formation Practice",
+   "parents": [
+    "http://lmss.sali.org/RCbyTWtFSAZ87yEK8J1VaD"
+   ]
+  },
+  "http://lmss.sali.org/Rvqabl3zKCe9914xjp4ipz": {
+   "deprecated": false,
+   "label": "M&A F4 Environmental Practice",
+   "parents": [
+    "http://lmss.sali.org/R8B946ewYpMD86GqDEqxNS"
+   ]
+  },
+  "http://lmss.sali.org/RxNwDQ5PLYnwvIGnKx1FwR": {
+   "deprecated": false,
+   "label": "Corporate Campaigns Practice",
+   "parents": [
+    "http://lmss.sali.org/RBibKbig5QuS9ec9M3W5136"
+   ]
+  },
+  "http://lmss.sali.org/RxPxADB12qeAIDAFEgWRsz": {
+   "deprecated": false,
+   "label": "Private Equity, Hedge Funds and Venture Capital Law",
+   "parents": [
+    "http://lmss.sali.org/RCF0BMeSwppddfM6cp6AUBK"
+   ]
+  },
+  "http://lmss.sali.org/RxYosffmgrv0hqnILTcCgW": {
+   "deprecated": false,
+   "label": "Locally Provided Public Benefit",
+   "parents": [
+    "http://lmss.sali.org/RD3fTefpnCuP3Hxdj2ZPXFh"
+   ]
+  },
+  "http://lmss.sali.org/RxmkfUCAsbv7pENuBxqzjB": {
+   "deprecated": false,
+   "label": "Wildlife and Plants Law",
+   "parents": [
+    "http://lmss.sali.org/RRfuF3AuewVT4SR15di375"
+   ]
+  },
+  "http://lmss.sali.org/Rxq2qQYpdo9stHOBIQhub7": {
+   "deprecated": false,
+   "label": "Real Estate Regulatory Services",
+   "parents": [
+    "http://lmss.sali.org/RBWo88jsbY4qHzhlTFr5Np7"
+   ]
+  },
+  "http://lmss.sali.org/RyBjWTOgp5a7MIuqM3KaAe": {
+   "deprecated": false,
+   "label": "M&A F2 Data Security / Privacy / Data Protection / Cybersecurity Practice",
+   "parents": [
+    "http://lmss.sali.org/R8B946ewYpMD86GqDEqxNS"
+   ]
+  },
+  "http://lmss.sali.org/RyeqviATd4YRSAiT6TX6qn": {
+   "deprecated": false,
+   "label": "Buddhist Law",
+   "parents": [
+    "http://lmss.sali.org/RBkzNeCV70lWNDKaIVq358i"
+   ]
+  },
+  "http://lmss.sali.org/RzQmY3E958fA9POPoG03of": {
+   "deprecated": false,
+   "label": "Fraud and Economic Torts Law",
+   "parents": [
+    "http://lmss.sali.org/R7MK1XmyjtYxZKg8Iw4ZN4K"
+   ]
+  },
+  "http://lmss.sali.org/RzVoqLdVqqvDchT3QcsPui": {
+   "deprecated": false,
+   "label": "Joint Venture Formation Practice",
+   "parents": [
+    "http://lmss.sali.org/RvpVqC4Gt7SDHOy4JCOKCy"
+   ]
+  },
+  "http://lmss.sali.org/RzfXHc1RhlPptij1fLJ256": {
+   "deprecated": false,
+   "label": "Abandonment Practice",
+   "parents": [
+    "http://lmss.sali.org/RlOHXQDunuaC2onsYyruMi"
+   ]
+  }
+ },
+ "roots": {
+  "area_of_law": "http://lmss.sali.org/RSYBzf149Mi5KE0YtmpUmr",
+  "service": "http://lmss.sali.org/RDK1QEdQg1T8B5HQqMK2pZN"
+ },
+ "source": {
+  "commit": "3f9ac0c9357b2a971582ae79ede243511d47811d",
+  "path": "LMSS.owl",
+  "repository": "github.com/sali-legal/LMSS",
+  "sha256": "51acefd5051aa8f52e60d6dd142b0925c7cec3a5d789bfbe4fcbe69021c9bba1"
+ }
+}

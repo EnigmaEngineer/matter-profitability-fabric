@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# The full LMSS file is 17 MB and fetched at a pinned commit. The subset beside it is
+# committed and checked against it.
+data/lmss/LMSS.owl
+data/lmss/*.part
+
+# Generated exports. They rebuild byte for byte from the seed, and the record under
+# measurements/ carries their hashes.
+data/exports/
+
+.writeprobe
