@@ -1,6 +1,6 @@
 """Run every check from one command. The mutation harness calls a runner by path.
 
-The suite runs in about a second, so the whole of it is the oracle.
+Everything but test_silver.py finishes in a couple of seconds. That file starts Spark.
 """
 
 import os
