@@ -109,3 +109,72 @@ variable "git" {
     error_message = "directory_name starts with a forward slash. Fabric rejects a relative folder at connect time, which is after the workspace already exists."
   }
 }
+
+variable "key_vault_connection_id" {
+  type        = string
+  default     = ""
+  description = "Id of the Azure Key Vault connection made by hand in Fabric. It needs an interactive OAuth sign in, so Terraform cannot make it."
+
+  validation {
+    condition     = var.key_vault_connection_id == "" || can(regex("^[0-9a-f-]{36}$", var.key_vault_connection_id))
+    error_message = "key_vault_connection_id is a GUID, copied from the connection's settings page in Fabric."
+  }
+}
+
+variable "key_vault_reader_object_id" {
+  type        = string
+  default     = ""
+  description = "Entra object id of the person who signed in to that connection."
+}
+
+variable "sftp_host" {
+  type    = string
+  default = "sftp.example.invalid"
+
+  validation {
+    condition     = !can(regex("://", var.sftp_host))
+    error_message = "sftp_host is a host name with no scheme."
+  }
+}
+
+variable "sftp_username" {
+  type    = string
+  default = "matterfab"
+}
+
+variable "billing_api_url" {
+  type    = string
+  default = "https://billing.example.invalid/v1/"
+
+  validation {
+    condition     = startswith(var.billing_api_url, "https://")
+    error_message = "billing_api_url is https. Basic credentials go out on every request."
+  }
+}
+
+variable "billing_api_username" {
+  type    = string
+  default = "matterfab"
+}
+
+# Unverified. The names come from GET /v1/connections/supportedConnectionTypes, which
+# needs a tenant to ask. The public docs show an example for SQL and for neither of these.
+variable "source_connection_types" {
+  type = map(object({
+    type            = string
+    creation_method = string
+    parameter       = string
+  }))
+  default = {
+    sftp = {
+      type            = "SFTP"
+      creation_method = "SFTP.Contents"
+      parameter       = "server"
+    }
+    billing_api = {
+      type            = "RestService"
+      creation_method = "RestService.Contents"
+      parameter       = "baseUrl"
+    }
+  }
+}
