@@ -1,0 +1,64 @@
+{
+ "clean": {
+  "recorded_on_after": {
+   "extra_copies": 0,
+   "lost_cents": 14796800,
+   "lost_rows": 63,
+   "rows": 7936
+  },
+  "recorded_on_from_append": {
+   "extra_copies": 79,
+   "lost_cents": 0,
+   "lost_rows": 0,
+   "rows": 8078
+  },
+  "recorded_on_from_merge": {
+   "extra_copies": 0,
+   "lost_cents": 0,
+   "lost_rows": 0,
+   "rows": 7999
+  },
+  "shipped": {
+   "extra_copies": 0,
+   "lost_cents": 0,
+   "lost_rows": 0,
+   "rows": 7999
+  },
+  "worked_on_after": {
+   "extra_copies": 0,
+   "lost_cents": 77682100,
+   "lost_rows": 321,
+   "rows": 7678
+  }
+ },
+ "drops": [
+  "2026-09-25",
+  "2026-10-02",
+  "2026-10-09",
+  "2026-10-16",
+  "2026-10-23",
+  "2026-10-30",
+  "2026-11-06",
+  "2026-11-13",
+  "2026-11-20",
+  "2026-11-27",
+  "2026-11-30"
+ ],
+ "entries_after_the_first_drop": 677,
+ "entries_in_the_final_drop": 7999,
+ "measured_on": "2026-12-22",
+ "one_date_in_2206": {
+  "recorded_on_from_merge": {
+   "extra_copies": 0,
+   "lost_cents": 174076800,
+   "lost_rows": 677,
+   "rows": 7322
+  },
+  "shipped": {
+   "extra_copies": 0,
+   "lost_cents": 93600,
+   "lost_rows": 1,
+   "rows": 7998
+  }
+ }
+}

@@ -1,8 +1,9 @@
 """The README's figures are rendered from the newest record, never typed."""
 
 import importlib.util
-import json
 from pathlib import Path
+
+import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -11,17 +12,16 @@ render_figures = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(render_figures)
 
 
-def test_the_figure_block_matches_the_newest_record():
-    path, rec = render_figures.newest_record()
+@pytest.mark.parametrize("kind", ["exports", "watermarks"])
+def test_the_figure_block_matches_the_newest_record(kind):
     doc = (REPO / "README.md").read_text(encoding="utf-8")
-    i = doc.index(render_figures.START)
-    j = doc.index(render_figures.END) + len(render_figures.END)
-    assert doc[i:j].splitlines() == render_figures.block(render_figures.render(path, rec)).splitlines()
+    assert render_figures.published(doc, kind).splitlines() == render_figures.block(kind).splitlines()
 
 
-def test_the_record_read_is_the_newest_one():
-    path, _ = render_figures.newest_record()
-    names = sorted(p.name for p in (REPO / "measurements").glob("exports-*.json"))
+@pytest.mark.parametrize("kind", ["exports", "watermarks"])
+def test_the_record_read_is_the_newest_one(kind):
+    path, _ = render_figures.newest_record(kind)
+    names = sorted(p.name for p in (REPO / "measurements").glob(f"{kind}-*.json"))
     assert path.name == names[-1]
 
 

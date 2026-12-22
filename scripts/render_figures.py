@@ -1,10 +1,10 @@
-"""Render the README's figure block from the newest record under measurements/.
+"""Render the README's figure blocks from the newest records under measurements/.
 
-    python scripts/render_figures.py          print the block
-    python scripts/render_figures.py --write  replace it in README.md
+    python scripts/render_figures.py          print the blocks
+    python scripts/render_figures.py --write  replace them in README.md
 
 The README never carries a figure typed by hand. The test in tests/test_readme.py
-renders this block again and compares it line for line.
+renders each block again and compares it line for line.
 """
 
 from __future__ import annotations
@@ -15,12 +15,10 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 README = REPO / "README.md"
-START = "<!-- figures:start -->"
-END = "<!-- figures:end -->"
 
 
-def newest_record() -> tuple[Path, dict]:
-    path = sorted((REPO / "measurements").glob("exports-*.json"))[-1]
+def newest_record(kind: str = "exports") -> tuple[Path, dict]:
+    path = sorted((REPO / "measurements").glob(f"{kind}-*.json"))[-1]
     return path, json.loads(path.read_text(encoding="utf-8"))
 
 
@@ -53,19 +51,58 @@ def render(path: Path, r: dict) -> str:
     return "\n".join(lines)
 
 
-def block(text: str) -> str:
-    return f"{START}\n```\n{text}\n```\n{END}"
+ARM_NAMES = {
+    "worked_on_after": "worked_on > mark, merge",
+    "recorded_on_after": "recorded_on > mark, merge",
+    "recorded_on_from_append": "recorded_on >= mark, append",
+    "recorded_on_from_merge": "recorded_on >= mark, merge",
+    "shipped": "silver.py",
+}
+
+
+def render_watermarks(path: Path, r: dict) -> str:
+    def row(name, a):
+        return f"  {ARM_NAMES[name]:<28} {a['lost_rows']:>5} {usd(a['lost_cents']):>14} {a['extra_copies']:>7}"
+
+    return "\n".join([
+        f"from {path.relative_to(REPO).as_posix()}",
+        "",
+        f"{len(r['drops'])} drops, {r['drops'][0]} to {r['drops'][-1]}. "
+        f"{r['entries_after_the_first_drop']} of {r['entries_in_the_final_drop']} entries arrive after the first.",
+        "",
+        f"  {'load':<28} {'lost':>5} {'lost USD':>14} {'copies':>7}",
+        *[row(n, r["clean"][n]) for n in ARM_NAMES],
+        "",
+        "same drops, one entry recorded in 2206",
+        *[row(n, a) for n, a in r["one_date_in_2206"].items()],
+    ])
+
+
+BLOCKS = {"exports": render, "watermarks": render_watermarks}
+
+
+def markers(kind: str) -> tuple[str, str]:
+    return f"<!-- {kind}:start -->", f"<!-- {kind}:end -->"
+
+
+def block(kind: str) -> str:
+    start, end = markers(kind)
+    return f"{start}\n```\n{BLOCKS[kind](*newest_record(kind))}\n```\n{end}"
+
+
+def published(doc: str, kind: str) -> str:
+    start, end = markers(kind)
+    return doc[doc.index(start):doc.index(end) + len(end)]
 
 
 def main(argv=None) -> int:
-    path, rec = newest_record()
-    out = block(render(path, rec))
     if argv and "--write" in argv:
         doc = README.read_text(encoding="utf-8")
-        i, j = doc.index(START), doc.index(END) + len(END)
-        README.write_text(doc[:i] + out + doc[j:], encoding="utf-8", newline="\n")
+        for kind in BLOCKS:
+            doc = doc.replace(published(doc, kind), block(kind))
+        README.write_text(doc, encoding="utf-8", newline="\n")
     else:
-        print(out)
+        print("\n\n".join(block(kind) for kind in BLOCKS))
     return 0
 
 
