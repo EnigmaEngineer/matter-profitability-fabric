@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "pl_land_bronze",
+    "description": "SFTP and REST to bronze, then silver."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5f0c1d0a-2f3b-4f0e-9a55-6d1c0b7e2a03"
+  }
+}

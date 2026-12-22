@@ -1,0 +1,248 @@
+{
+  "properties": {
+    "description": "Copies are byte for byte. Nothing is parsed until silver reads it.",
+    "activities": [
+      {
+        "name": "Each SFTP file",
+        "type": "ForEach",
+        "dependsOn": [],
+        "typeProperties": {
+          "items": {
+            "value": "@pipeline().parameters.sftp_entities",
+            "type": "Expression"
+          },
+          "batchCount": 3,
+          "activities": [
+            {
+              "name": "Copy file",
+              "type": "Copy",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "source": {
+                  "type": "BinarySource",
+                  "storeSettings": {
+                    "type": "SftpReadSettings",
+                    "recursive": false,
+                    "disableChunking": false
+                  },
+                  "formatSettings": {
+                    "type": "BinaryReadSettings"
+                  },
+                  "datasetSettings": {
+                    "type": "Binary",
+                    "annotations": [],
+                    "typeProperties": {
+                      "location": {
+                        "type": "SftpLocation",
+                        "folderPath": "outbound",
+                        "fileName": {
+                          "value": "@concat(item(), '.csv')",
+                          "type": "Expression"
+                        }
+                      }
+                    },
+                    "externalReferences": {
+                      "connection": "00000000-0000-0000-0000-000000005f79"
+                    }
+                  }
+                },
+                "sink": {
+                  "type": "BinarySink",
+                  "storeSettings": {
+                    "type": "LakehouseWriteSettings"
+                  },
+                  "datasetSettings": {
+                    "type": "Binary",
+                    "annotations": [],
+                    "linkedService": {
+                      "name": "lh_matter",
+                      "properties": {
+                        "annotations": [],
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "workspaceId": "00000000-0000-0000-0000-000000000000",
+                          "artifactId": "5f0c1d0a-2f3b-4f0e-9a55-6d1c0b7e2a01",
+                          "rootFolder": "Files"
+                        }
+                      }
+                    },
+                    "typeProperties": {
+                      "location": {
+                        "type": "LakehouseLocation",
+                        "folderPath": {
+                          "value": "@concat('bronze/sftp/', item(), '/load_date=', pipeline().parameters.load_date)",
+                          "type": "Expression"
+                        },
+                        "fileName": {
+                          "value": "@concat(item(), '.csv')",
+                          "type": "Expression"
+                        }
+                      }
+                    }
+                  }
+                },
+                "enableStaging": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Each API resource",
+        "type": "ForEach",
+        "dependsOn": [],
+        "typeProperties": {
+          "items": {
+            "value": "@pipeline().parameters.rest_entities",
+            "type": "Expression"
+          },
+          "isSequential": true,
+          "activities": [
+            {
+              "name": "Walk pages",
+              "type": "Copy",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "source": {
+                  "type": "RestSource",
+                  "httpRequestTimeout": "00:01:40",
+                  "requestInterval": "00:00:01",
+                  "requestMethod": "GET",
+                  "paginationRules": {
+                    "supportRFC5988": "false",
+                    "QueryParameters.cursor": "$.next_cursor"
+                  },
+                  "datasetSettings": {
+                    "type": "RestResource",
+                    "annotations": [],
+                    "typeProperties": {
+                      "relativeUrl": {
+                        "value": "@item()",
+                        "type": "Expression"
+                      }
+                    },
+                    "externalReferences": {
+                      "connection": "00000000-0000-0000-0000-000000004e57"
+                    }
+                  }
+                },
+                "sink": {
+                  "type": "JsonSink",
+                  "storeSettings": {
+                    "type": "LakehouseWriteSettings"
+                  },
+                  "formatSettings": {
+                    "type": "JsonWriteSettings",
+                    "filePattern": "setOfObjects"
+                  },
+                  "datasetSettings": {
+                    "type": "Json",
+                    "annotations": [],
+                    "linkedService": {
+                      "name": "lh_matter",
+                      "properties": {
+                        "annotations": [],
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "workspaceId": "00000000-0000-0000-0000-000000000000",
+                          "artifactId": "5f0c1d0a-2f3b-4f0e-9a55-6d1c0b7e2a01",
+                          "rootFolder": "Files"
+                        }
+                      }
+                    },
+                    "typeProperties": {
+                      "location": {
+                        "type": "LakehouseLocation",
+                        "folderPath": {
+                          "value": "@concat('bronze/rest/', item(), '/load_date=', pipeline().parameters.load_date)",
+                          "type": "Expression"
+                        },
+                        "fileName": "pages.jsonl"
+                      }
+                    }
+                  }
+                },
+                "enableStaging": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Load silver",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Each SFTP file",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "Each API resource",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "5f0c1d0a-2f3b-4f0e-9a55-6d1c0b7e2a02",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "load_date": {
+              "value": {
+                "value": "@pipeline().parameters.load_date",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "load_date": {
+        "type": "string"
+      },
+      "sftp_entities": {
+        "type": "array",
+        "defaultValue": [
+          "timekeepers",
+          "rates",
+          "clients",
+          "matters",
+          "ethical_walls",
+          "time_entries"
+        ]
+      },
+      "rest_entities": {
+        "type": "array",
+        "defaultValue": [
+          "invoices",
+          "payments"
+        ]
+      }
+    }
+  }
+}
