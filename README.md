@@ -52,7 +52,7 @@ Every block here is rendered from the newest record of its kind by
 
 <!-- exports:start -->
 ```
-from measurements/exports-2026-12-21.json
+from measurements/exports-2026-12-24.json
 
 LMSS at 3f9ac0c9357b, real
   Area of Law    161 classes   31 top level   18 with two or more parents
@@ -62,9 +62,9 @@ LMSS at 3f9ac0c9357b, real
 exports as of 2026-11-30, synthetic, seed 7
   timekeepers 31  clients 14  matters 44  walls 5
   time entries 7999  invoices 707  payments 804
-  worked USD       19,087,316.00   at the rate stamped when recorded
-  billed USD       15,719,492.80
-  collected USD    12,503,473.14
+  worked USD       19,096,025.00   at the rate stamped when recorded
+  billed USD       15,727,569.32
+  collected USD    12,510,573.55
 ```
 <!-- exports:end -->
 

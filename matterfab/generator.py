@@ -152,6 +152,10 @@ def build(practice_codes: list[str], seed: int = SEED, as_of: date = AS_OF) -> d
             # Rates are approved in January and keyed in whenever finance gets to it.
             # The 2026 round went in late, so it was entered after time was recorded
             # against it.
+            if tk.hired_on >= date(year + 1, 1, 1):
+                # Not here yet, so no rate for that year. The raise above is still drawn,
+                # or everybody after this person would get different numbers.
+                continue
             entered = start - timedelta(days=20)
             if year == 2026 and tk.title == "Partner":
                 entered = date(2026, 2, 16)

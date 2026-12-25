@@ -84,6 +84,9 @@ def test_rate_periods_do_not_overlap_or_leave_gaps(out):
         rs.sort(key=lambda r: r["effective_from"])
         for a, b in zip(rs, rs[1:]):
             assert a["effective_to_exclusive"] == b["effective_from"], tk
+            # Two people hired in 2025 used to carry an empty 2024 period. The dates joined
+            # up, so nothing here noticed, and their 2025 time was stamped at its rate.
+            assert a["effective_from"] < a["effective_to_exclusive"], tk
         assert rs[-1]["effective_to_exclusive"] == "", tk
 
 
