@@ -51,10 +51,10 @@ silver.run(spark, files, tables, load_date, codes, full=full_reload)
 result = silver.reconcile(spark, files, tables, load_date)
 print(result)
 
-# The rows are already in and correct as far as they go. Failing here is what turns an
-# edit nobody announced into an alert instead of a footnote in a notebook output.
-if result["missing"] or result["not_in_the_drop"] or result["stale"]:
-    raise RuntimeError(f"silver does not match the {load_date} drop: {result}")
+# The rows are already in and correct as far as they go. publish raises if they do not
+# match the drop, which turns an edit nobody announced into an alert. It also writes the
+# totals gold checks itself against, so gold cannot load from a silver that failed here.
+silver.publish(spark, tables, load_date, result)
 
 # METADATA ********************
 

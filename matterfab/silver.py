@@ -235,54 +235,98 @@ def load_time_entries(spark: SparkSession, files: str, tables: str, load_date: s
     commit(spark, bad, tables, "time_entries", lambda: upsert(spark, good, path, ["entry_id"]))
 
 
-def load_invoices(spark: SparkSession, files: str, tables: str, load_date: str) -> None:
-    path = f"{tables}/invoices"
-    raw = (count_copies(read_pages(spark, files, "invoices", load_date, INVOICE_PAGES), "invoiceId")
-           .withColumn("_invoice_date", day("invoiceDate")))
-    rows = candidates(raw, "_invoice_date", watermark(spark, path, "invoice_date"),
-                      quarantined(spark, tables, "invoices"), "invoiceId")
+def raw_invoices(spark: SparkSession, files: str, load_date: str) -> DataFrame:
+    return (count_copies(read_pages(spark, files, "invoices", load_date, INVOICE_PAGES), "invoiceId")
+            .withColumn("_invoice_date", day("invoiceDate")))
+
+
+def invoice_rules(load_date: str) -> list[tuple[str, Column]]:
     line_total = F.aggregate("lines", F.lit(0).cast("bigint"), lambda t, l: t + l["billedAmountCents"])
-    good, bad = split(rows, [
+    return [
         ("invoice_date_not_a_date", F.col("_invoice_date").isNotNull()),
         ("dated_after_the_export", F.col("_invoice_date") <= F.lit(load_date).cast("date")),
         ("no_matter", F.col("matterId").isNotNull()),
         ("lines_do_not_add_up", line_total == F.col("billedAmountCents")),
-    ], "invoiceId")
-    good = good.localCheckpoint()
-    lines = good.select("invoiceId", F.explode("lines").alias("l")).select(
+    ]
+
+
+def invoice_lines(good: DataFrame) -> DataFrame:
+    return good.select("invoiceId", F.explode("lines").alias("l")).select(
         F.col("invoiceId").alias("invoice_id"), F.col("l.timeEntryId").alias("entry_id"),
         F.col("l.workedAmountCents").alias("worked_cents"), F.col("l.billedAmountCents").alias("billed_cents"))
-    headers = good.select(
+
+
+def invoice_headers(good: DataFrame) -> DataFrame:
+    return good.select(
         F.col("invoiceId").alias("invoice_id"), F.col("matterId").alias("matter_id"),
         F.col("_invoice_date").alias("invoice_date"), day("periodStart").alias("period_start"),
         day("periodEnd").alias("period_end"), F.col("billedAmountCents").alias("billed_cents"))
+
+
+def drop_removed_lines(spark: SparkSession, lines: DataFrame, headers: DataFrame, path: str) -> None:
+    """A reissued invoice can have fewer lines than it had. A merge on the line key keeps
+    the old ones, and the invoice then adds up to more than its own header."""
+    if not exists(spark, path):
+        return
+    gone = (spark.read.format("delta").load(path).select("invoice_id", "entry_id")
+            .join(headers.select("invoice_id"), "invoice_id", "left_semi")
+            .join(lines.select("invoice_id", "entry_id"), ["invoice_id", "entry_id"], "left_anti")).localCheckpoint()
+    if not gone.isEmpty():
+        (DeltaTable.forPath(spark, path).alias("t")
+         .merge(gone.alias("s"), "t.invoice_id = s.invoice_id and t.entry_id = s.entry_id")
+         .whenMatchedDelete().execute())
+
+
+def load_invoices(spark: SparkSession, files: str, tables: str, load_date: str,
+                  full: bool = False) -> None:
+    path = f"{tables}/invoices"
+    rows = candidates(raw_invoices(spark, files, load_date), "_invoice_date",
+                      None if full else watermark(spark, path, "invoice_date"),
+                      quarantined(spark, tables, "invoices"), "invoiceId")
+    good, bad = split(rows, invoice_rules(load_date), "invoiceId")
+    good = good.localCheckpoint()
+    lines, headers = invoice_lines(good), invoice_headers(good)
 
     def land():
         # Lines before headers. The header table carries the watermark, so it has to be
         # the last of the two. The other order loses the lines if the run dies here.
         upsert(spark, lines, f"{tables}/invoice_lines", ["invoice_id", "entry_id"])
+        drop_removed_lines(spark, lines, headers, f"{tables}/invoice_lines")
         upsert(spark, headers, path, ["invoice_id"])
 
     commit(spark, bad, tables, "invoices", land)
 
 
-def load_payments(spark: SparkSession, files: str, tables: str, load_date: str) -> None:
-    path = f"{tables}/payments"
-    raw = (count_copies(read_pages(spark, files, "payments", load_date, PAYMENT_PAGES), "paymentId")
-           .withColumn("_paid_on", day("paidOn")))
-    rows = candidates(raw, "_paid_on", watermark(spark, path, "paid_on"),
-                      quarantined(spark, tables, "payments"), "paymentId")
+def raw_payments(spark: SparkSession, files: str, tables: str, load_date: str) -> DataFrame:
     known = spark.read.format("delta").load(f"{tables}/invoices").select(F.col("invoice_id").alias("_invoice"))
-    rows = rows.join(known, F.col("invoiceId") == F.col("_invoice"), "left")
-    good, bad = split(rows, [
+    return (count_copies(read_pages(spark, files, "payments", load_date, PAYMENT_PAGES), "paymentId")
+            .withColumn("_paid_on", day("paidOn"))
+            .join(known, F.col("invoiceId") == F.col("_invoice"), "left"))
+
+
+def payment_rules(load_date: str) -> list[tuple[str, Column]]:
+    return [
         ("paid_on_not_a_date", F.col("_paid_on").isNotNull()),
         ("dated_after_the_export", F.col("_paid_on") <= F.lit(load_date).cast("date")),
         ("no_such_invoice", F.col("_invoice").isNotNull()),
         ("no_amount", F.col("amountCents").isNotNull()),
-    ], "paymentId")
-    good = good.select(
+    ]
+
+
+def payment_columns(good: DataFrame) -> DataFrame:
+    return good.select(
         F.col("paymentId").alias("payment_id"), F.col("invoiceId").alias("invoice_id"),
-        F.col("_paid_on").alias("paid_on"), F.col("amountCents").alias("amount_cents")).localCheckpoint()
+        F.col("_paid_on").alias("paid_on"), F.col("amountCents").alias("amount_cents"))
+
+
+def load_payments(spark: SparkSession, files: str, tables: str, load_date: str,
+                  full: bool = False) -> None:
+    path = f"{tables}/payments"
+    rows = candidates(raw_payments(spark, files, tables, load_date), "_paid_on",
+                      None if full else watermark(spark, path, "paid_on"),
+                      quarantined(spark, tables, "payments"), "paymentId")
+    good, bad = split(rows, payment_rules(load_date), "paymentId")
+    good = payment_columns(good).localCheckpoint()
     commit(spark, bad, tables, "payments", lambda: upsert(spark, good, path, ["payment_id"]))
 
 
@@ -349,32 +393,71 @@ def run(spark: SparkSession, files: str, tables: str, load_date: str, codes: dic
     frames = snapshots(spark, files, load_date, codes)
     check_snapshots(frames)
     load_time_entries(spark, files, tables, load_date, full)
-    load_invoices(spark, files, tables, load_date)
-    load_payments(spark, files, tables, load_date)
+    load_invoices(spark, files, tables, load_date, full)
+    load_payments(spark, files, tables, load_date, full)
     for name, frame in frames.items():
         overwrite(frame.drop("_unreadable").withColumn("load_date", F.lit(load_date)), f"{tables}/{name}")
 
 
-def reconcile(spark: SparkSession, files: str, tables: str, load_date: str) -> dict[str, int]:
-    """Compare silver time entries with the whole drop, ignoring the watermark.
+def compare(want: DataFrame, have: DataFrame, keys: list[str], money: str) -> dict[str, int]:
+    pair = (want.withColumn("_w", F.lit(True)).alias("w")
+            .join(have.withColumn("_h", F.lit(True)).alias("h"), keys, "full"))
+    in_w, in_h = F.col("_w").isNotNull(), F.col("_h").isNotNull()
+    differs = reduce(lambda a, b: a | b, [~F.col(f"w.{c}").eqNullSafe(F.col(f"h.{c}"))
+                                          for c in want.columns if c not in keys])
 
-    The source has no modified date. An entry edited weeks after it was recorded sits
-    behind the watermark and no incremental read can see it. This can.
-    """
-    drop = raw_time_entries(spark, files, load_date)
-    held = quarantined(spark, tables, "time_entries")
-    good, _ = split(drop, time_entry_rules(load_date), "entry_id")
-    want = time_entry_columns(good)
-    have = spark.read.format("delta").load(f"{tables}/time_entries")
-    pair = want.alias("w").join(have.alias("h"), "entry_id", "full")
-    cols = [c for c in want.columns if c != "entry_id"]
-    differs = reduce(lambda a, b: a | b, [~F.col(f"w.{c}").eqNullSafe(F.col(f"h.{c}")) for c in cols])
-    in_w, in_h = F.col("w.matter_id").isNotNull(), F.col("h.matter_id").isNotNull()
-    r = pair.agg(
+    def total(side):
+        return F.coalesce(F.sum(f"{side}.{money}"), F.lit(0))
+
+    return pair.agg(
+        F.count(F.when(in_w, 1)).alias("rows_in_the_drop"),
+        total("w").alias("cents_in_the_drop"),
         F.count(F.when(in_w & ~in_h, 1)).alias("missing"),
         F.count(F.when(~in_w & in_h, 1)).alias("not_in_the_drop"),
         F.count(F.when(in_w & in_h & differs, 1)).alias("stale"),
-        (F.coalesce(F.sum("h.worked_cents"), F.lit(0)) - F.coalesce(F.sum("w.worked_cents"), F.lit(0))).alias("variance_cents"),
+        (total("h") - total("w")).alias("variance_cents"),
     ).first().asDict()
-    r["quarantined"] = held.count() if held is not None else 0
-    return r
+
+
+def reconcile(spark: SparkSession, files: str, tables: str, load_date: str) -> dict[str, dict[str, int]]:
+    """Compare silver with the whole drop, ignoring the watermark.
+
+    The source has no modified date. An entry edited weeks after it was recorded sits
+    behind the watermark and no incremental read can see it. Nor can one see an invoice
+    keyed in late under an old date. This can.
+    """
+    def accepted(raw, rules, key):
+        return split(raw, rules, key)[0]
+
+    invoices = accepted(raw_invoices(spark, files, load_date), invoice_rules(load_date), "invoiceId").localCheckpoint()
+    want = {
+        "time_entries": (time_entry_columns(accepted(raw_time_entries(spark, files, load_date),
+                                                     time_entry_rules(load_date), "entry_id")),
+                         ["entry_id"], "worked_cents"),
+        "invoices": (invoice_headers(invoices), ["invoice_id"], "billed_cents"),
+        "invoice_lines": (invoice_lines(invoices), ["invoice_id", "entry_id"], "billed_cents"),
+        "payments": (payment_columns(accepted(raw_payments(spark, files, tables, load_date),
+                                              payment_rules(load_date), "paymentId")),
+                     ["payment_id"], "amount_cents"),
+    }
+    result = {}
+    for name, (rows, keys, money) in want.items():
+        have = spark.read.format("delta").load(f"{tables}/{name}")
+        result[name] = compare(rows, have, keys, money)
+        held = quarantined(spark, tables, name)
+        result[name]["quarantined"] = held.count() if held is not None else 0
+    return result
+
+
+def publish(spark: SparkSession, tables: str, load_date: str, result: dict[str, dict[str, int]]) -> None:
+    """Tell gold what this load should add up to, or refuse to.
+
+    The totals are counted from the bronze files and not from silver. Gold compares its own
+    rows with them, so a gold total that ties here ties all the way back.
+    """
+    wrong = {name: r for name, r in result.items() if r["missing"] or r["not_in_the_drop"] or r["stale"]}
+    if wrong:
+        raise HeldLoad(f"silver does not match the {load_date} drop: {wrong}")
+    overwrite(spark.createDataFrame(
+        [(load_date, name, r["rows_in_the_drop"], r["cents_in_the_drop"]) for name, r in result.items()],
+        "load_date string, entity string, row_count bigint, total_cents bigint"), f"{tables}/control_totals")

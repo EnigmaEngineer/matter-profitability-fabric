@@ -86,7 +86,7 @@ def test_the_notebook_compiles_and_calls_what_exists():
     source = (FABRIC / "nb_silver.Notebook" / "notebook-content.py").read_text(encoding="utf-8")
     compile(source, "notebook-content.py", "exec")
     called = set(re.findall(r"silver\.(\w+)\(", source))
-    assert called == {"run", "reconcile"}
+    assert called == {"run", "reconcile", "publish"}
     assert all(callable(getattr(silver, name)) for name in called)
 
 

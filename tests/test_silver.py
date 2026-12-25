@@ -5,6 +5,7 @@ reading the test.
 """
 
 import json
+import shutil
 from datetime import date
 
 import pytest
@@ -72,6 +73,15 @@ class Lake:
 
     def reconcile(self, day):
         return silver.reconcile(self.spark, str(self.files), str(self.tables), day)
+
+    def wrong(self, day):
+        """Only the entities and counts that are not zero."""
+        out = {}
+        for name, r in self.reconcile(day).items():
+            odd = {k: v for k, v in r.items() if v and k not in ("rows_in_the_drop", "cents_in_the_drop")}
+            if odd:
+                out[name] = odd
+        return out
 
     def table(self, name):
         return [r.asDict() for r in self.spark.read.format("delta").load(str(self.tables / name)).collect()]
@@ -242,35 +252,105 @@ def test_a_new_refusal_is_on_record_before_the_watermark_moves(lake, monkeypatch
     assert lake.ids() == ["TE1", "TE2"]
 
 
-def test_an_edit_behind_the_watermark_is_missed_by_the_load_and_found_by_reconcile(lake):
-    lake.entries("2026-03-06", E1, E2)
-    lake.load_entries("2026-03-06")
-    assert lake.reconcile("2026-03-06") == {"missing": 0, "not_in_the_drop": 0, "stale": 0,
-                                           "variance_cents": 0, "quarantined": 0}
-    lake.entries("2026-03-20", edit(E1, hours="1.0", amount="800.00"), E2)
-    lake.load_entries("2026-03-20")
-    assert lake.reconcile("2026-03-20") == {"missing": 0, "not_in_the_drop": 0, "stale": 1,
-                                           "variance_cents": 40000, "quarantined": 0}
+def full_drop(lake, day, **small):
+    lake.small_tables(day, **small)
+    lake.entries(day, E1, E2)
+    lake.pages("invoices", day, [INV1])
+    lake.pages("payments", day, [PAY1])
 
 
-def test_a_full_reload_of_the_same_date_repairs_the_edit(lake):
+@pytest.fixture(scope="module")
+def loaded_once(spark, tmp_path_factory):
+    lake = Lake(spark, tmp_path_factory.mktemp("loaded"))
     full_drop(lake, "2026-03-06")
     lake.run("2026-03-06")
     full_drop(lake, "2026-03-20")
-    lake.entries("2026-03-20", edit(E1, hours="1.0", amount="800.00"), E2)
-    lake.run("2026-03-20")
-    assert lake.reconcile("2026-03-20")["stale"] == 1
-    silver.run(lake.spark, str(lake.files), str(lake.tables), "2026-03-20", CODES, full=True)
-    assert lake.reconcile("2026-03-20") == {"missing": 0, "not_in_the_drop": 0, "stale": 0,
-                                           "variance_cents": 0, "quarantined": 0}
+    return lake
 
 
-def test_reconcile_counts_rows_on_either_side(lake):
-    lake.entries("2026-03-06", E1, E2)
-    lake.load_entries("2026-03-06")
-    lake.entries("2026-03-07", E1, edit(E1, entry_id="TE7"))
-    assert lake.reconcile("2026-03-07") == {"missing": 1, "not_in_the_drop": 1, "stale": 0,
-                                           "variance_cents": 8125 - 120000, "quarantined": 0}
+@pytest.fixture
+def loaded(loaded_once, tmp_path):
+    """One clean load, and a second drop landed that nothing has edited yet.
+
+    Copied and not built again. A whole load is ten Delta tables.
+    """
+    root = tmp_path / "lake"
+    shutil.copytree(loaded_once.files.parent, root)
+    return Lake(loaded_once.spark, root)
+
+
+OLD_INV = {**INV1, "invoiceId": "INV0", "invoiceDate": "2026-02-10"}
+OLD_PAY = {**PAY1, "paymentId": "PAY0", "paidOn": "2026-02-20"}
+# Each of these sits behind a watermark, so the load that carries it cannot see it.
+BEHIND = {
+    "edited entry": (lambda l, d: l.entries(d, edit(E1, hours="1.0", amount="800.00"), E2),
+                     {"time_entries": {"stale": 1, "variance_cents": 40000}}),
+    "late invoice": (lambda l, d: l.pages("invoices", d, [OLD_INV, INV1]),
+                     {"invoices": {"missing": 1, "variance_cents": -100000},
+                      "invoice_lines": {"missing": 1, "variance_cents": -100000}}),
+    "late payment": (lambda l, d: l.pages("payments", d, [OLD_PAY, PAY1]),
+                     {"payments": {"missing": 1, "variance_cents": -90000}}),
+}
+
+
+@pytest.mark.parametrize("name", BEHIND)
+def test_a_change_behind_the_watermark_is_found_by_reconcile_and_repaired_by_a_full_reload(loaded, name):
+    change, expected = BEHIND[name]
+    assert loaded.wrong("2026-03-06") == {}
+    change(loaded, "2026-03-20")
+    loaded.run("2026-03-20")
+    assert loaded.wrong("2026-03-20") == expected
+    silver.run(loaded.spark, str(loaded.files), str(loaded.tables), "2026-03-20", CODES, full=True)
+    assert loaded.wrong("2026-03-20") == {}
+
+
+def test_reconcile_counts_rows_on_either_side(loaded):
+    loaded.entries("2026-03-20", E1, edit(E1, entry_id="TE7"))
+    loaded.pages("payments", "2026-03-20", [])
+    assert loaded.wrong("2026-03-20") == {
+        "time_entries": {"missing": 1, "not_in_the_drop": 1, "variance_cents": 8125 - 120000},
+        "payments": {"not_in_the_drop": 1, "variance_cents": 90000}}
+
+
+def test_reconcile_reports_what_the_drop_adds_up_to_without_the_refused_rows(loaded):
+    loaded.entries("2026-03-20", E1, E2, edit(E1, entry_id="TE8", amount="1.00", recorded_on="2026-03-19"))
+    loaded.run("2026-03-20")
+    r = loaded.reconcile("2026-03-20")
+    assert {n: (x["rows_in_the_drop"], x["cents_in_the_drop"], x["quarantined"]) for n, x in r.items()} == {
+        "time_entries": (2, 128125, 1), "invoices": (1, 100000, 0),
+        "invoice_lines": (1, 100000, 0), "payments": (1, 90000, 0)}
+
+
+@pytest.mark.parametrize("field", ["missing", "not_in_the_drop", "stale"])
+def test_nothing_is_published_for_gold_when_silver_disagrees_with_the_drop(loaded, field):
+    r = loaded.reconcile("2026-03-06")
+    r["payments"][field] = 1
+    with pytest.raises(silver.HeldLoad, match="payments"):
+        silver.publish(loaded.spark, str(loaded.tables), "2026-03-06", r)
+    assert not (loaded.tables / "control_totals").exists()
+
+
+def test_the_published_totals_come_from_the_drop(loaded):
+    r = loaded.reconcile("2026-03-06")
+    r["invoices"]["cents_in_the_drop"] = 7
+    silver.publish(loaded.spark, str(loaded.tables), "2026-03-06", r)
+    got = {t["entity"]: (t["load_date"], t["row_count"], t["total_cents"]) for t in loaded.table("control_totals")}
+    assert got == {"time_entries": ("2026-03-06", 2, 128125), "invoices": ("2026-03-06", 1, 7),
+                   "invoice_lines": ("2026-03-06", 1, 100000), "payments": ("2026-03-06", 1, 90000)}
+
+
+def test_a_line_taken_off_a_reissued_invoice_does_not_stay_behind(loaded):
+    second = {"timeEntryId": "TE2", "workedAmountCents": 8125, "billedAmountCents": 5000}
+    other = {**INV1, "invoiceId": "INV2", "invoiceDate": "2026-03-12", "billedAmountCents": 105000,
+             "lines": [*INV1["lines"], second]}
+    loaded.pages("invoices", "2026-03-20", [INV1, other])
+    loaded.run("2026-03-20")
+    full_drop(loaded, "2026-03-27")
+    loaded.pages("invoices", "2026-03-27", [INV1, {**other, "billedAmountCents": 5000, "lines": [second]}])
+    loaded.run("2026-03-27")
+    assert sorted((r["invoice_id"], r["entry_id"]) for r in loaded.table("invoice_lines")) == [
+        ("INV1", "TE1"), ("INV2", "TE2")]
+    assert loaded.wrong("2026-03-27") == {}
 
 
 def test_invoices_split_into_headers_and_lines(lake):
@@ -342,13 +422,6 @@ def test_a_bad_payment_is_held(lake, changes, reason):
     assert (paid["payment_id"], paid["invoice_id"], paid["paid_on"], paid["amount_cents"]) == (
         "PAY1", "INV1", date(2026, 3, 6), 90000)
     assert lake.held("payments") == {"PAY2": reason}
-
-
-def full_drop(lake, day, **small):
-    lake.small_tables(day, **small)
-    lake.entries(day, E1, E2)
-    lake.pages("invoices", day, [INV1])
-    lake.pages("payments", day, [PAY1])
 
 
 def test_a_whole_load_conforms_the_small_tables_and_replaces_them(lake):
