@@ -451,3 +451,15 @@ def test_one_bad_row_in_a_small_table_holds_the_whole_load(lake, small):
     with pytest.raises(silver.HeldLoad):
         lake.run("2026-03-06")
     assert not lake.tables.exists()
+
+
+def test_the_lakehouse_ddl_matches_what_silver_writes(loaded):
+    """The warehouse is built and tested against sql/lh_matter/silver.sql. That file is only
+    worth something while it says what silver.py says."""
+    from matterfab import local_warehouse
+
+    silver.publish(loaded.spark, str(loaded.tables), "2026-03-06", loaded.reconcile("2026-03-06"))
+    as_sql = {"string": "VARCHAR(8000)", "date": "DATE", "bigint": "BIGINT"}
+    for table, columns in local_warehouse.lake_columns().items():
+        frame = loaded.spark.read.format("delta").load(str(loaded.tables / table))
+        assert [(n, as_sql[t]) for n, t in frame.dtypes] == columns, table

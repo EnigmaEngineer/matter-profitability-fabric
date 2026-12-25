@@ -4,3 +4,6 @@ pytest==8.3.4
 # generator and the LMSS reader stay on the standard library.
 pyspark==3.5.3
 delta-spark==3.2.0
+
+# For the T-SQL tests, which need a SQL Server to talk to.
+pymssql==2.4.8

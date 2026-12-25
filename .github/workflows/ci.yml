@@ -30,7 +30,29 @@ jobs:
       - name: fetch LMSS and check the subset
         run: python scripts/fetch_lmss.py --verify
 
+      # Not a service container, because those need the password written in this file. This
+      # one lives as long as the job does.
+      - name: make a password for SQL Server
+        run: |
+          echo "MSSQL_SA_PASSWORD=Ci-$(openssl rand -hex 12)-Aa1" >> "$GITHUB_ENV"
+      - name: start SQL Server and wait for it
+        run: |
+          docker run -d -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e MSSQL_SA_PASSWORD \
+            -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+          timeout 120 sh -c 'until python -c "from matterfab import local_warehouse as w; w.connect().close()" 2>/dev/null; do sleep 3; done'
+
       - run: python -m pytest -q
+
+  # Microsoft's compiler with the Fabric Warehouse target. SQL Server runs the T-SQL and
+  # this says whether Fabric would take it.
+  warehouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet build sql/wh_matter/wh_matter_check.sqlproj
 
   terraform:
     runs-on: ubuntu-latest

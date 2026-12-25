@@ -1,0 +1,18 @@
+<Project DefaultTargets="Build">
+  <!-- Compiles the warehouse item against Fabric's dialect. The item's own project cannot
+       say where lh_matter is, and Fabric fills that in from the workspace. An unresolved
+       table is only a warning by default, so warnings are errors here. -->
+  <Sdk Name="Microsoft.Build.Sql" Version="2.2.0" />
+  <PropertyGroup>
+    <Name>wh_matter_check</Name>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.SqlDwUnifiedDatabaseSchemaProvider</DSP>
+    <DefaultCollation>Latin1_General_100_BIN2_UTF8</DefaultCollation>
+    <TreatTSqlWarningsAsErrors>True</TreatTSqlWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Build Include="../../fabric/wh_matter.Warehouse/**/*.sql" />
+    <ProjectReference Include="../lh_matter/lh_matter.sqlproj">
+      <DatabaseVariableLiteralValue>lh_matter</DatabaseVariableLiteralValue>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

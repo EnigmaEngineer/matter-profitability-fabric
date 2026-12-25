@@ -1,0 +1,8 @@
+<Project DefaultTargets="Build">
+  <Sdk Name="Microsoft.Build.Sql" Version="2.2.0" />
+  <PropertyGroup>
+    <Name>wh_matter</Name>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.SqlDwUnifiedDatabaseSchemaProvider</DSP>
+    <DefaultCollation>Latin1_General_100_BIN2_UTF8</DefaultCollation>
+  </PropertyGroup>
+</Project>

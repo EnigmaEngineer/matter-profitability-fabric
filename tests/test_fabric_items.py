@@ -74,9 +74,9 @@ def test_item_references_point_at_items_in_this_folder(pipeline):
         meta = json.loads(p.read_text(encoding="utf-8"))
         assert p.parent.name == f"{meta['metadata']['displayName']}.{meta['metadata']['type']}"
         ids[meta["metadata"]["type"]] = meta["config"]["logicalId"]
-    assert len(set(ids.values())) == len(ids) == 3
+    assert len(set(ids.values())) == len(ids) == 4
     text = json.dumps(pipeline)
-    assert set(re.findall(r'"artifactId": "([^"]+)"', text)) == {ids["Lakehouse"]}
+    assert set(re.findall(r'"artifactId": "([^"]+)"', text)) == {ids["Lakehouse"], ids["Warehouse"]}
     assert re.findall(r'"notebookId": "([^"]+)"', text) == [ids["Notebook"]]
 
 

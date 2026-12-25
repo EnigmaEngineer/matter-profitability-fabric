@@ -19,3 +19,7 @@ data/lmss/*.part
 data/exports/
 
 .writeprobe
+
+# sqlproj build output
+bin/
+obj/
