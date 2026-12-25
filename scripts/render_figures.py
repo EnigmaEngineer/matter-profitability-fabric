@@ -78,7 +78,49 @@ def render_watermarks(path: Path, r: dict) -> str:
     ])
 
 
-BLOCKS = {"exports": render, "watermarks": render_watermarks}
+JOIN_NAMES = {
+    "as_of": "gold, as of the day worked",
+    "stamped": "rate stamped when recorded",
+    "latest_rate": "everybody's latest rate",
+    "between": "BETWEEN on the period dates",
+}
+LOAD_NAMES = {
+    "as_of": "gold",
+    "insert_only": "facts inserted once",
+    "dated_by_load": "periods dated by the load",
+}
+
+
+def render_gold(path: Path, r: dict) -> str:
+    def rows(names, arms):
+        right = arms["as_of"]["standard_cents"]
+        yield f"  {'':<28} {'extra':>5} {'wrong':>6} {'total USD':>14} {'off by USD':>12}"
+        for k, name in names.items():
+            a = arms[k]
+            yield (f"  {name:<28} {a['extra_rows']:>5} {a['rows_at_another_value']:>6} "
+                   f"{usd(a['standard_cents']):>14} {usd(a['standard_cents'] - right):>12}")
+
+    f, n = r["facts"], r["loads"]
+    moved = [l for l in n if l["entries_moved_to_another_period"]]
+    off = sum(abs(x) for l in n for pair in l["off_from_bronze"].values() for x in pair)
+    return "\n".join([
+        f"from {path.relative_to(REPO).as_posix()}",
+        "",
+        f"fact_time_entry {f['fact_time_entry']['rows']} rows  {usd(f['fact_time_entry']['cents'])} at standard rates",
+        f"fact_billing    {f['fact_billing']['rows']} rows  {usd(f['fact_billing']['cents'])} billed",
+        f"fact_collection {f['fact_collection']['rows']} rows  {usd(f['fact_collection']['cents'])} collected",
+        f"{len(n)} loads, off from bronze by {off} rows and cents in total",
+        *[f"load of {l['load_date']} moved {l['entries_moved_to_another_period']} entries to another rate period" for l in moved],
+        "",
+        "every entry, joined to a rate another way",
+        *rows(JOIN_NAMES, r["joins"]),
+        "",
+        f"entries worked since {r['loading']['since']}, loaded another way",
+        *rows(LOAD_NAMES, r["loading"]),
+    ])
+
+
+BLOCKS = {"exports": render, "watermarks": render_watermarks, "gold": render_gold}
 
 
 def markers(kind: str) -> tuple[str, str]:

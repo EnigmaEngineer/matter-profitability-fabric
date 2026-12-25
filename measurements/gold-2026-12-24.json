@@ -1,0 +1,301 @@
+{
+ "engine": "Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64)",
+ "facts": {
+  "fact_billing": {
+   "cents": 1572756932,
+   "rows": 7729
+  },
+  "fact_collection": {
+   "cents": 1251057355,
+   "rows": 8409
+  },
+  "fact_time_entry": {
+   "cents": 1911518900,
+   "rows": 7999
+  }
+ },
+ "joins": {
+  "as_of": {
+   "extra_rows": 0,
+   "over_cents": 0,
+   "rows": 7999,
+   "rows_at_another_value": 0,
+   "standard_cents": 1911518900,
+   "under_cents": 0
+  },
+  "between": {
+   "extra_rows": 23,
+   "over_cents": 0,
+   "rows": 8022,
+   "rows_at_another_value": 23,
+   "standard_cents": 1915414700,
+   "under_cents": 224300
+  },
+  "latest_rate": {
+   "extra_rows": 0,
+   "over_cents": 73966300,
+   "rows": 7999,
+   "rows_at_another_value": 4145,
+   "standard_cents": 1985485200,
+   "under_cents": 0
+  },
+  "stamped": {
+   "extra_rows": 0,
+   "over_cents": 0,
+   "rows": 7999,
+   "rows_at_another_value": 91,
+   "standard_cents": 1909602500,
+   "under_cents": 1916400
+  }
+ },
+ "loading": {
+  "as_of": {
+   "extra_rows": 0,
+   "over_cents": 0,
+   "rows": 3895,
+   "rows_at_another_value": 0,
+   "standard_cents": 957445900,
+   "under_cents": 0
+  },
+  "dated_by_load": {
+   "extra_rows": 0,
+   "over_cents": 0,
+   "rows": 3895,
+   "rows_at_another_value": 133,
+   "standard_cents": 954744100,
+   "under_cents": 2701800
+  },
+  "insert_only": {
+   "extra_rows": 0,
+   "over_cents": 0,
+   "rows": 3895,
+   "rows_at_another_value": 84,
+   "standard_cents": 955686000,
+   "under_cents": 1759900
+  },
+  "since": "2025-12-26"
+ },
+ "loads": [
+  {
+   "entries": 4042,
+   "entries_moved_to_another_period": 0,
+   "load_date": "2025-12-26",
+   "off_from_bronze": {
+    "invoice_lines": [
+     0,
+     0
+    ],
+    "payments": [
+     0,
+     0
+    ],
+    "time_entries": [
+     0,
+     0
+    ]
+   },
+   "rate_periods": 86
+  },
+  {
+   "entries": 4110,
+   "entries_moved_to_another_period": 0,
+   "load_date": "2026-01-02",
+   "off_from_bronze": {
+    "invoice_lines": [
+     0,
+     0
+    ],
+    "payments": [
+     0,
+     0
+    ],
+    "time_entries": [
+     0,
+     0
+    ]
+   },
+   "rate_periods": 86
+  },
+  {
+   "entries": 4185,
+   "entries_moved_to_another_period": 0,
+   "load_date": "2026-01-09",
+   "off_from_bronze": {
+    "invoice_lines": [
+     0,
+     0
+    ],
+    "payments": [
+     0,
+     0
+    ],
+    "time_entries": [
+     0,
+     0
+    ]
+   },
+   "rate_periods": 86
+  },
+  {
+   "entries": 4257,
+   "entries_moved_to_another_period": 0,
+   "load_date": "2026-01-16",
+   "off_from_bronze": {
+    "invoice_lines": [
+     0,
+     0
+    ],
+    "payments": [
+     0,
+     0
+    ],
+    "time_entries": [
+     0,
+     0
+    ]
+   },
+   "rate_periods": 86
+  },
+  {
+   "entries": 4326,
+   "entries_moved_to_another_period": 0,
+   "load_date": "2026-01-23",
+   "off_from_bronze": {
+    "invoice_lines": [
+     0,
+     0
+    ],
+    "payments": [
+     0,
+     0
+    ],
+    "time_entries": [
+     0,
+     0
+    ]
+   },
+   "rate_periods": 86
+  },
+  {
+   "entries": 4412,
+   "entries_moved_to_another_period": 0,
+   "load_date": "2026-01-30",
+   "off_from_bronze": {
+    "invoice_lines": [
+     0,
+     0
+    ],
+    "payments": [
+     0,
+     0
+    ],
+    "time_entries": [
+     0,
+     0
+    ]
+   },
+   "rate_periods": 86
+  },
+  {
+   "entries": 4491,
+   "entries_moved_to_another_period": 0,
+   "load_date": "2026-02-06",
+   "off_from_bronze": {
+    "invoice_lines": [
+     0,
+     0
+    ],
+    "payments": [
+     0,
+     0
+    ],
+    "time_entries": [
+     0,
+     0
+    ]
+   },
+   "rate_periods": 86
+  },
+  {
+   "entries": 4569,
+   "entries_moved_to_another_period": 0,
+   "load_date": "2026-02-13",
+   "off_from_bronze": {
+    "invoice_lines": [
+     0,
+     0
+    ],
+    "payments": [
+     0,
+     0
+    ],
+    "time_entries": [
+     0,
+     0
+    ]
+   },
+   "rate_periods": 86
+  },
+  {
+   "entries": 4651,
+   "entries_moved_to_another_period": 84,
+   "load_date": "2026-02-20",
+   "off_from_bronze": {
+    "invoice_lines": [
+     0,
+     0
+    ],
+    "payments": [
+     0,
+     0
+    ],
+    "time_entries": [
+     0,
+     0
+    ]
+   },
+   "rate_periods": 94
+  },
+  {
+   "entries": 4731,
+   "entries_moved_to_another_period": 0,
+   "load_date": "2026-02-27",
+   "off_from_bronze": {
+    "invoice_lines": [
+     0,
+     0
+    ],
+    "payments": [
+     0,
+     0
+    ],
+    "time_entries": [
+     0,
+     0
+    ]
+   },
+   "rate_periods": 94
+  },
+  {
+   "entries": 7999,
+   "entries_moved_to_another_period": 0,
+   "load_date": "2026-11-30",
+   "off_from_bronze": {
+    "invoice_lines": [
+     0,
+     0
+    ],
+    "payments": [
+     0,
+     0
+    ],
+    "time_entries": [
+     0,
+     0
+    ]
+   },
+   "rate_periods": 94
+  }
+ ],
+ "measured_on": "2026-12-24"
+}

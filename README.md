@@ -12,8 +12,19 @@ with ethical walls enforced in the semantic model rather than in the app in fron
 python scripts/fetch_lmss.py && python scripts/generate_exports.py && python -m pytest -q
 ```
 
-The silver tests start a local Spark and need Java 11 or 17. The whole suite takes a few
-minutes because of them.
+The silver tests start a local Spark and need Java 11 or 17. The whole suite takes several
+minutes because of them. The gold tests need a SQL Server on port 1433 and are skipped
+without one. In CI a missing server is a failure.
+
+```
+export MSSQL_SA_PASSWORD="Local-$(openssl rand -hex 8)-Aa1"
+docker run -d -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e MSSQL_SA_PASSWORD \
+  -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+python -m pytest -q tests/test_gold.py
+dotnet build sql/wh_matter/wh_matter_check.sqlproj
+```
+
+The tests drop and recreate two databases on that server, `wh_matter` and `lh_matter`.
 
 ## What exists so far
 
@@ -39,6 +50,14 @@ minutes because of them.
           |
  silver Delta tables       cents and tenths of an hour, whatever the source sent
  + quarantine_<entity>     refused rows, with the rule each one broke
+ + control_totals          rows and cents counted from bronze, written once silver ties
+          |
+ fabric/wh_matter          lake.*   one view per silver table
+   Warehouse, T-SQL        build.*  the joins and the checks, as views
+                           gold.*   the star, filled by gold.load_gold
+
+   dim_timekeeper  one row per person per rate period    dim_matter   dim_date
+   fact_time_entry   fact_billing (invoice lines)   fact_collection (cash per line)
 
  infra/   Fabric capacity, workspace with Git integration, Key Vault, source
           connections, budget alert.
@@ -143,14 +162,101 @@ time it is corrected its date is behind the watermark.
 
 The source has no modified date. An entry edited three weeks after it was recorded is
 invisible to any incremental read. `reconcile()` compares silver with the whole drop
-after each load and the notebook fails if they differ. The repair is running the same date
-again with `full_reload` set, which merges the whole drop. An entry deleted at the source
+after each load and the notebook fails if they differ. It covers time entries, invoices with
+their lines, and payments. The repair is running the same date again with `full_reload`
+set, which merges the whole drop. An entry deleted at the source
 stays in silver either way and needs a person to decide.
 
 That check reads the full export, which raises a fair question. At this size a full merge
 every night would be simpler and would have none of these problems. The watermark earns its
 place when the export is too big to merge nightly, or when the source stops sending all of
 it.
+
+## Gold
+
+`gold.load_gold` fills the star from one silver load or changes nothing. A timekeeper has
+one row per rate period, dated by the firm's own effective dates. Each hour joins to the
+period that holds the day it was worked.
+
+<!-- gold:start -->
+```
+from measurements/gold-2026-12-24.json
+
+fact_time_entry 7999 rows  19,115,189.00 at standard rates
+fact_billing    7729 rows  15,727,569.32 billed
+fact_collection 8409 rows  12,510,573.55 collected
+11 loads, off from bronze by 0 rows and cents in total
+load of 2026-02-20 moved 84 entries to another rate period
+
+every entry, joined to a rate another way
+                               extra  wrong      total USD   off by USD
+  gold, as of the day worked       0      0  19,115,189.00         0.00
+  rate stamped when recorded       0     91  19,096,025.00   -19,164.00
+  everybody's latest rate          0   4145  19,854,852.00   739,663.00
+  BETWEEN on the period dates     23     23  19,154,147.00    38,958.00
+
+entries worked since 2025-12-26, loaded another way
+                               extra  wrong      total USD   off by USD
+  gold                             0      0   9,574,459.00         0.00
+  facts inserted once              0     84   9,556,860.00   -17,599.00
+  periods dated by the load        0    133   9,547,441.00   -27,018.00
+```
+<!-- gold:end -->
+
+The difference between the rows is what the generator was told to produce. Which way each
+mistake leans is not.
+
+- **The stamped rate** is wrong wherever a rate was keyed in after the time was.
+- **The latest rate** restates history every January. It is what a dimension without type 2
+  gives.
+- **BETWEEN** matches both periods on the day a rate changes. Those hours are counted twice.
+  The end date is exclusive and the join has to say so.
+- **Facts inserted once** keep the old rate for good. Partner rates in force from 1 January
+  were keyed in on 16 February. By then January was already loaded.
+- **Periods dated by the load** start the new rate on the day somebody noticed it. That is
+  what a snapshot tool does when the source has no effective dates. This source has them.
+
+So facts are compared with silver in full on every load. The late rate splits a period, the
+old row keeps its key, and the hours on the wrong side of the split move to the new one.
+Reading everything each time is affordable at 8,000 entries. At a hundred times that it
+would be worth finding the affected entries first.
+
+### Keys that nobody enforces
+
+Fabric accepts primary and foreign keys only as `NOT ENFORCED`. A repeated key goes in
+without a word and doubles the money behind it. So the load checks before it commits.
+
+- `build.source_problem` finds repeated keys and overlapping rate periods before any join.
+- An entry with no rate or no matter stops the load by name. So does an invoice line that
+  bills time from another matter.
+- Rows and cents in each fact are compared with totals counted from the bronze files. A
+  difference of one rolls everything back.
+- Two loads at once would both insert the same rows, and Fabric sees no conflict between
+  inserts. Every load updates one row in `gold.load_state` first, so the second one fails.
+
+The lakehouse SQL endpoint shows Spark's writes after a delay. A load that runs too soon
+would read last night's tables and look healthy. Each small table carries its load date and
+the load stops if one is behind. The pipeline tries again up to five times, two
+minutes apart.
+
+### Cash per timekeeper
+
+A client pays an invoice and not a person. `fact_collection` spreads each payment over the
+lines it paid in proportion to what was billed. Each line takes the running total up to it
+less the running total before it, so the cents always add up to the payment.
+
+### What graded the T-SQL
+
+There is no local Fabric Warehouse. Two things stand in for it and they catch different
+mistakes. Microsoft's SQL project compiler has a Fabric Warehouse target, and it refuses
+types and statements Fabric does not take. SQL Server 2022 runs the same files. The unenforced
+keys are left out there because it cannot parse them, which leaves both engines equally
+willing to take a duplicate.
+
+The compiler passed a load that never filled a required column. The engine found it on the
+first run. The compiler also says nothing about `TINYINT`, computed columns or a key written
+inside `CREATE TABLE`, all of which Microsoft's pages rule out. `tests/test_warehouse_item.py`
+looks for those.
 
 ## Infrastructure
 
@@ -189,7 +295,18 @@ back as `key_vault_connection_id` and no source connection is planned without it
 - An SFTP file cut off between two rows looks like a shorter file. The API walk is checked
   for its last page. The CSV carries nothing to check against.
 - Invoices and payments use their own date as the watermark. One entered late with an old
-  date would be missed, and only time entries are reconciled.
+  date is missed by the load. The reconcile finds it and somebody has to run the repair.
+- **Nothing in the warehouse has run on Fabric.** The compiler and SQL Server are evidence
+  and not proof. The conflict between two loads was tested on SQL Server under snapshot
+  isolation, which is the level Fabric documents.
+- **The warehouse may not survive a Git sync as it is.** Its `lake` views read another item,
+  and Microsoft says links between a warehouse and a SQL endpoint are not supported in
+  development workflows yet. The item's own project does not build alone for the same
+  reason. `sql/wh_matter` supplies the missing half for the check here.
+- One bad row stops gold for everybody. That is deliberate for money and it means somebody
+  has to be told. No alert exists yet.
+- An invoice line whose time entry is in quarantine stops the load until the entry is fixed.
+- An entry billed on two invoices counts its standard value on both.
 - Nothing in `infra/` has been applied. There is no Azure subscription or CI identity yet,
   so `.github/workflows/infra.yml` fails at login by design. A service principal also needs
   the Fabric tenant setting that lets it call Fabric APIs, which is a portal toggle.

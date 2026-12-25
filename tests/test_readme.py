@@ -12,13 +12,13 @@ render_figures = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(render_figures)
 
 
-@pytest.mark.parametrize("kind", ["exports", "watermarks"])
+@pytest.mark.parametrize("kind", ["exports", "watermarks", "gold"])
 def test_the_figure_block_matches_the_newest_record(kind):
     doc = (REPO / "README.md").read_text(encoding="utf-8")
     assert render_figures.published(doc, kind).splitlines() == render_figures.block(kind).splitlines()
 
 
-@pytest.mark.parametrize("kind", ["exports", "watermarks"])
+@pytest.mark.parametrize("kind", ["exports", "watermarks", "gold"])
 def test_the_record_read_is_the_newest_one(kind):
     path, _ = render_figures.newest_record(kind)
     names = sorted(p.name for p in (REPO / "measurements").glob(f"{kind}-*.json"))
