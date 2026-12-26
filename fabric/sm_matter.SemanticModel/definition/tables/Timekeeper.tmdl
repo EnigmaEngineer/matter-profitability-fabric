@@ -1,0 +1,64 @@
+/// One row per person per rate period. Counting these rows counts periods and not people.
+table Timekeeper
+
+	column timekeeper_key
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: timekeeper_key
+
+	column timekeeper_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: timekeeper_id
+
+	column full_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: full_name
+
+	column user_principal_name
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: user_principal_name
+
+	column title
+		dataType: string
+		summarizeBy: none
+		sourceColumn: title
+
+	column standard_rate_cents
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: standard_rate_cents
+
+	column valid_from
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: valid_from
+
+	column valid_to_exclusive
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: valid_to_exclusive
+
+	column rate_entered_on
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: rate_entered_on
+
+	partition dim_timekeeper = entity
+		mode: directLake
+		source
+			entityName: dim_timekeeper
+			schemaName: gold
+			expressionSource: wh_matter

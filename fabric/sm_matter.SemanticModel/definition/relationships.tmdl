@@ -1,0 +1,45 @@
+relationship time_worked
+	fromColumn: 'Time entry'.worked_on
+	toColumn: Calendar.date_day
+
+relationship time_timekeeper
+	fromColumn: 'Time entry'.timekeeper_key
+	toColumn: Timekeeper.timekeeper_key
+
+relationship time_matter
+	fromColumn: 'Time entry'.matter_key
+	toColumn: Matter.matter_key
+
+relationship line_invoiced
+	fromColumn: 'Invoice line'.invoice_date
+	toColumn: Calendar.date_day
+
+relationship line_worked
+	isActive: false
+	fromColumn: 'Invoice line'.worked_on
+	toColumn: Calendar.date_day
+
+relationship line_timekeeper
+	fromColumn: 'Invoice line'.timekeeper_key
+	toColumn: Timekeeper.timekeeper_key
+
+relationship line_matter
+	fromColumn: 'Invoice line'.matter_key
+	toColumn: Matter.matter_key
+
+relationship cash_paid
+	fromColumn: Cash.paid_on
+	toColumn: Calendar.date_day
+
+relationship cash_invoiced
+	isActive: false
+	fromColumn: Cash.invoice_date
+	toColumn: Calendar.date_day
+
+relationship cash_timekeeper
+	fromColumn: Cash.timekeeper_key
+	toColumn: Timekeeper.timekeeper_key
+
+relationship cash_matter
+	fromColumn: Cash.matter_key
+	toColumn: Matter.matter_key

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "sm_matter",
+    "description": "Realization and collection by matter and timekeeper. Direct Lake over wh_matter."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b8e2f6d4-71c5-4a3e-8f29-0d4a6c93e517"
+  }
+}

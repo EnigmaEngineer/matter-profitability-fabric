@@ -1,0 +1,43 @@
+/// Every day of every year the facts touch.
+table Calendar
+	dataCategory: Time
+
+	column date_day
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date_day
+
+	column year_number
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year_number
+
+	column quarter_number
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter_number
+
+	column month_number
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column month_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column year_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_month
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: gold
+			expressionSource: wh_matter

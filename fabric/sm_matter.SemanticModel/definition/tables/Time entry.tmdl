@@ -1,0 +1,81 @@
+/// Dated by the day the work was done.
+table 'Time entry'
+
+	/// Stored in tenths.
+	measure 'Hours' = DIVIDE ( SUM ( 'Time entry'[hours_tenths] ), 10 )
+		formatString: #,##0.0
+
+	/// At the standard rate in force the day it was worked.
+	measure 'Worked value' = DIVIDE ( SUM ( 'Time entry'[standard_cents] ), 100 )
+		formatString: #,##0.00
+
+	/// Weighted by hours. Averaging the rates themselves would let ten minutes count as much as ten days.
+	measure 'Average rate' = DIVIDE ( [Worked value], [Hours] )
+		formatString: #,##0.00
+
+	/// People who recorded time. Somebody promoted halfway through the period is still one person.
+	measure 'Timekeepers' = COUNTROWS ( SUMMARIZE ( 'Time entry', Timekeeper[timekeeper_id] ) )
+		formatString: #,##0
+
+	/// Work done in the period that is on no invoice so far, whenever the invoice went out.
+	measure 'Not yet billed' =
+			[Worked value]
+			    - CALCULATE ( [Value of billed work], USERELATIONSHIP ( 'Invoice line'[worked_on], Calendar[date_day] ) )
+		formatString: #,##0.00
+
+	column entry_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: entry_id
+
+	column timekeeper_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: timekeeper_key
+
+	column matter_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: matter_key
+
+	column worked_on
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: worked_on
+
+	column recorded_on
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: recorded_on
+
+	column hours_tenths
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: hours_tenths
+
+	column stamped_cents
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: stamped_cents
+
+	column standard_cents
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: standard_cents
+
+	partition fact_time_entry = entity
+		mode: directLake
+		source
+			entityName: fact_time_entry
+			schemaName: gold
+			expressionSource: wh_matter

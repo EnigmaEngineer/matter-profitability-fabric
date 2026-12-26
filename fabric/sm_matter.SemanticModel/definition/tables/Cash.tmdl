@@ -1,0 +1,85 @@
+/// Dated by the payment.
+table Cash
+
+	/// Cash in the period, whichever invoice it was for.
+	measure 'Collected' = DIVIDE ( SUM ( Cash[collected_cents] ), 100 )
+		formatString: #,##0.00
+
+	/// Cash so far for invoices sent in the period, whenever it arrived.
+	measure 'Collected on these invoices' =
+			CALCULATE (
+				[Collected],
+				USERELATIONSHIP ( Cash[invoice_date], Calendar[date_day] )
+			)
+
+		formatString: #,##0.00
+
+	/// No cash is blank and blank divided by anything is blank. The + 0 is what keeps a client who
+	/// has paid nothing on the page at 0%.
+	measure 'Collection rate' = DIVIDE ( [Collected on these invoices] + 0, [Billed] )
+		formatString: 0.0%
+
+	measure 'Still owed' = [Billed] - [Collected on these invoices]
+		formatString: #,##0.00
+
+	/// Cash in hand against what the billed hours were worth. A recent month is low because its
+	/// invoices are not due yet.
+	measure 'Overall realization' = DIVIDE ( [Collected on these invoices] + 0, [Value of billed work] )
+		formatString: 0.0%
+
+	column payment_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: payment_id
+
+	column invoice_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+	column entry_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: entry_id
+
+	column timekeeper_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: timekeeper_key
+
+	column matter_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: matter_key
+
+	column paid_on
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: paid_on
+
+	column invoice_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+	column collected_cents
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: collected_cents
+
+	partition fact_collection = entity
+		mode: directLake
+		source
+			entityName: fact_collection
+			schemaName: gold
+			expressionSource: wh_matter

@@ -1,0 +1,63 @@
+table Matter
+
+	column matter_key
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: matter_key
+
+	column matter_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: matter_id
+
+	column client_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: client_id
+
+	column client_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: client_name
+
+	column practice_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: practice_code
+
+	column area_of_law
+		dataType: string
+		summarizeBy: none
+		sourceColumn: area_of_law
+
+	column service
+		dataType: string
+		summarizeBy: none
+		sourceColumn: service
+
+	column responsible_timekeeper_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: responsible_timekeeper_id
+
+	column opened_on
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: opened_on
+
+	column closed_on
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: closed_on
+
+	partition dim_matter = entity
+		mode: directLake
+		source
+			entityName: dim_matter
+			schemaName: gold
+			expressionSource: wh_matter

@@ -1,0 +1,74 @@
+/// Dated by the invoice.
+table 'Invoice line'
+
+	measure 'Billed' = DIVIDE ( SUM ( 'Invoice line'[billed_cents] ), 100 )
+		formatString: #,##0.00
+
+	/// What the hours on these invoices were worth before anybody wrote them down.
+	measure 'Value of billed work' = DIVIDE ( SUM ( 'Invoice line'[standard_cents] ), 100 )
+		formatString: #,##0.00
+
+	measure 'Written down' = [Value of billed work] - [Billed]
+		formatString: #,##0.00
+
+	/// Against the work on these invoices and not all work. Hours still waiting for an invoice are
+	/// late. They have not been given away.
+	measure 'Billing realization' = DIVIDE ( [Billed], [Value of billed work] )
+		formatString: 0.0%
+
+	column invoice_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+	column entry_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: entry_id
+
+	column timekeeper_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: timekeeper_key
+
+	column matter_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: matter_key
+
+	column invoice_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+	column worked_on
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: worked_on
+
+	column standard_cents
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: standard_cents
+
+	column billed_cents
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: billed_cents
+
+	partition fact_billing = entity
+		mode: directLake
+		source
+			entityName: fact_billing
+			schemaName: gold
+			expressionSource: wh_matter

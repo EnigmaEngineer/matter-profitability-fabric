@@ -1,0 +1,12 @@
+/// Both ids are placeholders until there is a workspace.
+expression WorkspaceId = "00000000-0000-0000-0000-000000000000" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression WarehouseId = "00000000-0000-0000-0000-000000000000" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+/// OneLake and not the SQL endpoint. This form has no DirectQuery to fall back to, so a
+/// table that cannot be read fails and does not quietly become slow.
+expression wh_matter =
+		let
+			Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/" & WorkspaceId & "/" & WarehouseId, [HierarchicalNavigation=true])
+		in
+			Source

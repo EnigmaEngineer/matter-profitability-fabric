@@ -53,6 +53,8 @@ jobs:
         with:
           dotnet-version: "8.0.x"
       - run: dotnet build sql/wh_matter/wh_matter_check.sqlproj
+      # Microsoft's TMDL reader. It resolves the names between objects and not the DAX.
+      - run: dotnet fsi scripts/check_tmdl.fsx
 
   terraform:
     runs-on: ubuntu-latest
