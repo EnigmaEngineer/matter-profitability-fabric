@@ -120,7 +120,34 @@ def render_gold(path: Path, r: dict) -> str:
     ])
 
 
-BLOCKS = {"exports": render, "watermarks": render_watermarks, "gold": render_gold}
+def render_model(path: Path, r: dict) -> str:
+    c, t, q = r["compared"], r["total"], r["quarter"]
+    dollars = lambda name: f"{t[name]:,.2f}"  # noqa: E731
+    lines = [
+        f"from {path.relative_to(REPO).as_posix()}, {r['evaluator']}",
+        "",
+        f"{c['measures']} measures over {sum(c['slices'].values())} slices, {c['values']} values against SQL. {len(c['apart'])} differ.",
+        "",
+        f"  worked       {dollars('Worked value'):>14}      collected    {dollars('Collected'):>14}",
+        f"  on invoices  {dollars('Value of billed work'):>14}      still owed   {dollars('Still owed'):>14}",
+        f"  billed       {dollars('Billed'):>14}      not billed   {dollars('Not yet billed'):>14}",
+        f"  billing realization {t['Billing realization']:.1%}   collection rate {t['Collection rate']:.1%}   overall {t['Overall realization']:.1%}",
+        "",
+        f"Q{q['quarter']} {q['year']}, collection rate by matter",
+        f"  matters billed {q['billed_matters']}, still owing {q['still_owed']:,.2f}",
+        f"  blank without the + 0  {q['blank_without_zero']:>3}, owing {q['still_owed_by_the_blank_ones']:,.2f}",
+        f"  blank as shipped       {q['blank_as_shipped']:>3}",
+        "",
+        "one month, two readings of the same rate       over 100%   highest           as shipped",
+    ]
+    for name, label in (("collection", "cash received / billed"), ("realization", "billed / worked")):
+        m = r["months"][name]
+        h = m["highest"]
+        lines.append(f"  {label:<44} {m['over_100_percent']:>2} of {m['months']}   {h['bare']:.1%} {h['month']}   {h['shipped']:.1%}")
+    return "\n".join(lines)
+
+
+BLOCKS = {"exports": render, "watermarks": render_watermarks, "gold": render_gold, "model": render_model}
 
 
 def markers(kind: str) -> tuple[str, str]:

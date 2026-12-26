@@ -6,7 +6,8 @@ history and time entries along with the bills and payments that follow. Practice
 public legal matter taxonomy, fetched at a pinned commit and checked by hash.
 
 The goal is realization and collection reporting by matter and practice and timekeeper,
-with ethical walls enforced in the semantic model rather than in the app in front of it.
+with ethical walls enforced in the semantic model rather than in the app in front of it. The
+measures exist. The walls are not built yet.
 
 ```
 python scripts/fetch_lmss.py && python scripts/generate_exports.py && python -m pytest -q
@@ -22,6 +23,7 @@ docker run -d -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e MSSQL_SA_PASSWORD \
   -p 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
 python -m pytest -q tests/test_gold.py
 dotnet build sql/wh_matter/wh_matter_check.sqlproj
+dotnet fsi scripts/check_tmdl.fsx
 ```
 
 The tests drop and recreate two databases on that server, `wh_matter` and `lh_matter`.
@@ -58,6 +60,9 @@ The tests drop and recreate two databases on that server, `wh_matter` and `lh_ma
 
    dim_timekeeper  one row per person per rate period    dim_matter   dim_date
    fact_time_entry   fact_billing (invoice lines)   fact_collection (cash per line)
+          |
+ fabric/sm_matter          Direct Lake over the six tables above, 14 DAX measures
+   SemanticModel, TMDL
 
  infra/   Fabric capacity, workspace with Git integration, Key Vault, source
           connections, budget alert.
@@ -258,6 +263,81 @@ first run. The compiler also says nothing about `TINYINT`, computed columns or a
 inside `CREATE TABLE`, all of which Microsoft's pages rule out. `tests/test_warehouse_item.py`
 looks for those.
 
+## The semantic model
+
+`fabric/sm_matter.SemanticModel` holds six Direct Lake tables and the measures over them.
+Each fact joins to the calendar by its own date. Work goes by the day it was done, bills by
+the invoice date and cash by the day it was paid.
+
+<!-- model:start -->
+```
+from measurements/model-2026-12-26.json, pbix-mcp 0.9.154
+
+14 measures over 934 slices, 13076 values against SQL. 0 differ.
+
+  worked        19,115,189.00      collected     12,510,573.55
+  on invoices   18,402,075.00      still owed     3,216,995.77
+  billed        15,727,569.32      not billed       713,114.00
+  billing realization 85.5%   collection rate 79.5%   overall 68.0%
+
+Q4 2026, collection rate by matter
+  matters billed 30, still owing 1,245,945.84
+  blank without the + 0   16, owing 848,410.42
+  blank as shipped         0
+
+one month, two readings of the same rate       over 100%   highest           as shipped
+  cash received / billed                        2 of 32   117.7% 2025-04   90.6%
+  billed / worked                               4 of 34   104.0% 2025-02   83.9%
+```
+<!-- model:end -->
+
+That is where a rate goes wrong. Cash received in April over invoices sent in April compares
+two sets of invoices, and in a busy month it passes 100%. `Collection rate` follows the
+invoice. It takes the invoices sent in the period and asks what has come in for them since.
+`Billing realization` does the same with work. It divides by the hours on the invoice and
+not by all hours, because time still waiting for a bill has not been given away.
+
+A recent month reads low for an honest reason. Its invoices are not due yet. `Still owed`
+belongs beside the rate.
+
+### A client who paid nothing
+
+`DIVIDE ( [Collected on these invoices], [Billed] )` looks right and is blank for exactly the
+matters that have paid nothing. With no payments the sum is blank and not zero, and
+blank over anything is blank. A table that shows only the rate drops those rows. The measure
+adds zero inside the division. Outside it, every month with no invoices would get a 0% as
+well.
+
+### Counting people
+
+The timekeeper table has a row per rate period, so counting its rows counts raises. A person
+promoted in March shows under two titles and once in the total.
+
+### What graded the DAX
+
+Analysis Services only runs on Windows or in the cloud, and there is no workspace yet. Three
+things stand in for it.
+
+- `tests/test_model.py` is a firm of two people and four invoices, worked out on paper. For
+  every measure it also runs a plausible wrong one. The paper firm has to tell the two
+  apart.
+- `scripts/measure_model.py` runs every measure over the whole firm and compares it with SQL.
+  `tests/test_model_figures.py` then rebuilds the published figures from the generator, with
+  no SQL and no DAX.
+- `scripts/check_tmdl.fsx` loads the files with Microsoft's own TMDL reader. It refused the first
+  version, which had a made up value for the default data source setting.
+
+The evaluator in the first two is `pbix-mcp`, an open source DAX engine in Python. It reads
+the measures out of the files that would be deployed. It is not Microsoft's engine, and
+agreement with it is evidence and not proof.
+
+### Why OneLake and not the SQL endpoint
+
+Direct Lake can read through the warehouse's SQL endpoint or straight from OneLake. The first
+switches to DirectQuery when it cannot load a table, and says nothing. The second fails. A
+failure gets noticed. The cost is that security defined in SQL does not apply on this route,
+so the walls have to live in the model.
+
 ## Infrastructure
 
 `infra/` declares a resource group and an F2 Fabric capacity. An existing capacity can be
@@ -303,6 +383,14 @@ back as `key_vault_connection_id` and no source connection is planned without it
   and Microsoft says links between a warehouse and a SQL endpoint are not supported in
   development workflows yet. The item's own project does not build alone for the same
   reason. `sql/wh_matter` supplies the missing half for the check here.
+- **The model has never been loaded by Fabric or queried by Analysis Services.** The workspace
+  and warehouse ids in `expressions.tmdl` are placeholders.
+- **The model can see half a load.** Fabric refreshes a Direct Lake model when a table
+  changes, one table at a time. A new rate period could be missing while its hours are
+  already there. Automatic refresh should be off and the pipeline should refresh the model
+  after gold. The pipeline has no such step yet.
+- `Still owed` and `Not yet billed` are as of the last load. Nothing here can show what was
+  owed at the end of an earlier month.
 - One bad row stops gold for everybody. That is deliberate for money and it means somebody
   has to be told. No alert exists yet.
 - An invoice line whose time entry is in quarantine stops the load until the entry is fixed.
