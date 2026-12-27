@@ -20,7 +20,11 @@ table 'Time entry'
 	/// Work done in the period that is on no invoice so far, whenever the invoice went out.
 	measure 'Not yet billed' =
 			[Worked value]
-			    - CALCULATE ( [Value of billed work], USERELATIONSHIP ( 'Invoice line'[worked_on], Calendar[date_day] ) )
+			    - CALCULATE (
+			        [Value of billed work],
+			        REMOVEFILTERS ( Calendar ),
+			        TREATAS ( VALUES ( Calendar[date_day] ), 'Invoice line'[worked_on] )
+			    )
 		formatString: #,##0.00
 
 	column entry_id

@@ -63,6 +63,9 @@ def star():
                         "area_of_law": p, "service": "Advice", "responsible_timekeeper_id": "TK1",
                         "opened_on": D("2025-01-05"), "closed_on": None}
                        for k, c, p in ((1, "Calder", "TAX"), (2, "Kestrel", "LIT"), (3, "Lindqvist", "LIT"))],
+        # Ada is walled off from Kestrel. Ben has nothing to do with Lindqvist.
+        "matter_access": [{"user_principal_name": f"{who}@firm.example", "matter_key": k}
+                          for who, k in (("tk1", 1), ("tk1", 3), ("tk2", 1), ("tk2", 2))],
         "fact_time_entry": [{"entry_id": e, "timekeeper_key": k, "matter_key": m, "worked_on": D(w), "recorded_on": D(w),
                              "hours_tenths": h, "stamped_cents": v * 100, "standard_cents": v * 100} for e, k, m, w, h, v in ENTRIES],
         "fact_billing": [{"invoice_id": i, "entry_id": e, "timekeeper_key": entry[e][1], "matter_key": entry[e][2],
@@ -132,8 +135,10 @@ OTHER_WAYS = {
     "Billed": "[Collected]",
     "Written down": "[Worked value] - [Billed]",
     "Billing realization": "DIVIDE ( [Billed], [Worked value] )",
-    "Collected": "CALCULATE ( DIVIDE ( SUM ( Cash[collected_cents] ), 100 ), USERELATIONSHIP ( Cash[invoice_date], Calendar[date_day] ) )",
-    "Collected on these invoices": "[Collected]",
+    "Collected": "CALCULATE ( DIVIDE ( SUM ( Cash[collected_cents] ), 100 ), REMOVEFILTERS ( Calendar ), "
+                 "TREATAS ( VALUES ( Calendar[date_day] ), Cash[invoice_date] ) )",
+    # Without REMOVEFILTERS the payment has to land in the month of its own invoice.
+    "Collected on these invoices": "CALCULATE ( [Collected], TREATAS ( VALUES ( Calendar[date_day] ), Cash[invoice_date] ) )",
     "Still owed": "[Billed] - [Collected]",
     "Collection rate": "DIVIDE ( [Collected on these invoices], [Billed] )",
     "Overall realization": "DIVIDE ( [Collected on these invoices], [Value of billed work] )",
@@ -180,11 +185,9 @@ def test_every_model_column_comes_from_the_warehouse_table_it_names():
 
 
 def test_each_fact_reaches_every_dimension_once_and_one_date_is_live():
-    live, spare = [], []
-    for r in definition()["relationships"]:
-        (live if r["is_active"] else spare).append((r["from_table"], r["from_column"], r["to_table"]))
+    live = [(r["from_table"], r["from_column"], r["to_table"]) for r in definition()["relationships"]]
+    assert all(r["is_active"] for r in definition()["relationships"])
     assert sorted((f, t) for f, _c, t in live) == sorted(
         (f, t) for f in ("Time entry", "Invoice line", "Cash") for t in ("Calendar", "Timekeeper", "Matter"))
     assert {(f, c) for f, c, t in live if t == "Calendar"} == {
         ("Time entry", "worked_on"), ("Invoice line", "invoice_date"), ("Cash", "paid_on")}
-    assert sorted(spare) == [("Cash", "invoice_date", "Calendar"), ("Invoice line", "worked_on", "Calendar")]

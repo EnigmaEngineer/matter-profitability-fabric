@@ -5,11 +5,14 @@ table Cash
 	measure 'Collected' = DIVIDE ( SUM ( Cash[collected_cents] ), 100 )
 		formatString: #,##0.00
 
-	/// Cash so far for invoices sent in the period, whenever it arrived.
+	/// Cash so far for invoices sent in the period, whenever it arrived. TREATAS and not
+	/// USERELATIONSHIP, which Microsoft says can fail once a role filters rows.
 	measure 'Collected on these invoices' =
 			CALCULATE (
 				[Collected],
-				USERELATIONSHIP ( Cash[invoice_date], Calendar[date_day] )
+				// The live date is the payment's. Left on, it would still pick the month.
+				REMOVEFILTERS ( Calendar ),
+				TREATAS ( VALUES ( Calendar[date_day] ), Cash[invoice_date] )
 			)
 
 		formatString: #,##0.00
