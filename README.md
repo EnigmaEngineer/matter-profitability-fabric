@@ -6,8 +6,7 @@ history and time entries along with the bills and payments that follow. Practice
 public legal matter taxonomy, fetched at a pinned commit and checked by hash.
 
 The goal is realization and collection reporting by matter and practice and timekeeper,
-with ethical walls enforced in the semantic model rather than in the app in front of it. The
-measures exist. The walls are not built yet.
+with ethical walls enforced in the semantic model rather than in the app in front of it.
 
 ```
 python scripts/fetch_lmss.py && python scripts/generate_exports.py && python -m pytest -q
@@ -57,12 +56,13 @@ The tests drop and recreate two databases on that server, `wh_matter` and `lh_ma
  fabric/wh_matter          lake.*   one view per silver table
    Warehouse, T-SQL        build.*  the joins and the checks, as views
                            gold.*   the star, filled by gold.load_gold
+                           gold.matter_access   login to matter, less the walls
 
    dim_timekeeper  one row per person per rate period    dim_matter   dim_date
    fact_time_entry   fact_billing (invoice lines)   fact_collection (cash per line)
           |
- fabric/sm_matter          Direct Lake over the six tables above, 14 DAX measures
-   SemanticModel, TMDL
+ fabric/sm_matter          Direct Lake over the star and the access list, 14 DAX measures
+   SemanticModel, TMDL     one role, which reads gold.matter_access
 
  infra/   Fabric capacity, workspace with Git integration, Key Vault, source
           connections, budget alert.
@@ -265,13 +265,13 @@ looks for those.
 
 ## The semantic model
 
-`fabric/sm_matter.SemanticModel` holds six Direct Lake tables and the measures over them.
+`fabric/sm_matter.SemanticModel` holds the star as Direct Lake tables and the measures over it.
 Each fact joins to the calendar by its own date. Work goes by the day it was done, bills by
 the invoice date and cash by the day it was paid.
 
 <!-- model:start -->
 ```
-from measurements/model-2026-12-26.json, pbix-mcp 0.9.154
+from measurements/model-2026-12-27.json, pbix-mcp 0.9.154
 
 14 measures over 934 slices, 13076 values against SQL. 0 differ.
 
@@ -331,12 +331,81 @@ The evaluator in the first two is `pbix-mcp`, an open source DAX engine in Pytho
 the measures out of the files that would be deployed. It is not Microsoft's engine, and
 agreement with it is evidence and not proof.
 
+### Two dates on one fact
+
+A payment has the day it came in and the date of its invoice. The usual way to switch between
+them is a second, inactive relationship and `USERELATIONSHIP`. The first version did that. Then
+the model got a role, and
+[Microsoft's page on row level security](https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security)
+says the function might raise errors with one in place and to design around it. Five of the
+fourteen measures rested on it. The local evaluator ran them under the role without a word.
+
+They use `TREATAS` now and the inactive relationships are gone. Every figure stayed the same. A
+test keeps the function out.
+
 ### Why OneLake and not the SQL endpoint
 
 Direct Lake can read through the warehouse's SQL endpoint or straight from OneLake. The first
 switches to DirectQuery when it cannot load a table, and says nothing. The second fails. A
 failure gets noticed. The cost is that security defined in SQL does not apply on this route,
 so the walls have to live in the model.
+
+## The walls
+
+A fee earner sees the matters of their own practice groups and any matter they are responsible
+for. A wall takes one matter away from one person and beats both.
+
+The warehouse works that out into `gold.matter_access`, one row per login per matter. The role
+in the model shows a matter only if the list has it for the person asking. Every fact hangs off
+a matter, so hours and bills and cash go with it.
+
+<!-- walls:start -->
+```
+from measurements/walls-2026-12-27.json, pbix-mcp 0.9.154
+
+31 logins, 44 matters, 159 pairs allowed, 5 walls
+  0 pairs wrong. 448 measure values against SQL, 0 differ.
+
+                                walls    after a  most a walled    a login
+                                 open     rename    person sees not listed
+  allow list, one role         0 of 5     0 of 5              7          0
+  walls in a second role       5 of 5     5 of 5             44          0
+  block list, one role         0 of 5     5 of 5             43         44
+```
+<!-- walls:end -->
+
+The first row is what ships. The other two are common ways to build the same thing.
+
+- **Walls in a second role.** Roles add up. The role that hides one matter shows all the others,
+  and the practice role shows the one it hid. A walled person ends up seeing the whole firm.
+- **A block list.** It holds as long as every login matches. Somebody changes their name and the
+  new login is on no list, so nothing is blocked. With an allow list the same person sees
+  nothing and rings somebody.
+
+The list is filtered by the role as well. Otherwise anybody could query it and learn who is
+walled off from what. The reason for a wall never leaves the lakehouse.
+
+### When the file is wrong
+
+- A wall naming a matter or a person that does not exist stops the load. It would have blocked
+  nobody.
+- Two people with one login stop the load.
+- **A wall missing from the next file stays up.** The export has no end date, so a lifted wall
+  and a file cut short look the same. `gold.ethical_wall` keeps what it was told. A person lifts
+  a wall by deleting its row once the source has dropped it.
+- A wall dated next month is already up. The load after this one may be a week past the date.
+
+### What graded the walls
+
+`matterfab/walls.py` works out who should see what from the generated firm. It never reads the
+warehouse. `scripts/measure_walls.py` then looks at the model as every login and compares both
+the matters and all fourteen measures. The evaluator does not apply roles, so `matterfab/model.py`
+does that part. It drops the rows a filter refuses and the facts behind them. That is my reading
+of how the real engine behaves and not the real engine.
+
+`scripts/ask_as_each_person.fsx` asks the deployed model the same questions over XMLA with
+`EffectiveUserName`. `scripts/compare_walls.py` grades the answers with the same comparison. An
+error counts as a failure and so does leaving out a walled person. It has never reached a model.
 
 ## Infrastructure
 
@@ -402,4 +471,17 @@ back as `key_vault_connection_id` and no source connection is planned without it
   credentials work when the caller is a service principal is not verified here.
 - The generator draws every number from one seed. Its realization and collection rates
   are inputs and say nothing about real firms.
-- Five walls is a small set. The security matrix will need more cases than this.
+- **The walls have never been tested on Fabric.** The XMLA script needs a workspace and a real
+  Entra account for each person it asks about.
+- **Workspace admins, members and contributors see everything.** Roles only apply to viewers. The
+  walls hold for a partner only while that partner has no other workspace role.
+- With single sign on a person also needs read access to the warehouse files, and could then go
+  round the model and read them. The connection should use a fixed identity. Nothing here sets
+  that up yet.
+- A new wall reaches the model with the next load and refresh. Until then the matter is open.
+- Nobody can see the whole firm through the role. Finance would need rows in the access list. A
+  second role for them would open every wall for anybody in both.
+- Somebody lent to a matter outside their groups cannot see it, not even their own hours. The
+  generated firm has nobody like that.
+- Five walls is a small set and each one blocks one person from one matter. A wall around a whole
+  client would have to arrive as one line per matter.

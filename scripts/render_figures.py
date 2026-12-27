@@ -147,7 +147,31 @@ def render_model(path: Path, r: dict) -> str:
     return "\n".join(lines)
 
 
-BLOCKS = {"exports": render, "watermarks": render_watermarks, "gold": render_gold, "model": render_model}
+DESIGN_NAMES = {
+    "shipped": "allow list, one role",
+    "second_role": "walls in a second role",
+    "block_list": "block list, one role",
+}
+
+
+def render_walls(path: Path, r: dict) -> str:
+    m, n = r["measures"], len(r["walls"])
+    return "\n".join([
+        f"from {path.relative_to(REPO).as_posix()}, {r['evaluator']}",
+        "",
+        f"{r['logins']} logins, {r['matters']} matters, {r['pairs']} pairs allowed, {n} walls",
+        f"  {len(r['problems'])} pairs wrong. {m['values']} measure values against SQL, {len(m['apart'])} differ.",
+        "",
+        f"  {'':<24} {'walls':>10} {'after a':>10} {'most a walled':>14} {'a login':>10}",
+        f"  {'':<24} {'open':>10} {'rename':>10} {'person sees':>14} {'not listed':>10}",
+        *[f"  {name:<24} {'%d of %d' % (d['walls_open'], n):>10} {'%d of %d' % (d['walls_open_after_a_rename'], n):>10} "
+          f"{d['most_seen_by_a_walled_person']:>14} {d['seen_by_a_stranger']:>10}"
+          for name, d in ((DESIGN_NAMES[k], r["designs"][k]) for k in DESIGN_NAMES)],
+    ])
+
+
+BLOCKS = {"exports": render, "watermarks": render_watermarks, "gold": render_gold, "model": render_model,
+          "walls": render_walls}
 
 
 def markers(kind: str) -> tuple[str, str]:

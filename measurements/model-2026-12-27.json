@@ -1,0 +1,64 @@
+{
+ "compared": {
+  "apart": [],
+  "blank_on_both_sides": 1134,
+  "measures": 14,
+  "slices": {
+   "everything": 1,
+   "matter": 44,
+   "matter and month": 779,
+   "month": 35,
+   "person": 31,
+   "practice and title": 39,
+   "title": 5
+  },
+  "values": 13076
+ },
+ "evaluator": "pbix-mcp 0.9.154",
+ "measured_on": "2026-12-27",
+ "months": {
+  "collection": {
+   "highest": {
+    "bare": 1.177382,
+    "month": "2025-04",
+    "shipped": 0.905696
+   },
+   "months": 32,
+   "over_100_percent": 2
+  },
+  "realization": {
+   "highest": {
+    "bare": 1.039999,
+    "month": "2025-02",
+    "shipped": 0.839133
+   },
+   "months": 34,
+   "over_100_percent": 4
+  }
+ },
+ "quarter": {
+  "billed_matters": 30,
+  "blank_as_shipped": 0,
+  "blank_without_zero": 16,
+  "quarter": 4,
+  "still_owed": 1245945.84,
+  "still_owed_by_the_blank_ones": 848410.42,
+  "year": 2026
+ },
+ "total": {
+  "Average rate": 717.647573,
+  "Billed": 15727569.32,
+  "Billing realization": 0.854663,
+  "Collected": 12510573.55,
+  "Collected on these invoices": 12510573.55,
+  "Collection rate": 0.795455,
+  "Hours": 26635.9,
+  "Not yet billed": 713114.0,
+  "Overall realization": 0.679846,
+  "Still owed": 3216995.77,
+  "Timekeepers": 31,
+  "Value of billed work": 18402075.0,
+  "Worked value": 19115189.0,
+  "Written down": 2674505.68
+ }
+}
