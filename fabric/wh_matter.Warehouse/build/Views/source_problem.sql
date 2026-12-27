@@ -6,6 +6,29 @@ FROM lake.timekeepers AS t
 GROUP BY t.timekeeper_id
 HAVING COUNT(*) > 1
 UNION ALL
+-- Each would see what the other may see.
+SELECT 'login shared by two timekeepers', LOWER(t.user_principal_name)
+FROM lake.timekeepers AS t
+GROUP BY LOWER(t.user_principal_name)
+HAVING COUNT(DISTINCT t.timekeeper_id) > 1
+UNION ALL
+SELECT 'timekeeper with no login', t.timekeeper_id
+FROM lake.timekeepers AS t
+WHERE t.user_principal_name IS NULL OR LTRIM(t.user_principal_name) = ''
+UNION ALL
+-- A wall with a typo in it would stop nobody and look like every other wall.
+SELECT 'wall around a matter that does not exist', w.wall_id
+FROM lake.ethical_walls AS w
+LEFT JOIN lake.matters AS m
+    ON m.matter_id = w.matter_id
+WHERE m.matter_id IS NULL
+UNION ALL
+SELECT 'wall for somebody who is not a timekeeper', w.wall_id
+FROM lake.ethical_walls AS w
+LEFT JOIN lake.timekeepers AS t
+    ON t.timekeeper_id = w.timekeeper_id
+WHERE t.timekeeper_id IS NULL
+UNION ALL
 SELECT 'client listed twice', c.client_id
 FROM lake.clients AS c
 GROUP BY c.client_id

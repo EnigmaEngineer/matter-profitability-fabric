@@ -82,6 +82,21 @@ CREATE TABLE silver.matters (
     load_date VARCHAR(8000) NULL
 );
 GO
+CREATE TABLE silver.timekeeper_groups (
+    timekeeper_id VARCHAR(8000) NULL,
+    practice_code VARCHAR(8000) NULL,
+    load_date VARCHAR(8000) NULL
+);
+GO
+CREATE TABLE silver.ethical_walls (
+    wall_id VARCHAR(8000) NULL,
+    matter_id VARCHAR(8000) NULL,
+    timekeeper_id VARCHAR(8000) NULL,
+    effective_from DATE NULL,
+    reason VARCHAR(8000) NULL,
+    load_date VARCHAR(8000) NULL
+);
+GO
 CREATE TABLE silver.control_totals (
     load_date VARCHAR(8000) NULL,
     entity VARCHAR(8000) NULL,

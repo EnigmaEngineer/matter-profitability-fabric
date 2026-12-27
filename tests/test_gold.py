@@ -29,6 +29,10 @@ def rate(tk, title, dollars, start, end, entered):
             "effective_to_exclusive": D(end) if end else None, "entered_on": D(entered)}
 
 
+def wall(i, matter, tk, start="2025-01-05"):
+    return {"wall_id": i, "matter_id": matter, "timekeeper_id": tk, "effective_from": D(start), "reason": "acted for the other side"}
+
+
 def firm():
     return {
         "timekeepers": [
@@ -43,6 +47,8 @@ def firm():
         "matters": [
             {"matter_id": m, "client_id": "C1", "practice_code": "TAX", "area_label": "Tax Law", "service_label": "Advice",
              "responsible_timekeeper_id": "TK1", "opened_on": D("2025-01-05"), "closed_on": None} for m in ("M1", "M2")],
+        "timekeeper_groups": [{"timekeeper_id": tk, "practice_code": "TAX"} for tk in ("TK1", "TK2")],
+        "ethical_walls": [wall("W1", "M2", "TK2")],
         "time_entries": [
             entry("E1", "TK1", "M1", "2025-12-31", 10, 100000),
             # Recorded before finance keyed in the 2026 rate, so it was stamped at the old one.
@@ -66,7 +72,8 @@ def totals(f):
 
 
 class Warehouse:
-    tables = ("dim_timekeeper", "dim_matter", "dim_date", "fact_time_entry", "fact_billing", "fact_collection", "load_state")
+    tables = ("dim_timekeeper", "dim_matter", "dim_date", "fact_time_entry", "fact_billing", "fact_collection", "load_state",
+              "ethical_wall", "matter_access")
 
     def __init__(self, conn):
         self.conn = conn
@@ -75,7 +82,8 @@ class Warehouse:
                 c.execute(f"TRUNCATE TABLE gold.{t}")
 
     def silver(self, f, day=DAY, control=None):
-        for name in ("timekeepers", "rates", "clients", "matters", "time_entries", "invoices", "invoice_lines", "payments"):
+        for name in ("timekeepers", "rates", "clients", "matters", "timekeeper_groups", "ethical_walls", "time_entries",
+                     "invoices", "invoice_lines", "payments"):
             wh.fill(self.conn, name, [{"load_date": day, **r} for r in f[name]])
         wh.fill(self.conn, "control_totals", [
             {"load_date": day, "entity": e, "row_count": n, "total_cents": c}
@@ -95,6 +103,13 @@ class Warehouse:
 
     def standard(self):
         return dict(self.q("SELECT entry_id, standard_cents FROM gold.fact_time_entry"))
+
+    def access(self):
+        got = {}
+        for login, matter in self.q("SELECT a.user_principal_name, m.matter_id FROM gold.matter_access AS a "
+                                    "INNER JOIN gold.dim_matter AS m ON m.matter_key = a.matter_key ORDER BY m.matter_id"):
+            got.setdefault(login.split("@")[0], []).append(matter)
+        return got
 
     def facts(self):
         """Every fact row, with business keys in place of the generated ones."""
@@ -194,6 +209,7 @@ def test_a_matter_is_overwritten_in_place_and_removed_when_it_is_gone(w):
     f["matters"][0].update(client_id="C2", practice_code="LIT", area_label="Litigation", service_label="Dispute",
                            responsible_timekeeper_id="TK2", opened_on=D("2025-01-06"), closed_on=D("2026-03-01"))
     del f["matters"][1], f["time_entries"][4]
+    f["ethical_walls"] = [wall("W1", "M1", "TK1")]
     w.load(f)
     assert w.q("SELECT * FROM gold.dim_matter") == [
         (keys["M1"], "M1", "C2", "Kestrel", "LIT", "Litigation", "Dispute", "TK2", D("2025-01-06"), D("2026-03-01"))]
@@ -345,6 +361,11 @@ REFUSED = {
     "rate period that ends before it starts: TK2": with_(("rates", 3), effective_to_exclusive=D("2025-07-01")),
     "rate periods that overlap: TK1": with_(("rates", 0), effective_to_exclusive=D("2026-01-02")),
     "rate periods that overlap: TK2": with_(("rates", 2), effective_to_exclusive=None),
+    # Without these a wall goes up around nothing, or for nobody.
+    "wall around a matter that does not exist: W1": with_(("ethical_walls", 0), matter_id="m2"),
+    "wall for somebody who is not a timekeeper: W1": with_(("ethical_walls", 0), timekeeper_id="TK"),
+    "login shared by two timekeepers: ada.orr@firm.example": with_(("timekeepers", 1), user_principal_name="Ada.Orr@firm.example"),
+    "timekeeper with no login: TK2": with_(("timekeepers", 1), user_principal_name=" "),
     "no rate in force for entry E3": lambda f: f["rates"].pop(2),
     "no such matter for entry E5": with_(("time_entries", 4), matter_id="M9"),
     "billed entry is not in silver: I1 E9": with_(("invoice_lines", 0), entry_id="E9"),
@@ -369,7 +390,7 @@ def test_an_invoice_with_only_zero_lines_cannot_be_paid(w):
     w.refuses("billed nothing: P1", f)
 
 
-SNAPSHOTS = ("control_totals", "timekeepers", "rates", "matters", "clients")
+SNAPSHOTS = ("control_totals", "timekeepers", "rates", "matters", "clients", "timekeeper_groups", "ethical_walls")
 
 
 @pytest.mark.parametrize("table", SNAPSHOTS)
@@ -436,3 +457,79 @@ def test_the_second_of_two_loads_running_at_once_fails(w):
         with pytest.raises(Exception, match="aborted due to update conflict.*gold.load_state"):
             wh.load_gold(other, DAY)
     assert w.q("SELECT COUNT(*) FROM gold.fact_time_entry WHERE entry_id = 'E5'") == [(1,)]
+
+
+def test_a_person_sees_their_groups_and_a_wall_takes_one_matter_out(w):
+    w.load(firm())
+    assert w.access() == {"ada.orr": ["M1", "M2"], "ben.pike": ["M1"]}
+
+
+def open_to(**changes):
+    """The base firm with M1 moved to litigation, where nobody is."""
+    f = firm()
+    f["matters"][0].update(practice_code="LIT", **changes)
+    return f
+
+
+def test_the_responsible_partner_sees_a_matter_outside_their_groups(w):
+    w.load(open_to())
+    assert w.access() == {"ada.orr": ["M1", "M2"]}
+    w.load(open_to(responsible_timekeeper_id="TK2"))
+    assert w.access() == {"ada.orr": ["M2"], "ben.pike": ["M1"]}
+
+
+def test_a_wall_beats_being_responsible_and_beats_every_group(w):
+    f = firm()
+    f["timekeeper_groups"].append({"timekeeper_id": "TK1", "practice_code": "LIT"})
+    f["ethical_walls"].append(wall("W2", "M1", "TK1"))
+    w.load(f)
+    assert w.access() == {"ada.orr": ["M2"], "ben.pike": ["M1"]}
+
+
+def test_a_wall_that_starts_next_month_is_already_up(w):
+    f = firm()
+    f["ethical_walls"].append(wall("W2", "M1", "TK2", start="2026-04-01"))
+    w.load(f)
+    assert w.access() == {"ada.orr": ["M1", "M2"]}
+
+
+def test_a_wall_missing_from_the_next_file_stays_up_until_somebody_lifts_it(w):
+    f = firm()
+    f["ethical_walls"].append(wall("W2", "M1", "TK2"))
+    w.load(f)
+    del f["ethical_walls"][0]
+    w.load(f, day="2026-03-13")
+    assert w.access() == {"ada.orr": ["M1", "M2"]}
+    assert w.q("SELECT wall_id, last_seen FROM gold.ethical_wall ORDER BY wall_id") == [("W1", D(DAY)), ("W2", D("2026-03-13"))]
+    with w.conn.cursor() as c:
+        c.execute("DELETE FROM gold.ethical_wall WHERE wall_id = 'W1'")
+    w.load(f, day="2026-03-13")
+    assert w.access() == {"ada.orr": ["M1", "M2"], "ben.pike": ["M2"]}
+
+
+def test_a_wall_moved_to_another_person_blocks_both(w):
+    w.load(firm())
+    f = firm()
+    f["ethical_walls"][0]["timekeeper_id"] = "TK1"
+    w.load(f)
+    assert w.access() == {"ada.orr": ["M1"], "ben.pike": ["M1"]}
+
+
+def test_a_wall_listed_twice_is_one_wall(w):
+    f = firm()
+    f["ethical_walls"].append(wall("W2", "M2", "TK2", start="2025-06-01"))
+    w.load(f)
+    w.load(f)
+    assert w.q("SELECT matter_id, timekeeper_id, wall_id, effective_from FROM gold.ethical_wall") == [("M2", "TK2", "W1", D("2025-01-05"))]
+
+
+def test_access_follows_a_change_of_group_and_a_change_of_login(w):
+    w.load(firm())
+    f = firm()
+    f["timekeeper_groups"][1]["practice_code"] = "LIT"
+    w.load(f)
+    assert w.access() == {"ada.orr": ["M1", "M2"]}
+    f = firm()
+    f["timekeepers"][1]["user_principal_name"] = "ben.shaw@firm.example"
+    w.load(f)
+    assert w.access() == {"ada.orr": ["M1", "M2"], "ben.shaw": ["M1"]}

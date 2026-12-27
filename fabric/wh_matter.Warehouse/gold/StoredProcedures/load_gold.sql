@@ -31,6 +31,8 @@ BEGIN
             UNION ALL SELECT 'rates', MIN(r.load_date), MAX(r.load_date) FROM lake.rates AS r
             UNION ALL SELECT 'matters', MIN(m.load_date), MAX(m.load_date) FROM lake.matters AS m
             UNION ALL SELECT 'clients', MIN(k.load_date), MAX(k.load_date) FROM lake.clients AS k
+            UNION ALL SELECT 'timekeeper_groups', MIN(g.load_date), MAX(g.load_date) FROM lake.timekeeper_groups AS g
+            UNION ALL SELECT 'ethical_walls', MIN(w.load_date), MAX(w.load_date) FROM lake.ethical_walls AS w
         ) AS s
         WHERE s.oldest IS NULL OR s.oldest <> @day OR s.newest <> @day
         HAVING COUNT(*) > 0;
@@ -108,6 +110,43 @@ BEGIN
         INNER JOIN lake.clients AS c
             ON c.client_id = m.client_id
         WHERE NOT EXISTS (SELECT 1 FROM gold.dim_matter AS d WHERE d.matter_id = m.matter_id);
+
+        UPDATE g
+        SET wall_id = w.wall_id,
+            effective_from = w.effective_from,
+            last_seen = @load_date
+        FROM gold.ethical_wall AS g
+        INNER JOIN (
+            SELECT s.matter_id, s.timekeeper_id, MIN(s.wall_id) AS wall_id, MIN(s.effective_from) AS effective_from
+            FROM lake.ethical_walls AS s
+            GROUP BY s.matter_id, s.timekeeper_id
+        ) AS w
+            ON w.matter_id = g.matter_id
+            AND w.timekeeper_id = g.timekeeper_id;
+
+        INSERT INTO gold.ethical_wall (matter_id, timekeeper_id, wall_id, effective_from, last_seen)
+        SELECT w.matter_id, w.timekeeper_id, MIN(w.wall_id), MIN(w.effective_from), @load_date
+        FROM lake.ethical_walls AS w
+        WHERE NOT EXISTS (
+            SELECT 1 FROM gold.ethical_wall AS g
+            WHERE g.matter_id = w.matter_id
+                AND g.timekeeper_id = w.timekeeper_id)
+        GROUP BY w.matter_id, w.timekeeper_id;
+
+        DELETE a
+        FROM gold.matter_access AS a
+        WHERE NOT EXISTS (
+            SELECT 1 FROM build.matter_access AS s
+            WHERE s.user_principal_name = a.user_principal_name
+                AND s.matter_key = a.matter_key);
+
+        INSERT INTO gold.matter_access (user_principal_name, matter_key)
+        SELECT s.user_principal_name, s.matter_key
+        FROM build.matter_access AS s
+        WHERE NOT EXISTS (
+            SELECT 1 FROM gold.matter_access AS a
+            WHERE a.user_principal_name = s.user_principal_name
+                AND a.matter_key = s.matter_key);
 
         -- The billing system stamped a rate on every entry, so an entry with no rate
         -- period means the rate file is wrong. Dropping the hours would hide that.
