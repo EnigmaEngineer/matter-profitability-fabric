@@ -1,0 +1,16 @@
+/// The only role, and it has to stay the only one. Roles add up. Whatever a second role can
+/// see is visible to everybody in both, and a wall in this one stops meaning anything.
+///
+/// 'Matter access' lists what a login may see. A login that is not in it gets no matters. The
+/// list is filtered too, or anybody could read it and learn who is walled off from what.
+role 'Fee earner'
+	modelPermission: read
+
+	tablePermission Matter =
+			Matter[matter_key]
+			    IN CALCULATETABLE (
+			        VALUES ( 'Matter access'[matter_key] ),
+			        'Matter access'[user_principal_name] = USERPRINCIPALNAME ()
+			    )
+
+	tablePermission 'Matter access' = 'Matter access'[user_principal_name] = USERPRINCIPALNAME ()

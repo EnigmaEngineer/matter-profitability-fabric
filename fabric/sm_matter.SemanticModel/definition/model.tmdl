@@ -9,3 +9,6 @@ ref table Matter
 ref table 'Time entry'
 ref table 'Invoice line'
 ref table Cash
+ref table 'Matter access'
+
+ref role 'Fee earner'

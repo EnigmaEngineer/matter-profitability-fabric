@@ -62,15 +62,20 @@ def star(conn) -> dict[str, list[dict]]:
     return out
 
 
-def parts(conn, by: list) -> dict[tuple, dict]:
+def parts(conn, by: list, only: list[str] | None = None) -> dict[tuple, dict]:
+    """`only` keeps some matters, for scripts/measure_walls.py."""
     cells = defaultdict(dict)
     for name, (fact, day, total) in PARTS.items():
         keys = [k for k, _ in by]
         sql = (f"SELECT {', '.join([*keys, total])} FROM gold.{fact} AS f "
                "INNER JOIN gold.dim_timekeeper AS t ON t.timekeeper_key = f.timekeeper_key "
                "INNER JOIN gold.dim_matter AS m ON m.matter_key = f.matter_key "
-               f"INNER JOIN gold.dim_date AS c ON c.date_day = f.{day}" + (f" GROUP BY {', '.join(keys)}" if keys else ""))
-        for *key, v in wh.query(conn, sql):
+               f"INNER JOIN gold.dim_date AS c ON c.date_day = f.{day}"
+               + (f" WHERE m.matter_id IN ({', '.join(['%s'] * len(only))})" if only is not None else "")
+               + (f" GROUP BY {', '.join(keys)}" if keys else ""))
+        for *key, v in wh.query(conn, sql, *(only or [])):
+            if v is None:
+                continue
             cells[tuple(key)][name] = int(v)
     return cells
 

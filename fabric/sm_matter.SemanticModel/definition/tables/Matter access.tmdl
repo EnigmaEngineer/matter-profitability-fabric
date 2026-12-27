@@ -1,0 +1,23 @@
+/// Which login may see which matter, with the walls already taken out. Built in the warehouse.
+/// It has no relationship to anything. The role reads it.
+table 'Matter access'
+	isHidden
+
+	column user_principal_name
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: user_principal_name
+
+	column matter_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: matter_key
+
+	partition matter_access = entity
+		mode: directLake
+		source
+			entityName: matter_access
+			schemaName: gold
+			expressionSource: wh_matter

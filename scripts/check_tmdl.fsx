@@ -24,7 +24,11 @@ let problems =
                   $"{t.Name} is not a Direct Lake table with a source"
       for r in Seq.cast<SingleColumnRelationship> model.Relationships do
           if r.FromColumn.DataType <> r.ToColumn.DataType then
-              $"{r.Name} joins {r.FromColumn.DataType} to {r.ToColumn.DataType}" ]
+              $"{r.Name} joins {r.FromColumn.DataType} to {r.ToColumn.DataType}"
+      for role in model.Roles do
+          for p in role.TablePermissions do
+              if System.String.IsNullOrWhiteSpace p.FilterExpression then
+                  $"{role.Name} names {p.Name} and filters nothing in it" ]
 
 let measures = model.Tables |> Seq.sumBy (fun t -> t.Measures.Count)
 
@@ -32,5 +36,6 @@ for p in problems do
     eprintfn "%s" p
 
 printfn "%d tables, %d measures" model.Tables.Count measures
-printfn "%d relationships, %d problems" model.Relationships.Count problems.Length
+printfn "%d relationships, %d role filters" model.Relationships.Count (model.Roles |> Seq.sumBy (fun r -> r.TablePermissions.Count))
+printfn "%d problems" problems.Length
 exit (min problems.Length 1)

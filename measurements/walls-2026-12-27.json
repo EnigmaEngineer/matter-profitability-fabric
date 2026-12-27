@@ -1,0 +1,277 @@
+{
+ "access": {
+  "amara.abbott@firm.example": [
+   "M02405",
+   "M02416",
+   "M02427",
+   "M02438"
+  ],
+  "bilal.eze@firm.example": [
+   "M02403",
+   "M02414",
+   "M02425",
+   "M02436"
+  ],
+  "clara.jensen@firm.example": [
+   "M02408",
+   "M02419",
+   "M02428",
+   "M02430",
+   "M02439",
+   "M02441"
+  ],
+  "dev.nakamura@firm.example": [
+   "M02401",
+   "M02406",
+   "M02407",
+   "M02412",
+   "M02418",
+   "M02423",
+   "M02429",
+   "M02434",
+   "M02440"
+  ],
+  "elena.barros@firm.example": [
+   "M02403",
+   "M02410",
+   "M02414",
+   "M02421",
+   "M02425",
+   "M02432",
+   "M02436",
+   "M02443"
+  ],
+  "farid.okafor@firm.example": [
+   "M02409",
+   "M02420",
+   "M02431",
+   "M02442"
+  ],
+  "grace.wolfe@firm.example": [
+   "M02410",
+   "M02421",
+   "M02432",
+   "M02443"
+  ],
+  "hana.tran@firm.example": [
+   "M02404",
+   "M02415",
+   "M02426",
+   "M02437"
+  ],
+  "idris.zielinski@firm.example": [
+   "M02406",
+   "M02407",
+   "M02417",
+   "M02418",
+   "M02428",
+   "M02429",
+   "M02439",
+   "M02440"
+  ],
+  "ines.varga@firm.example": [
+   "M02409",
+   "M02420",
+   "M02431",
+   "M02442"
+  ],
+  "jonah.chen@firm.example": [
+   "M02407",
+   "M02418",
+   "M02429",
+   "M02440"
+  ],
+  "keira.haddad@firm.example": [
+   "M02405",
+   "M02416",
+   "M02427",
+   "M02438"
+  ],
+  "kofi.sato@firm.example": [
+   "M02400",
+   "M02411",
+   "M02422",
+   "M02433"
+  ],
+  "laleh.pryce@firm.example": [
+   "M02401",
+   "M02412",
+   "M02434"
+  ],
+  "lena.fischer@firm.example": [
+   "M02404",
+   "M02415",
+   "M02426",
+   "M02437"
+  ],
+  "marcus.rahman@firm.example": [
+   "M02400",
+   "M02404",
+   "M02411",
+   "M02415",
+   "M02426",
+   "M02433",
+   "M02437"
+  ],
+  "mateo.mensah@firm.example": [
+   "M02401",
+   "M02412",
+   "M02423",
+   "M02434"
+  ],
+  "nadia.gill@firm.example": [
+   "M02403",
+   "M02425",
+   "M02436"
+  ],
+  "noor.yilmaz@firm.example": [
+   "M02402",
+   "M02403",
+   "M02413",
+   "M02414",
+   "M02424",
+   "M02435",
+   "M02436"
+  ],
+  "omar.thorne@firm.example": [
+   "M02400",
+   "M02408",
+   "M02411",
+   "M02419",
+   "M02422",
+   "M02430",
+   "M02433",
+   "M02441"
+  ],
+  "owen.petrov@firm.example": [
+   "M02408",
+   "M02418",
+   "M02419",
+   "M02429",
+   "M02430",
+   "M02440",
+   "M02441"
+  ],
+  "priya.lindqvist@firm.example": [
+   "M02401",
+   "M02405",
+   "M02412",
+   "M02416",
+   "M02423",
+   "M02427",
+   "M02434",
+   "M02438"
+  ],
+  "quinn.moreau@firm.example": [
+   "M02401",
+   "M02405",
+   "M02412",
+   "M02416",
+   "M02423",
+   "M02427",
+   "M02434",
+   "M02438"
+  ],
+  "rosa.novak@firm.example": [
+   "M02402",
+   "M02413",
+   "M02417",
+   "M02424",
+   "M02435"
+  ],
+  "sami.dalton@firm.example": [
+   "M02406",
+   "M02417",
+   "M02428",
+   "M02439"
+  ],
+  "tomas.kowal@firm.example": [
+   "M02402",
+   "M02413",
+   "M02424",
+   "M02435"
+  ],
+  "uma.ortiz@firm.example": [
+   "M02409",
+   "M02420",
+   "M02422",
+   "M02431",
+   "M02442"
+  ],
+  "viktor.urquhart@firm.example": [
+   "M02408",
+   "M02419",
+   "M02430",
+   "M02441"
+  ],
+  "wen.quraishi@firm.example": [
+   "M02410",
+   "M02421",
+   "M02432",
+   "M02443"
+  ],
+  "yara.iqbal@firm.example": [
+   "M02407",
+   "M02418",
+   "M02429"
+  ],
+  "zane.sandoval@firm.example": [
+   "M02402",
+   "M02413",
+   "M02424",
+   "M02435"
+  ]
+ },
+ "designs": {
+  "block_list": {
+   "most_seen_by_a_walled_person": 43,
+   "seen_by_a_stranger": 44,
+   "walls_open": 0,
+   "walls_open_after_a_rename": 5
+  },
+  "second_role": {
+   "most_seen_by_a_walled_person": 44,
+   "seen_by_a_stranger": 0,
+   "walls_open": 5,
+   "walls_open_after_a_rename": 5
+  },
+  "shipped": {
+   "most_seen_by_a_walled_person": 7,
+   "seen_by_a_stranger": 0,
+   "walls_open": 0,
+   "walls_open_after_a_rename": 0
+  }
+ },
+ "evaluator": "pbix-mcp 0.9.154",
+ "logins": 31,
+ "matters": 44,
+ "measured_on": "2026-12-27",
+ "measures": {
+  "apart": [],
+  "values": 448
+ },
+ "pairs": 159,
+ "problems": [],
+ "walls": [
+  [
+   "laleh.pryce@firm.example",
+   "M02423"
+  ],
+  [
+   "nadia.gill@firm.example",
+   "M02414"
+  ],
+  [
+   "noor.yilmaz@firm.example",
+   "M02425"
+  ],
+  [
+   "owen.petrov@firm.example",
+   "M02407"
+  ],
+  [
+   "yara.iqbal@firm.example",
+   "M02440"
+  ]
+ ]
+}
