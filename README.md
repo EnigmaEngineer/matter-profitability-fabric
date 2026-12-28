@@ -65,8 +65,10 @@ The tests drop and recreate two databases on that server, `wh_matter` and `lh_ma
    SemanticModel, TMDL     one role, which reads gold.matter_access
 
  infra/   Fabric capacity, workspace with Git integration, Key Vault, source
-          connections, budget alert.
+          connections, budget alert. infra/pipeline is dev to test to prod.
           Validated and tested with mocked providers. Not applied.
+
+ scripts/promote.py        moves one stage on and checks what it still points at
 ```
 
 ## Figures
@@ -347,8 +349,12 @@ test keeps the function out.
 
 Direct Lake can read through the warehouse's SQL endpoint or straight from OneLake. The first
 switches to DirectQuery when it cannot load a table, and says nothing. The second fails. A
-failure gets noticed. The cost is that security defined in SQL does not apply on this route,
-so the walls have to live in the model.
+failure gets noticed. The cost is that security defined in SQL is no use on this route. One of
+Microsoft's pages says
+[it is not applied](https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview)
+and another says
+[the query fails](https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-security-integration).
+Either way the walls have to live in the model.
 
 ## The walls
 
@@ -395,6 +401,60 @@ walled off from what. The reason for a wall never leaves the lakehouse.
   a wall by deleting its row once the source has dropped it.
 - A wall dated next month is already up. The load after this one may be a week past the date.
 
+### In the model or in SQL
+
+The other place for the walls is a row rule on the gold tables. Fabric Warehouse has them and
+so does SQL Server. `sql/placement/row_policy.sql` is that rule, reading the same access list.
+`scripts/measure_placement.py` puts it on a local copy and asks the same questions.
+
+<!-- placement:start -->
+```
+from measurements/placement-2026-12-28.json
+
+31 logins, 44 matters, 159 pairs allowed, 5 walls
+
+                                      hidden   shown   walls
+                                     wrongly wrongly    open
+  rule in SQL, asked in SQL                0       0  0 of 5
+  role in the model                        0       0  0 of 5
+  rule in SQL, fixed identity            159       0  0 of 5
+    the same, identity let through         0    1205  5 of 5
+    and with the role as well              0       0  0 of 5
+
+  a new wall before the next refresh   SQL closed, model open
+  largest bill behind a wall, read from SQL errors   5 of 5, 31 queries each
+  gold.load_gold with the rule on
+    rule applies to it     no such matter for entry TE0000001
+    let through            loaded
+```
+<!-- placement:end -->
+
+Both hide the right matters from the right people. They come apart on everything else.
+
+- **A report on a fixed identity.** SQL then sees one login whoever is reading. Leave that login
+  off the list and every report is empty. Let it through and everybody sees the whole firm. A
+  rule in SQL only works if each reader signs in to the warehouse as themselves.
+- **The load.** The owner of a table is filtered like anybody else. With the rule on, the load
+  sees no matters and stops at the first entry. Nothing was damaged. It needs an account that
+  the rule skips, and that account sees everything.
+- **Errors.** Hidden rows still get tested. Ask for a division by zero on every bill over
+  $5,000 and the query fails if there is one. Halving the guess finds the exact figure in 31
+  queries. [Microsoft warns about this](https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security)
+  for anybody who can write their own SQL. It was tried on SQL Server here and not on Fabric. It
+  was not tried against the model, because the local evaluator drops the rows first.
+- **A new wall.** This is where SQL wins. It reads the list on every query. The model waits for
+  its next refresh.
+
+OneLake security is the third place and it does not fit. Its
+[row rules](https://learn.microsoft.com/en-us/fabric/onelake/security/row-level-security-syntax)
+are a fixed `WHERE` on one table, so they cannot look a login up in a list. The
+[items it covers](https://learn.microsoft.com/en-us/fabric/onelake/security/data-access-control-model)
+do not include a warehouse.
+
+So the role in the model is what ships. The model reads through a cloud connection with a fixed
+identity and single sign on off. Fee earners get no access to the warehouse, its SQL endpoint or
+its files. That keeps them on the one route where the role applies.
+
 ### What graded the walls
 
 `matterfab/walls.py` works out who should see what from the generated firm. It never reads the
@@ -407,11 +467,71 @@ of how the real engine behaves and not the real engine.
 `EffectiveUserName`. `scripts/compare_walls.py` grades the answers with the same comparison. An
 error counts as a failure and so does leaving out a walled person. It has never reached a model.
 
+## Dev, test and prod
+
+Git fills dev. A Fabric deployment pipeline copies dev to test and test to prod.
+`scripts/promote.py` runs one step of that and then reads the new stage back.
+
+A copied Direct Lake model
+[still reads the stage it came from](https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/understand-the-deployment-process).
+Prod would show dev's hours behind dev's walls and nothing would fail. The way to change that is
+a parameter rule on `WorkspaceId` and `WarehouseId`. A person sets it in the portal, and only after
+the model is there. So the first promotion to a stage is supposed to fail. The script names every
+item that points somewhere else and exits 1.
+
+Four things do not travel with a deployment.
+
+- **The code.** `matterfab.zip` and the practice map are files in the lakehouse. The script
+  uploads them to each stage.
+- **Where the refresh goes.** Pipelines have no deployment rules, and an all zero workspace id in
+  the refresh activity [answers 401](https://github.com/microsoft/fabric-cicd/issues/1229). The
+  script writes the real ids in after every deployment.
+- **The connection.** It is bound once the model points at its own stage and not before. Otherwise
+  prod's identity would be put onto dev's warehouse.
+- **The label.** See below.
+
+The next stage is refused while the one before it is wrong. No data is copied, so a new stage has
+an empty access list and shows nobody anything until its first load.
+
+### The refresh
+
+By default Fabric refreshes a Direct Lake model whenever a table changes, one table at a time.
+Half a load can show, and so can new hours before the wall that hides them.
+[Turning it off](https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works)
+is a switch in the model's settings. I found no property for it that Git or an API could carry.
+The data pipeline then refreshes the model once, after gold.
+
+There is a gap between the two. The warehouse writes its Delta files in the
+[background after a commit](https://learn.microsoft.com/en-us/fabric/data-warehouse/query-delta-lake-logs),
+and those files are what the model reads. The pipeline waits five minutes, which is a guess.
+
+### Labels
+
+`scripts/label_items.py` puts a Purview label on the lakehouse, the warehouse and the model in
+test and prod. It is a job for a person. The
+[call](https://learn.microsoft.com/en-us/rest/api/fabric/admin/labels/bulk-set-labels) refuses
+service principals. A deployment
+[leaves the label alone](https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/understand-the-deployment-process)
+on an item that is already there, unless the one coming in is protected and that one is not.
+It also answers 200 when an item inside it failed, so the script reads each status.
+
+Dev stays without one. Fabric [may refuse to commit](https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-integration-process)
+a labelled item to Git.
+
+A label is not a wall. On its own it restricts nobody inside Fabric. It goes along with an export to
+Excel or PDF, which is where the role stops helping.
+
+### What graded the promotion
+
+`tests/test_promote.py` runs the scripts against a small local server. It answers in the shapes
+Microsoft documents and copies items the way the deployment page describes. That is my reading of
+those pages, and no call has reached Fabric.
+
 ## Infrastructure
 
 `infra/` declares a resource group and an F2 Fabric capacity. An existing capacity can be
-named instead. On top of that sit a workspace with a system assigned identity and Git
-integration for it. A monthly budget alerts at half of actual spend and at the full
+named instead. On top of that sit a workspace with a system assigned identity and, in dev
+only, Git integration for it. A monthly budget alerts at half of actual spend and at the full
 forecast.
 
 The Fabric provider's schema marks `organization_name` and `owner_name` both optional and
@@ -436,7 +556,7 @@ back as `key_vault_connection_id` and no source connection is planned without it
   fallback is the provider's write only password argument, which needs Terraform 1.11.
 - The pipeline has never run. The tests check that its paths and its paging rule and its
   item references agree with the code. They cannot check that Fabric accepts the file.
-  Both connection ids in it are placeholders.
+  All three connection ids in it are placeholders.
 - There is no SFTP server and no billing API. `matterfab/bronze.py` writes the files where
   the pipeline would.
 - The connection type names in `source_connection_types` are guesses until a tenant can be
@@ -454,10 +574,10 @@ back as `key_vault_connection_id` and no source connection is planned without it
   reason. `sql/wh_matter` supplies the missing half for the check here.
 - **The model has never been loaded by Fabric or queried by Analysis Services.** The workspace
   and warehouse ids in `expressions.tmdl` are placeholders.
-- **The model can see half a load.** Fabric refreshes a Direct Lake model when a table
-  changes, one table at a time. A new rate period could be missing while its hours are
-  already there. Automatic refresh should be off and the pipeline should refresh the model
-  after gold. The pipeline has no such step yet.
+- **Nothing can tell whether automatic refresh is off.** It is a switch in the portal and has to be
+  set by hand in every stage. Left on, the model can show half a load.
+- The wait between gold and the refresh is a guess. If it is too short the model keeps some of
+  the last load, and that could be the old access list.
 - `Still owed` and `Not yet billed` are as of the last load. Nothing here can show what was
   owed at the end of an earlier month.
 - One bad row stops gold for everybody. That is deliberate for money and it means somebody
@@ -475,9 +595,12 @@ back as `key_vault_connection_id` and no source connection is planned without it
   Entra account for each person it asks about.
 - **Workspace admins, members and contributors see everything.** Roles only apply to viewers. The
   walls hold for a partner only while that partner has no other workspace role.
-- With single sign on a person also needs read access to the warehouse files, and could then go
-  round the model and read them. The connection should use a fixed identity. Nothing here sets
-  that up yet.
+- The connection with a fixed identity is made by hand. `scripts/promote.py` binds it and checks that
+  the model uses it. It does not check that single sign on is off on the connection itself.
+- The promotion has never run. Whether a deployment keeps the bound connection is not known, so it is
+  bound again every time.
+- A label with protection can stop the deployment account from reading an item back. The check would
+  then fail on a stage that is fine.
 - A new wall reaches the model with the next load and refresh. Until then the matter is open.
 - Nobody can see the whole firm through the role. Finance would need rows in the access list. A
   second role for them would open every wall for anybody in both.

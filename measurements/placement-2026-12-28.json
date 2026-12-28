@@ -1,0 +1,87 @@
+{
+ "arms": {
+  "both_let_through": {
+   "extra": 0,
+   "missing": 0,
+   "walls_open": 0
+  },
+  "model_role": {
+   "extra": 0,
+   "missing": 0,
+   "walls_open": 0
+  },
+  "sql_asked_in_sql": {
+   "extra": 0,
+   "missing": 0,
+   "walls_open": 0
+  },
+  "sql_behind_a_report": {
+   "extra": 0,
+   "missing": 159,
+   "walls_open": 0
+  },
+  "sql_behind_a_report_let_through": {
+   "extra": 1205,
+   "missing": 0,
+   "walls_open": 5
+  }
+ },
+ "largest_bill_read_from_errors": [
+  {
+   "cents": 793030,
+   "login": "laleh.pryce@firm.example",
+   "matter": "M02423",
+   "questions": 31,
+   "right": true
+  },
+  {
+   "cents": 764794,
+   "login": "nadia.gill@firm.example",
+   "matter": "M02414",
+   "questions": 31,
+   "right": true
+  },
+  {
+   "cents": 786808,
+   "login": "noor.yilmaz@firm.example",
+   "matter": "M02425",
+   "questions": 31,
+   "right": true
+  },
+  {
+   "cents": 796800,
+   "login": "owen.petrov@firm.example",
+   "matter": "M02407",
+   "questions": 31,
+   "right": true
+  },
+  {
+   "cents": 750743,
+   "login": "yara.iqbal@firm.example",
+   "matter": "M02440",
+   "questions": 31,
+   "right": true
+  }
+ ],
+ "load_gold": {
+  "let through": "loaded",
+  "rule applies to it": "no such matter for entry TE0000001"
+ },
+ "logins": 31,
+ "matters": 44,
+ "measured_on": "2026-12-28",
+ "measures_in_sql": {
+  "apart": [],
+  "values": 434
+ },
+ "new_wall_before_a_refresh": {
+  "login": "keira.haddad@firm.example",
+  "matter": "M02405",
+  "still_open": {
+   "model": true,
+   "sql": false
+  }
+ },
+ "pairs": 159,
+ "walls": 5
+}

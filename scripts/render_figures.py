@@ -170,8 +170,38 @@ def render_walls(path: Path, r: dict) -> str:
     ])
 
 
+ARMS = {
+    "sql_asked_in_sql": "rule in SQL, asked in SQL",
+    "model_role": "role in the model",
+    "sql_behind_a_report": "rule in SQL, fixed identity",
+    "sql_behind_a_report_let_through": "  the same, identity let through",
+    "both_let_through": "  and with the role as well",
+}
+
+
+def render_placement(path: Path, r: dict) -> str:
+    n, late = r["walls"], r["new_wall_before_a_refresh"]["still_open"]
+    read = r["largest_bill_read_from_errors"]
+    hold = {True: "open", False: "closed"}
+    return "\n".join([
+        f"from {path.relative_to(REPO).as_posix()}",
+        "",
+        f"{r['logins']} logins, {r['matters']} matters, {r['pairs']} pairs allowed, {n} walls",
+        "",
+        f"  {'':<34} {'hidden':>7} {'shown':>7} {'walls':>7}",
+        f"  {'':<34} {'wrongly':>7} {'wrongly':>7} {'open':>7}",
+        *[f"  {ARMS[k]:<34} {r['arms'][k]['missing']:>7} {r['arms'][k]['extra']:>7} {'%d of %d' % (r['arms'][k]['walls_open'], n):>7}" for k in ARMS],
+        "",
+        f"  a new wall before the next refresh   SQL {hold[late['sql']]}, model {hold[late['model']]}",
+        f"  largest bill behind a wall, read from SQL errors   {sum(x['right'] for x in read)} of {len(read)}, "
+        f"{max(x['questions'] for x in read)} queries each",
+        "  gold.load_gold with the rule on",
+        *[f"    {k:<22} {r['load_gold'][k]}" for k in ("rule applies to it", "let through")],
+    ])
+
+
 BLOCKS = {"exports": render, "watermarks": render_watermarks, "gold": render_gold, "model": render_model,
-          "walls": render_walls}
+          "walls": render_walls, "placement": render_placement}
 
 
 def markers(kind: str) -> tuple[str, str]:
