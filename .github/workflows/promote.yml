@@ -1,0 +1,48 @@
+name: promote
+
+# Never run. It fails at login for the reason infra.yml gives, and it needs a deployment
+# pipeline to exist. Put required reviewers on the test and prod environments in GitHub, or
+# anybody who can start a workflow can release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Stage to fill
+        required: true
+        type: choice
+        options: [dev, test, prod]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency: promote
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: ${{ inputs.stage }}
+    env:
+      DEPLOYMENT_PIPELINE_ID: ${{ vars.DEPLOYMENT_PIPELINE_ID }}
+      # One per environment. Each stage's connection signs in as its own identity.
+      MODEL_CONNECTION_ID: ${{ vars.MODEL_CONNECTION_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+      - name: deploy the stage and check it
+        run: |
+          FABRIC_TOKEN="$(az account get-access-token --resource https://api.fabric.microsoft.com --query accessToken -o tsv)"
+          ONELAKE_TOKEN="$(az account get-access-token --resource https://storage.azure.com --query accessToken -o tsv)"
+          echo "::add-mask::$FABRIC_TOKEN"
+          echo "::add-mask::$ONELAKE_TOKEN"
+          export FABRIC_TOKEN ONELAKE_TOKEN
+          python scripts/promote.py ${{ inputs.stage }}

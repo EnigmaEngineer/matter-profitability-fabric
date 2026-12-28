@@ -1,0 +1,5 @@
+{
+ "label_name": "Confidential client matter",
+ "label_id": "",
+ "item_types": ["Lakehouse", "Warehouse", "SemanticModel", "Report"]
+}
