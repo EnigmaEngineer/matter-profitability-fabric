@@ -7,5 +7,5 @@ output "capacity_id" {
 }
 
 output "git_connection_state" {
-  value = fabric_workspace_git.this.git_connection_state
+  value = one(fabric_workspace_git.this[*].git_connection_state)
 }

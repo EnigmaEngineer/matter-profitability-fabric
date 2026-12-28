@@ -31,13 +31,26 @@ run "azure_devops_with_automatic_credentials_plans" {
   command = plan
 
   assert {
-    condition     = fabric_workspace_git.this.git_provider_details.git_provider_type == "AzureDevOps"
+    condition     = fabric_workspace_git.this[0].git_provider_details.git_provider_type == "AzureDevOps"
     error_message = "the plan did not carry the provider type through"
   }
 
   assert {
     condition     = length(azurerm_fabric_capacity.this) == 1
     error_message = "no existing capacity was named, so one should be created"
+  }
+}
+
+run "only_dev_is_connected_to_git" {
+  command = plan
+
+  variables {
+    environment = "prod"
+  }
+
+  assert {
+    condition     = length(fabric_workspace_git.this) == 0
+    error_message = "prod is filled by the deployment pipeline and Git would write over it"
   }
 }
 

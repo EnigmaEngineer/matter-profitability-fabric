@@ -69,3 +69,6 @@ jobs:
       # Mocked providers, so no credentials. This is the only thing that evaluates the
       # validation rules on var.git.
       - run: terraform -chdir=infra test
+      - run: terraform -chdir=infra/pipeline init -backend=false -input=false
+      - run: terraform -chdir=infra/pipeline validate
+      - run: terraform -chdir=infra/pipeline test

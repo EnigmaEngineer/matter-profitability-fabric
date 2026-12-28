@@ -49,7 +49,11 @@ resource "fabric_workspace" "this" {
   }
 }
 
+# Only dev. The deployment pipeline fills test and prod, and a stage that Git also writes to
+# would lose what was promoted the next time somebody pressed update.
 resource "fabric_workspace_git" "this" {
+  count = var.environment == "dev" ? 1 : 0
+
   workspace_id = fabric_workspace.this.id
 
   # PreferRemote because the repo is the source of truth. PreferWorkspace on a fresh
