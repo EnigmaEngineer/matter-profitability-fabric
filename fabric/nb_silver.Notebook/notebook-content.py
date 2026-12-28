@@ -28,8 +28,7 @@ import json
 
 # The transforms live in the matterfab package, where they have tests. This notebook only
 # finds the lakehouse and calls them.
-# TODO(syed): nothing uploads the zip or the map yet. That belongs in the deploy workflow,
-# which cannot run until the Azure trust in infra.yml exists.
+# scripts/promote.py puts the zip and the map there, once per stage.
 lake = notebookutils.lakehouse.get("lh_matter").properties["abfsPath"]
 files, tables = f"{lake}/Files", f"{lake}/Tables/silver"
 spark.sparkContext.addPyFile(f"{files}/lib/matterfab.zip")

@@ -68,6 +68,17 @@ def test_silver_waits_for_both_loops_and_gets_the_same_date(pipeline):
     assert silver["typeProperties"]["parameters"]["load_date"]["value"]["value"] == "@pipeline().parameters.load_date"
 
 
+def test_the_model_is_refreshed_last_and_only_after_gold(pipeline):
+    """It is also the only refresh. If gold fails the reports stay on the last good load."""
+    wait, refresh = activity(pipeline, "Wait for the Delta logs"), activity(pipeline, "Refresh the model")
+    assert wait["dependsOn"] == [{"activity": "Load gold", "dependencyConditions": ["Succeeded"]}]
+    assert refresh["dependsOn"] == [{"activity": wait["name"], "dependencyConditions": ["Succeeded"]}]
+    assert not [a["name"] for a in pipeline["activities"] for d in a["dependsOn"] if d["activity"] == refresh["name"]]
+    call = refresh["typeProperties"]
+    # Transactional, or a report could see new hours beside the old access list.
+    assert (call["commitMode"], call["waitOnCompletion"]) == ("Transactional", True)
+
+
 def test_item_references_point_at_items_in_this_folder(pipeline):
     ids = {}
     for p in FABRIC.glob("*/.platform"):
@@ -78,6 +89,7 @@ def test_item_references_point_at_items_in_this_folder(pipeline):
     text = json.dumps(pipeline)
     assert set(re.findall(r'"artifactId": "([^"]+)"', text)) == {ids["Lakehouse"], ids["Warehouse"]}
     assert re.findall(r'"notebookId": "([^"]+)"', text) == [ids["Notebook"]]
+    assert re.findall(r'"datasetId": "([^"]+)"', text) == [ids["SemanticModel"]]
 
 
 def test_the_notebook_compiles_and_calls_what_exists():

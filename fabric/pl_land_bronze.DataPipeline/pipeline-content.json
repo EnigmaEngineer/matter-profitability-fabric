@@ -1,6 +1,6 @@
 {
   "properties": {
-    "description": "Copies are byte for byte. Nothing is parsed until silver reads it.",
+    "description": "Copies are byte for byte. Nothing is parsed until silver reads it. The model is refreshed last.",
     "activities": [
       {
         "name": "Each SFTP file",
@@ -261,6 +261,53 @@
               "workspaceId": "00000000-0000-0000-0000-000000000000"
             }
           }
+        }
+      },
+      {
+        "name": "Wait for the Delta logs",
+        "type": "Wait",
+        "description": "The warehouse writes these after it commits and does not say when it is done. Five minutes is a guess.",
+        "dependsOn": [
+          {
+            "activity": "Load gold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitTimeInSeconds": 300
+        }
+      },
+      {
+        "name": "Refresh the model",
+        "type": "PBISemanticModelRefresh",
+        "description": "The only thing that moves the model. Automatic refresh has to be off in its settings.",
+        "dependsOn": [
+          {
+            "activity": "Wait for the Delta logs",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 3,
+          "retryIntervalInSeconds": 300,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "method": "POST",
+          "waitOnCompletion": true,
+          "commitMode": "Transactional",
+          "operationType": "SemanticModelRefresh",
+          "groupId": "00000000-0000-0000-0000-000000000000",
+          "datasetId": "b8e2f6d4-71c5-4a3e-8f29-0d4a6c93e517"
+        },
+        "externalReferences": {
+          "connection": "00000000-0000-0000-0000-0000000050b1"
         }
       }
     ],
