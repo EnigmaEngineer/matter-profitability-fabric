@@ -1,0 +1,67 @@
+{
+ "day": {
+  "bytes_landed": 1495039,
+  "copies": 8,
+  "days_until_one_f2_spends_the_budget": 5.8,
+  "f2_cu_hours_per_day": 48,
+  "f2_usd_per_day_at_the_example_price": 8.64,
+  "load_cu_hours": null,
+  "monthly_budget_usd": 50,
+  "notebook_cu_on_one_node": 4.0,
+  "notebook_hours_that_fill_an_f2_day": 12.0,
+  "orchestration_cu_hours": 0.0336,
+  "other_runs": 6,
+  "warehouse_cu_per_vnode": 2.152
+ },
+ "measured_on": "2026-12-29",
+ "rates": {
+  "activity_run_cu_hours": {
+   "page": "https://learn.microsoft.com/en-us/fabric/data-factory/pricing-pipelines",
+   "says": "0.0056 CU hours for each non-copy activity run",
+   "value": 0.0056
+  },
+  "copy_cu_per_throughput_unit": {
+   "page": "https://learn.microsoft.com/en-us/fabric/data-factory/pricing-pipelines",
+   "says": "you consume 1.5 CU hours for data movement Copy activities",
+   "value": 1.5
+  },
+  "example_usd_per_cu_hour": {
+   "page": "https://learn.microsoft.com/en-us/fabric/data-factory/pricing-scenario-load-1-tb-parquet-to-data-warehouse",
+   "says": "Total run cost at $0.18/CU hour",
+   "value": 0.18
+  },
+  "f2_cu_hours_per_day": {
+   "page": "https://learn.microsoft.com/en-us/fabric/enterprise/throttling",
+   "says": "An F2 provides 2 CUs, or 48 CU hours per day",
+   "value": 48
+  },
+  "spark_vcores_per_cu": {
+   "page": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-job-concurrency-and-queueing",
+   "says": "One capacity unit = two Spark VCores",
+   "value": 2
+  },
+  "spark_vcores_per_medium_node": {
+   "page": "https://learn.microsoft.com/en-us/fabric/data-engineering/spark-job-concurrency-and-queueing",
+   "says": "`Medium` nodes (8 VCores each)",
+   "value": 8
+  },
+  "warehouse_cu_per_vcore": {
+   "page": "https://learn.microsoft.com/en-us/fabric/enterprise/fabric-operations",
+   "says": "is equivalent to 0.538 Fabric Capacity Units (CUs)",
+   "value": 0.538
+  },
+  "warehouse_vcores_per_vnode": {
+   "page": "https://learn.microsoft.com/en-us/fabric/data-warehouse/usage-reporting",
+   "says": "A vNode is a collection of four vCores",
+   "value": 4
+  }
+ },
+ "runs": {
+  "Copy": 8,
+  "ForEach": 2,
+  "PBISemanticModelRefresh": 1,
+  "SqlServerStoredProcedure": 1,
+  "TridentNotebook": 1,
+  "Wait": 1
+ }
+}
