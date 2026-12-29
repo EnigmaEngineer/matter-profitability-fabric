@@ -193,15 +193,37 @@ def render_placement(path: Path, r: dict) -> str:
         *[f"  {ARMS[k]:<34} {r['arms'][k]['missing']:>7} {r['arms'][k]['extra']:>7} {'%d of %d' % (r['arms'][k]['walls_open'], n):>7}" for k in ARMS],
         "",
         f"  a new wall before the next refresh   SQL {hold[late['sql']]}, model {hold[late['model']]}",
-        f"  largest bill behind a wall, read from SQL errors   {sum(x['right'] for x in read)} of {len(read)}, "
+        f"  largest line behind a wall, read from SQL errors   {sum(x['right'] for x in read)} of {len(read)}, "
         f"{max(x['questions'] for x in read)} queries each",
         "  gold.load_gold with the rule on",
         *[f"    {k:<22} {r['load_gold'][k]}" for k in ("rule applies to it", "let through")],
     ])
 
 
+def render_capacity(path: Path, r: dict) -> str:
+    d = r["day"]
+    f2, runs = d["f2_cu_hours_per_day"], d["orchestration_cu_hours"]
+    return "\n".join([
+        f"from {path.relative_to(REPO).as_posix()}, rates read that day",
+        "",
+        "one load",
+        f"  {'%d copies, %.1f MB' % (d['copies'], d['bytes_landed'] / 1e6):<24} 1.5 CU per unit of throughput   not timed",
+        f"  {'%d other activity runs' % d['other_runs']:<24} {runs} CU hours",
+        f"  {'silver notebook':<24} {'%g CU on one medium node' % d['notebook_cu_on_one_node']:<31} not timed",
+        f"  {'gold':<24} {'%s CU per four cores' % d['warehouse_cu_per_vnode']:<31} not timed",
+        f"  {'model refresh':<24} {'no rate found':<31} not timed",
+        f"  {'in total':<24} {'not known' if d['load_cu_hours'] is None else d['load_cu_hours']}",
+        "",
+        "one F2 left on for a day",
+        f"  {f2} CU hours. The {d['other_runs']} runs above are {runs / f2:.2%} of it.",
+        f"  the notebook would have to run {d['notebook_hours_that_fill_an_f2_day']:g} hours to fill it",
+        f"  {d['f2_usd_per_day_at_the_example_price']:.2f} USD at the price in Microsoft's examples",
+        f"  the {d['monthly_budget_usd']} USD monthly budget lasts {d['days_until_one_f2_spends_the_budget']} days",
+    ])
+
+
 BLOCKS = {"exports": render, "watermarks": render_watermarks, "gold": render_gold, "model": render_model,
-          "walls": render_walls, "placement": render_placement}
+          "walls": render_walls, "placement": render_placement, "capacity": render_capacity}
 
 
 def markers(kind: str) -> tuple[str, str]:

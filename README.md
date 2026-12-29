@@ -5,8 +5,22 @@ data, so `matterfab/generator.py` makes a firm of 31 timekeepers. It gives them 
 history and time entries along with the bills and payments that follow. Practice areas and matter types map onto SALI LMSS, the
 public legal matter taxonomy, fetched at a pinned commit and checked by hash.
 
-The goal is realization and collection reporting by matter and practice and timekeeper,
-with ethical walls enforced in the semantic model rather than in the app in front of it.
+It reports realization and collection by matter and practice and timekeeper, with ethical
+walls enforced in the semantic model rather than in the app in front of it.
+
+**It has never run on Fabric.** There is no Azure subscription behind it. SQL Server and local
+Spark and an open source DAX engine stand in, along with Microsoft's own compiler and file
+reader. Each section says what graded it.
+
+What came out of building it:
+
+- [A wall written in SQL leaks through its errors](#in-the-model-or-in-sql). Somebody who could
+  see no rows can work out the largest line billed on a hidden matter to the cent.
+- [Walls in a second role do nothing](#the-walls). Roles add up, so all five stayed open.
+- [The obvious collection rate goes blank](#a-client-who-paid-nothing) for the matters that have
+  paid nothing.
+- [Valuing hours at the latest rate](#gold) is off by $739,663 on $19.1 million of work.
+- [A watermark on the day worked](#the-watermark) silently drops 321 time entries.
 
 ```
 python scripts/fetch_lmss.py && python scripts/generate_exports.py && python -m pytest -q
@@ -27,7 +41,7 @@ dotnet fsi scripts/check_tmdl.fsx
 
 The tests drop and recreate two databases on that server, `wh_matter` and `lh_matter`.
 
-## What exists so far
+## How it fits together
 
 ```
  SALI LMSS (GitHub, pinned commit)        generator, seed 7
@@ -69,6 +83,7 @@ The tests drop and recreate two databases on that server, `wh_matter` and `lh_ma
           Validated and tested with mocked providers. Not applied.
 
  scripts/promote.py        moves one stage on and checks what it still points at
+ scripts/teardown.py       takes it all down and asks what is left
 ```
 
 ## Figures
@@ -422,7 +437,7 @@ from measurements/placement-2026-12-28.json
     and with the role as well              0       0  0 of 5
 
   a new wall before the next refresh   SQL closed, model open
-  largest bill behind a wall, read from SQL errors   5 of 5, 31 queries each
+  largest line behind a wall, read from SQL errors   5 of 5, 31 queries each
   gold.load_gold with the rule on
     rule applies to it     no such matter for entry TE0000001
     let through            loaded
@@ -437,9 +452,10 @@ Both hide the right matters from the right people. They come apart on everything
 - **The load.** The owner of a table is filtered like anybody else. With the rule on, the load
   sees no matters and stops at the first entry. Nothing was damaged. It needs an account that
   the rule skips, and that account sees everything.
-- **Errors.** Hidden rows still get tested. Ask for a division by zero on every bill over
-  $5,000 and the query fails if there is one. Halving the guess finds the exact figure in 31
-  queries. [Microsoft warns about this](https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security)
+- **Errors.** Hidden rows still get tested. Ask for a division by zero on every billed line over
+  $5,000 and the query fails if there is one. Halving the guess finds the largest line in 31
+  queries. The script is handed the matter's key. Keys run from 1 to 44, so a person could count
+  through them. [Microsoft warns about this](https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security)
   for anybody who can write their own SQL. It was tried on SQL Server here and not on Fabric. It
   was not tried against the model, because the local evaluator drops the rows first.
 - **A new wall.** This is where SQL wins. It reads the list on every query. The model waits for
@@ -548,6 +564,86 @@ secret, so nothing secret is in Terraform state or in a pipeline file. The Key V
 connection itself needs a person to sign in with OAuth, once, in the portal. Its id comes
 back as `key_vault_connection_id` and no source connection is planned without it.
 
+### One state each
+
+`infra/` is applied once per environment. It had no backend until I wrote the teardown. Two things
+would have gone wrong. A state left on a CI runner is gone when the job ends, and then nothing can
+destroy what it made. And three environments in one local state means planning test is planning to
+turn dev into it. Each one has its own file in a storage account now. That account is made by hand and
+outlives the rest.
+
+## Capacity
+
+Fabric bills capacity units. For one operation that is a published rate times how long it ran.
+`scripts/capacity_day.py` counts the runs in the pipeline file and stops where a duration would be
+needed.
+
+<!-- capacity:start -->
+```
+from measurements/capacity-2026-12-29.json, rates read that day
+
+one load
+  8 copies, 1.5 MB         1.5 CU per unit of throughput   not timed
+  6 other activity runs    0.0336 CU hours
+  silver notebook          4 CU on one medium node         not timed
+  gold                     2.152 CU per four cores         not timed
+  model refresh            no rate found                   not timed
+  in total                 not known
+
+one F2 left on for a day
+  48 CU hours. The 6 runs above are 0.07% of it.
+  the notebook would have to run 12 hours to fill it
+  8.64 USD at the price in Microsoft's examples
+  the 50 USD monthly budget lasts 5.8 days
+```
+<!-- capacity:end -->
+
+Nothing here has run on Fabric, so there is no total. Timing it on this machine would give a
+number for the wrong engine. The Capacity Metrics app has the real one after the first load.
+
+What can be said is where the money goes. An F2 is paid for by the hour whether or not anything
+runs, and the load would have to be enormous before it mattered. `infra/` makes a capacity for each
+environment unless `existing_capacity_name` is set. Point test and prod at dev's while nobody
+depends on them.
+
+Pausing stops the hours. It does not get out of paying for the load, because
+[what is still being smoothed is added to the bill](https://learn.microsoft.com/en-us/fabric/enterprise/pause-resume)
+at that moment. The reports stop too, so it only suits hours when nobody reads them. Nothing here
+pauses it yet.
+
+## Taking it down
+
+```
+python scripts/teardown.py             plan only
+python scripts/teardown.py --destroy
+```
+
+The order matters. Fabric
+[refuses to delete a workspace](https://learn.microsoft.com/en-us/fabric/fundamentals/workspaces)
+that is a stage of a deployment pipeline, so the pipeline goes first. Dev goes last because the
+others may be on its capacity.
+
+The pipeline carries `prevent_destroy`, since recreating it loses the parameter rules made in the
+portal. Terraform takes no variable there. The script writes an override file for that one step and
+removes it after. I checked that much with the real Terraform and a made up state. The plan is
+refused without the file and goes through with it.
+
+An empty state only says what Terraform remembers. The script ends by asking Azure for the
+project's tag and Fabric for its names, and exits 1 if anything answers. It also prints what was
+made by hand.
+
+`tests/test_teardown.py` checks the order and the leftovers with stand ins for `terraform` and `az`.
+It has never taken anything down, because nothing is up.
+
+## What I would do differently
+
+- **Get a tenant first.** Most of the limitations below are one question to Fabric each. I answered them by
+  reading instead, and the client and the server that tests it share my reading.
+- **Write the walls before the measures.** The measures used `USERELATIONSHIP` until the role
+  arrived, and then five of them had to change.
+- **Leave promotion until something is deployed.** It is the part that rests most on documentation.
+- **Give the source a modified date.** Half of the watermark section is about living without one.
+
 ## Known limitations
 
 - **SFTP with a Key Vault reference may not work.** Microsoft's page on references lists
@@ -584,6 +680,9 @@ back as `key_vault_connection_id` and no source connection is planned without it
   has to be told. No alert exists yet.
 - An invoice line whose time entry is in quarantine stops the load until the entry is fixed.
 - An entry billed on two invoices counts its standard value on both.
+- **What a load costs is not known.** The refresh has no rate on the pages I read and the other
+  parts have no duration.
+- Nothing pauses the capacity. The budget only sends an email.
 - Nothing in `infra/` has been applied. There is no Azure subscription or CI identity yet,
   so `.github/workflows/infra.yml` fails at login by design. A service principal also needs
   the Fabric tenant setting that lets it call Fabric APIs, which is a portal toggle.
