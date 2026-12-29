@@ -1,6 +1,13 @@
 terraform {
   required_version = ">= 1.9.0"
 
+  # One state per environment, picked at init with -backend-config="key=dev.tfstate". This root is
+  # applied three times. In a single state, planning test would mean turning dev into test.
+  backend "azurerm" {
+    container_name   = "tfstate"
+    use_azuread_auth = true
+  }
+
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"

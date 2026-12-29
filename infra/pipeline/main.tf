@@ -4,6 +4,12 @@
 terraform {
   required_version = ">= 1.9.0"
 
+  backend "azurerm" {
+    container_name   = "tfstate"
+    key              = "pipeline.tfstate"
+    use_azuread_auth = true
+  }
+
   required_providers {
     fabric = {
       source  = "microsoft/fabric"

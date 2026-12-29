@@ -52,5 +52,10 @@ jobs:
         with:
           terraform_version: 1.9.8
 
-      - run: terraform -chdir=infra init -input=false
+      # The storage account is made by hand, once, outside the resource groups this creates.
+      # A runner is thrown away after the job. State kept on it could never be destroyed from.
+      - run: >
+          terraform -chdir=infra init -input=false
+          -backend-config="storage_account_name=${{ vars.STATE_STORAGE_ACCOUNT }}"
+          -backend-config="key=${{ inputs.environment }}.tfstate"
       - run: terraform -chdir=infra plan -input=false
